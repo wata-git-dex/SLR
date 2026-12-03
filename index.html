@@ -946,7 +946,7 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </style>
 <link rel="stylesheet" href="push/settings.css?v=2.6.18">
 
-<style>.labNoticeActions{display:flex;gap:8px;align-items:center}.labNoticeActions>a{display:grid;place-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--green);border-radius:10px;background:var(--green);color:var(--ink);font:700 12px Space Grotesk,sans-serif;text-decoration:none;white-space:nowrap}.labNoticeActions>.labNoticeDone{flex:1;min-height:44px;width:auto;margin:0}.labNoticeActions>[hidden]{display:none}</style><link rel="stylesheet" href="assets/arcade/slr-arcade-shell.css?v=3.0.2"></head>
+<style>.labNoticeActions{display:flex;gap:8px;align-items:center}.labNoticeActions>a{display:grid;place-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--green);border-radius:10px;background:var(--green);color:var(--ink);font:700 12px Space Grotesk,sans-serif;text-decoration:none;white-space:nowrap}.labNoticeActions>.labNoticeDone{flex:1;min-height:44px;width:auto;margin:0}.labNoticeActions>[hidden]{display:none}</style><link rel="stylesheet" href="assets/arcade/slr-arcade-shell.css?v=3.0.3"></head>
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
   <img id="lightboxImg" src="" alt="">
 </div>
@@ -1319,7 +1319,7 @@ const WORKER_URL = 'https://slr-notion.cleanwataorg.workers.dev';
 let SLR_ACTIVE_WRITES=0;
 async function slrWrite(...args){SLR_ACTIVE_WRITES++;try{return await fetch(...args);}finally{SLR_ACTIVE_WRITES--;}}
 
-const APP_VERSION = 'v3.0.2';
+const APP_VERSION = 'v3.0.3';
 const LAB_NOTICE = {
   id:'slr-v3.0.0', version:'Version 3.0.0', audience:'all', arcade:true,
   title:'Rat Arcade is open 🐀🕹️',

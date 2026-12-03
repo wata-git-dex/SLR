@@ -33,3 +33,9 @@ Existing Full Color/Retro Green renderer microbenchmarks and prior layout artifa
 Published runtime: commit db645ba73656fa32e1f0f26cd1cc846e9cc4c6e1. GitHub Pages build 47191478279 succeeded. Six critical live assets match their tested release hashes. Backend version 02182096-7681-43a3-bfca-044bcf23bade, deployment 9940ff8c-13ee-4e3a-adeb-d6f70d53660e, serves the additive verified-subject field with existing bindings preserved.
 
 Live signed-in browser review confirmed the Rat name and accent match SLR, existing star ratings/profile average are displayed, Rat Break starts and pauses, and Exit Arcade returns to the same Settings screen. Landing stays closed and Lab Notice opacity remains zero. No new runtime error appeared during that live flow. No live strain/rating/mix records were created for testing. No additional push campaign was queued.
+
+## SLR 3.0.3 responsive Settings refinement
+
+Layout-only follow-up: the Arcade entrance occupies one cell of the two-column destination grid, leaving the fourth cell empty. iPad portrait places Settings above the destination grid; wide layouts keep Settings alongside it. Phone and narrow Split View stack the destination cards, with the cabinet capped at 360px. No backend, game, storage, XP or notification behavior changes; Arcade runtime remains 0.5.2.
+
+Browser checks at 1280×800, 820×1180, 1180×820, 768×1024, 1024×768, 640×900, 393×852 and 320×568 show no horizontal menu overflow. The cabinet measures 280–373px wide and 228px tall; desktop width is 346px instead of the prior roughly 707px full row. Close control remains 44px. Local provider fixtures only; physical iPad/iPhone acceptance remains separate. Screenshots and geometry are recorded in the owning workspace output. Existing 149-test runtime result remains applicable; no game code changed.
