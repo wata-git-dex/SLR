@@ -1,5 +1,5 @@
-import {drawEscape} from './escape-render.mjs?v=0.5.1';
-import {ratFront,ratTop,ratRear,leaf,beaker,cheese,bolt} from '../assets/art.mjs?v=0.5.1';
+import {drawEscape} from './escape-render.mjs?v=0.5.2';
+import {ratFront,ratTop,ratRear,leaf,beaker,cheese,bolt} from '../assets/art.mjs?v=0.5.2';
 const colors=['#e6b24c','#63d374','#a98bea','#65c7e9','#ff85b5','#ee9256','#99bfe1'];
 export async function makeSprites(style){const factories={front:ratFront,top:ratTop,rear:ratRear,leaf:()=>leaf(colors[0]),leafI:()=>leaf(colors[2]),leafH:()=>leaf(colors[1]),flask:beaker,cheese,bolt,pink:()=>beaker(colors[4]),blue:()=>leaf(colors[3]),amber:()=>beaker(colors[0]),coral:()=>leaf('#ff8b80')};const result={};await Promise.all(Object.entries(factories).map(async([name,fn])=>{let svg=fn().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace(/var\((--[\w-]+)\)/g,(_,key)=>style.getPropertyValue(key).trim()||'#72cfa2');const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);try{await img.decode()}catch{throw new Error('Sprite could not decode: '+name)}result[name]=img}));return result}
 function rect(c,x,y,w,h,r=0,fill='#203529',stroke){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=1;c.stroke()}}

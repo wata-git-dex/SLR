@@ -1,6 +1,6 @@
-# SLR Rat Arcade — 0.5.1
+# SLR Rat Arcade — 0.5.2
 
-SLR 3.0.1 owns this module. The header, Settings cabinet and Lab header open it in a same-origin fullscreen frame inside SLR. Exit Arcade restores the previous SLR view, scroll and focus without replaying the entrance or launch notice. Direct /arcade/ links enter through /#arcade. No native release. The existing authenticated read now includes its already-derived viewerSubject; no new API request or write.
+SLR 3.0.2 owns this module. The header, Settings cabinet and Lab header open it in a same-origin fullscreen frame inside SLR. Exit Arcade restores the previous SLR view, scroll and focus without replaying the entrance or launch notice. Direct /arcade/ links enter through /#arcade. No native release. The existing authenticated read now includes its already-derived viewerSubject; no new API request or write.
 
 ## Run and verify
 

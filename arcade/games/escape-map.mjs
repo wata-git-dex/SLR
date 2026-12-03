@@ -1,7 +1,7 @@
-import {worldMapArt} from './map-art.mjs?v=0.5.1';
-import {sectors,sector,characters,ratTints} from './escape-world.mjs?v=0.5.1';
-import {ratPortrait} from './escape-render.mjs?v=0.5.1';
-import {unlocked} from './escape-progress.mjs?v=0.5.1';
+import {worldMapArt} from './map-art.mjs?v=0.5.2';
+import {sectors,sector,characters,ratTints} from './escape-world.mjs?v=0.5.2';
+import {ratPortrait} from './escape-render.mjs?v=0.5.2';
+import {unlocked} from './escape-progress.mjs?v=0.5.2';
 export function escapeMap({progress,selected=1,practice=false,saved=null,profileName,travel=false,graphics='cartoon',lockedTint=false}){
  const next=unlocked(progress),spec=sector(selected),available=practice||selected<=next,points=sectors.map(s=>[s.map[0]*10,s.map[1]*8].join(',')).join(' ');
  return `<section class="escape-world"><header class="world-title"><div><div class="eyebrow">LAB ESCAPE · ADVENTURE 01</div><h1>After Hours.</h1><p>Fifteen sectors. One questionable escape plan.</p></div><button data-arcade class="world-back">‹ Arcade</button></header>

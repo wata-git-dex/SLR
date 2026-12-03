@@ -1,4 +1,4 @@
-# Arcade 0.5.1 / SLR 3.0.1 validation
+# Arcade 0.5.2 / SLR 3.0.2 validation
 
 2026-12-03. Isolated SLR release worktree; original app checkout untouched. Based on published 3.0 commit be49493, preserving the earlier Notion sync baseline.
 
@@ -8,9 +8,9 @@
 
 Browser review used a loopback-only fake provider and exact staged static files. All nine games started/resumed and paused in embedded 320×568 portrait and 844×390 landscape layouts. Canvas widths were 276px and 542px respectively; no horizontal overflow. Rat Run saved score/distance 7, exited to SLR, reopened, and restored the same paused round. All Games stays in the Arcade; Exit Arcade preserves the Settings screen, scroll/focus, main entrance state and closed launch notice. The Lab shortcut uses the same host controller.
 
-SLR theme context matched Cyrus, Amber, Piero and Felipe. Light mode with Blue accent produced light Arcade surfaces and accent #006eab after ready. Mobile header uses the owner name without a selector. Desktop 1280×720 Settings fits its collapsed controls, Lab door, ID and Arcade cabinet on one screen. 320px and 393px filter rows fit five adjacent type pills with compact actions below. No new game console errors observed; one pre-existing observer log from the earlier review origin remained in the cumulative tab log.
+SLR theme context matched Cyrus, Amber, Piero and Felipe. Light mode with Blue accent produced light Arcade surfaces and accent #006eab after ready. Mobile header uses the owner name without a selector. Desktop 1280×720 Settings fits its collapsed controls, Lab door, ID and Arcade cabinet on one screen. 320px and 393px filter rows fit five adjacent type pills with compact actions below. No game console errors observed. A final Back-navigation check caught a blank iframe history entry; frame navigation now replaces that entry, and browser Back returns to SLR. Earlier cumulative observer logs did not recur in the corrected navigation checks.
 
-The runtime graph uses 0.5.1 query versions throughout and scoped cache 20261203-12. Host CSS/module together are 11,904 bytes. Runtime hashes and exact totals are in build-manifest.json. Static navigation/gameplay/save paths add zero provider calls. Parent exit does not reload the main app. No additional announcement or push campaign is queued by this update; the 3.0 Lab Notice identifier is retained to avoid replay.
+The runtime graph uses 0.5.2 query versions throughout and scoped cache 20261203-13. Host CSS/module together are 11,904 bytes. Runtime hashes and exact totals are in build-manifest.json. Static navigation/gameplay/save paths add zero provider calls. Parent exit does not reload the main app. No additional announcement or push campaign is queued by this update; the 3.0 Lab Notice identifier is retained to avoid replay.
 
 ## Boundaries and remaining acceptance
 
@@ -20,10 +20,10 @@ Physical iPhone/iPad multitouch, orientation sensors, enlarged system text, inst
 
 ## Release and rollback
 
-The only backend source change is adding already-derived viewerSubject to the authenticated GET response. Existing security, credentials, rate/session/mix writes, push delivery and Notion records remain intact. Publish the compatible backend first, then GitHub Pages frontend. Revert this integration commit to restore the previous frontend without resetting later Notion sync changes; backend rollback target before this update is Worker version 09350f1c-6ce9-4032-8ec6-8f56391f38c0. No schema migration in 3.0.1. Root push runtime remains 3.0.0; it is separate from the Arcade cache version.
+The only backend source change is adding already-derived viewerSubject to the authenticated GET response. Existing security, credentials, rate/session/mix writes, push delivery and Notion records remain intact. Publish the compatible backend first, then GitHub Pages frontend. Revert this integration commit to restore the previous frontend without resetting later Notion sync changes; backend rollback target before this update is Worker version 09350f1c-6ce9-4032-8ec6-8f56391f38c0. No schema migration in 3.0.2. Root push runtime remains 3.0.0; it is separate from the Arcade cache version.
 
 ## Earlier game-mechanics evidence
 
-The 0.4 release exercised 900 random rounds, 200 connected mazes plus 200 loop/junction samples, 60 ordinary-input character/sector traversals, all eight Break rack clears, three solo circuit clears, pickup removal/jump timing, target-position score popups, Pairs aspect/hit tests, falling/caught/expired pills, multiball persistence, immutable checkpoints and once-only/practice-separated milestones. Game mechanics are unchanged in 0.5.1.
+The 0.4 release exercised 900 random rounds, 200 connected mazes plus 200 loop/junction samples, 60 ordinary-input character/sector traversals, all eight Break rack clears, three solo circuit clears, pickup removal/jump timing, target-position score popups, Pairs aspect/hit tests, falling/caught/expired pills, multiball persistence, immutable checkpoints and once-only/practice-separated milestones. Game mechanics are unchanged in 0.5.2.
 
 Existing Full Color/Retro Green renderer microbenchmarks and prior layout artifacts remain historical evidence, not new physical-phone performance claims.

@@ -2,7 +2,7 @@
   "record_type": "native-readiness-adoption",
   "app": "SLR Rat Arcade",
   "owner": "SLR",
-  "source_revision": "Arcade 0.5.1 / SLR 3.0.1; runtime hashes in build-manifest.json",
+  "source_revision": "Arcade 0.5.2 / SLR 3.0.2; runtime hashes in build-manifest.json",
   "assessed_at": "2026-12-03",
   "web_origin": "https://labrats.saltyviewfinder.com/arcade/",
   "bundle": {

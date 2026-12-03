@@ -1,4 +1,4 @@
-# Arcade 0.5.1 / SLR 3.0.1 request budget
+# Arcade 0.5.2 / SLR 3.0.2 request budget
 
 GitHub Pages static assets. Main adds one CSS and one module (under 12 KB combined) to support the cabinet entrance and lazy fullscreen frame. Opening Arcade uses the existing verified viewerSubject from the existing authenticated read: zero additional authentication, Notion, Worker or database reads. No new polling, analytics, shared score writes or retries.
 

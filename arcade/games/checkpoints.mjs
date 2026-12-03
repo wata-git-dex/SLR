@@ -1,7 +1,7 @@
-import {migrateEscape} from './escape-migrate.mjs?v=0.5.1';
-import {characters,ratTints,sector} from './escape-world.mjs?v=0.5.1';
-import {createGame} from './models.mjs?v=0.5.1';
-import {validProfile} from './storage.mjs?v=0.5.1';
+import {migrateEscape} from './escape-migrate.mjs?v=0.5.2';
+import {characters,ratTints,sector} from './escape-world.mjs?v=0.5.2';
+import {createGame} from './models.mjs?v=0.5.2';
+import {validProfile} from './storage.mjs?v=0.5.2';
 const ids=['tail','run','pairs','race','escape','break','vents','drop','maze'];
 const excluded=new Set(['rng','held','width','height','columns','cardHeight','cardWidth','platforms','hazards','world']);
 const validNumber=(v,min=-1e6,max=1e6)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;

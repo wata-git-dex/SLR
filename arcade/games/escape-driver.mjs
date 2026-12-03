@@ -1,3 +1,3 @@
-import {createGame} from './models.mjs?v=0.5.1';
-import {sector} from './escape-world.mjs?v=0.5.1';
+import {createGame} from './models.mjs?v=0.5.2';
+import {sector} from './escape-world.mjs?v=0.5.2';
 export function drive(g,seconds=150){g.start();for(let i=0;i<seconds*120&&g.status==='playing';i++){const p=g.player,b=g.boss,mode=sector(g.level).mode;g.input('attack',true);let moving=1;if(b?.hp>0&&p.x>b.x-80)moving=p.x>b.x-55?-1:0;g.input('right',moving>0);g.input('left',moving<0);const floor=g.platforms.find(f=>f.y===440&&p.x+p.w>f.x&&p.x<f.x+f.w);const gap=floor&&floor.x+floor.w-p.x<49&&floor.x+floor.w<g.world;const danger=g.hazards.some(h=>h.x>p.x-10&&h.x-p.x<64&&p.y+p.h>h.y);const enemy=g.enemies.some(e=>!e.dead&&e.x>p.x&&e.x-p.x<60);const bossJump=b?.hp>0&&b.active&&b.phase==='sweep';if(mode==='swim')g.input('jump',p.y>380);else if(p.ground&&(gap||danger||enemy||bossJump)){g.input('jump',true);g.input('jump',false)}g.step(1/120)}return {status:g.status,x:Math.round(g.player.x),life:g.lives,health:g.health,boss:g.boss?.hp,score:g.score,time:Math.round(g.elapsed)}}

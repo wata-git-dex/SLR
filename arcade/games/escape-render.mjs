@@ -1,4 +1,4 @@
-import {sector,characters,ratTints} from './escape-world.mjs?v=0.5.1';
+import {sector,characters,ratTints} from './escape-world.mjs?v=0.5.2';
 const themes={intake:['#172832','#293e46','#73b9b1'],grow:['#233d33','#3d6553','#c1cc7d'],vents:['#302a31','#5c4848','#db9d70'],reagent:['#282d46','#4d5577','#a6a4ed'],wash:['#173940','#2e6670','#84d2d3'],cold:['#203746','#46667e','#a6daef'],power:['#232438','#42425f','#c4a4ed'],roof:['#152637','#364a67','#e0b797'],core:['#302635','#5a3c50','#ef9b96']};
 function box(c,x,y,w,h,fill,stroke,r=3){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=1.5;c.stroke()}}
 function path(c,points,color,width=2){c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=color;c.lineWidth=width;c.stroke()}

@@ -1,5 +1,5 @@
-import {validProfile} from './storage.mjs?v=0.5.1';
-import {characters,ratTints} from './escape-world.mjs?v=0.5.1';
+import {validProfile} from './storage.mjs?v=0.5.2';
+import {characters,ratTints} from './escape-world.mjs?v=0.5.2';
 const empty=profile=>({version:1,profile,character:'zip',tint:ratTints[profile]?profile:'cyrus',cleared:{}});
 export function decodeProgress(profile,raw){const d=JSON.parse(raw);if(d?.version!==1||d.profile!==profile||!characters[d.character]||!ratTints[d.tint]||!d.cleared||typeof d.cleared!=='object'||Array.isArray(d.cleared))throw Error('Unknown adventure record');for(const [k,v]of Object.entries(d.cleared)){if(!/^(1[0-5]|[1-9])$/.test(k)||!Number.isFinite(v.score)||v.score<0||v.score>1e6||!Number.isInteger(v.stars)||v.stars<1||v.stars>3||typeof v.runId!=='string')throw Error('Invalid sector record')}return d}
 export function unlocked(d){let n=1;while(n<=15&&d.cleared[n])n++;return Math.min(15,n)}
