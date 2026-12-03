@@ -1,0 +1,83 @@
+{
+  "error": null,
+  "graphics": "cartoon",
+  "viewport": {
+    "width": 1280,
+    "height": 720,
+    "dpr": 1
+  },
+  "results": [
+    {
+      "game": "tail",
+      "frames": 361,
+      "paintP95Ms": 0.3,
+      "paintMaxMs": 0.7,
+      "intervalP95Ms": 8.9,
+      "intervalMaxMs": 9.4
+    },
+    {
+      "game": "run",
+      "frames": 362,
+      "paintP95Ms": 0.4,
+      "paintMaxMs": 0.5,
+      "intervalP95Ms": 9.3,
+      "intervalMaxMs": 9.4
+    },
+    {
+      "game": "pairs",
+      "frames": 362,
+      "paintP95Ms": 0.5,
+      "paintMaxMs": 1.1,
+      "intervalP95Ms": 9.3,
+      "intervalMaxMs": 9.4
+    },
+    {
+      "game": "race",
+      "frames": 362,
+      "paintP95Ms": 0.4,
+      "paintMaxMs": 1.3,
+      "intervalP95Ms": 9.3,
+      "intervalMaxMs": 9.4
+    },
+    {
+      "game": "escape",
+      "frames": 361,
+      "paintP95Ms": 0.7,
+      "paintMaxMs": 1,
+      "intervalP95Ms": 9.3,
+      "intervalMaxMs": 9.4
+    },
+    {
+      "game": "break",
+      "frames": 362,
+      "paintP95Ms": 1,
+      "paintMaxMs": 1.1,
+      "intervalP95Ms": 9.2,
+      "intervalMaxMs": 9.4
+    },
+    {
+      "game": "vents",
+      "frames": 361,
+      "paintP95Ms": 0.4,
+      "paintMaxMs": 0.7,
+      "intervalP95Ms": 9.3,
+      "intervalMaxMs": 9.3
+    },
+    {
+      "game": "drop",
+      "frames": 362,
+      "paintP95Ms": 0.6,
+      "paintMaxMs": 0.7,
+      "intervalP95Ms": 9.2,
+      "intervalMaxMs": 9.4
+    },
+    {
+      "game": "maze",
+      "frames": 361,
+      "paintP95Ms": 0.5,
+      "paintMaxMs": 0.6,
+      "intervalP95Ms": 9.2,
+      "intervalMaxMs": 9.4
+    }
+  ]
+}

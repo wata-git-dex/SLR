@@ -945,6 +945,10 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
 :root.slr-ui header{padding-top:calc(var(--safe-t) + 18px);padding-bottom:18px}
 </style>
 <link rel="stylesheet" href="push/settings.css?v=2.6.18">
+
+<style id="slr-arcade-entry">
+.slrArcadeEntry{display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;padding:18px 16px 21px;margin:16px 0;border:1px solid rgba(var(--accent-rgb),.35);border-radius:15px;background:linear-gradient(120deg,rgba(var(--accent-rgb),.1),transparent 65%),var(--panel);color:var(--green);text-decoration:none}.slrArcadeEntry:after{content:'';position:absolute;bottom:0;left:0;right:0;height:5px;background:repeating-linear-gradient(130deg,transparent 0 9px,rgba(var(--accent-rgb),.45) 9px 16px)}.slrArcadeEntry>svg{width:42px;height:42px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.slrArcadeEntry>span{display:grid;gap:3px;min-width:0}.slrArcadeEntry small{font:8px 'Space Mono',monospace;letter-spacing:1.7px}.slrArcadeEntry strong{font:700 21px/1.25 'Space Grotesk',sans-serif;color:var(--text)}.slrArcadeEntry em{font:11px/1.5 'Space Grotesk',sans-serif;font-style:normal;color:var(--dim)}.slrArcadeEntry>b{font:600 12px 'Space Grotesk',sans-serif;margin-left:auto;white-space:nowrap}.slrArcadeEntry:focus-visible{outline:2px solid var(--green);outline-offset:3px}@media(max-width:370px){.slrArcadeEntry{gap:10px;padding:14px 12px 19px}.slrArcadeEntry strong{font-size:19px}.slrArcadeEntry>svg{width:34px;height:34px}.slrArcadeEntry em{font-size:10px}}
+</style>
 </head>
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
   <img id="lightboxImg" src="" alt="">
@@ -1252,6 +1256,7 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
     </section>
 </div>
+    <a class="slrArcadeEntry" href="arcade/" aria-label="Enter Rat Arcade"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h16l3 5-2 17H7L5 8Z"/><path d="M10 7h12v9H10ZM9 25l-3 5m17-5 3 5M11 21h4m-2-2v4"/><circle cx="21" cy="21" r="1"/></svg><span><small>AFTER HOURS</small><strong>Rat Arcade</strong><em>Nine games. One loose lab rat.</em></span><b aria-hidden="true">Play →</b></a>
     <div class="menuFoot">SLR <span id="menuVersion"></span> · Saltyview Productions</div>
   </div>
 </div>
@@ -1264,6 +1269,7 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <button class="labHubClose" id="labHubClose" aria-label="Exit Lab">Exit Lab <span aria-hidden="true">↗</span></button>
     </div>
     <div class="labHubBody">
+      <a class="slrArcadeEntry" href="arcade/" aria-label="Enter Rat Arcade"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h16l3 5-2 17H7L5 8Z"/><path d="M10 7h12v9H10ZM9 25l-3 5m17-5 3 5M11 21h4m-2-2v4"/><circle cx="21" cy="21" r="1"/></svg><span><small>AFTER HOURS</small><strong>Rat Arcade</strong><em>Nine games. One loose lab rat.</em></span><b aria-hidden="true">Play →</b></a>
       <div class="labHero">
         <h3>Community Stats</h3>
         <p>What the community has explored together.</p>
@@ -1315,16 +1321,15 @@ const WORKER_URL = 'https://slr-notion.cleanwataorg.workers.dev';
 let SLR_ACTIVE_WRITES=0;
 async function slrWrite(...args){SLR_ACTIVE_WRITES++;try{return await fetch(...args);}finally{SLR_ACTIVE_WRITES--;}}
 
-const APP_VERSION = 'v2.7.2';
+const APP_VERSION = 'v2.8.0';
 const LAB_NOTICE = {
-  id:'slr-v2.7.2', version:'Version 2.7.2', audience:'all',
-  title:'Scientist. Specimen. Both.',
-  copy:'Your mix experiments have five new badge series, all part of your overall Lab XP.',
+  id:'slr-v2.8.0', version:'Version 2.8.0', audience:'all',
+  title:'After Hours at the Lab.',
+  copy:'Rat Arcade is open. Find it in Settings or inside the Lab.',
   items:[
-    ['◎','Experiment & Replicate','Earn badges for two Sativas, two Indicas, Sativa + Indica, or trying another Rat’s recipe. Save your own result to qualify.'],
-    ['🌐','International Incident','Mix two recorded purchase countries. Unknown countries stay unknown.'],
-    ['◇','Ranks That Keep Going','Earn +25 XP at 1, 5, 10 and 25 distinct combinations, then every additional 25. See progress in your profile.'],
-    ['✦','A Clearer Mix','Separated leaf shapes and the familiar effect emojis, including Energized. Regular strain ratings stay separate.']
+    ['◈','Nine Games','Joint Tail, Rat Run, Lab Pairs, Rat Race, Lab Escape, Rat Break, Vent Rats, Specimen Drop and Midnight Munchies.'],
+    ['▣','Console Controls','Play with touch or a keyboard. Pause to change orientation, choose levels or return to the arcade.'],
+    ['★','Local Progress','High scores, paused rounds and once-only Arcade milestones save on this device. Arcade XP is separate from your SLR profile XP; Rat Race is solo.']
   ]
 };
 const MEMBER_LAB_NOTICES = {};

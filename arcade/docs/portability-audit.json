@@ -1,0 +1,45 @@
+{
+  "scope": "Static discovery only; no readiness, security or device certification. Matches require review; absence is not proof.",
+  "apps": [
+    {
+      "root": "/Users/sodium/Documents/ChatGPT/SODIUM/output/slr-rat-arcade-design-2026-12-03/play",
+      "assessment": "unverified",
+      "files_scanned": 23,
+      "findings": {
+        "relative_api_reference": [],
+        "browser_storage": [
+          {
+            "path": "app.mjs",
+            "lines": [
+              19
+            ]
+          }
+        ],
+        "service_worker": [
+          {
+            "path": "app.mjs",
+            "lines": [
+              62
+            ]
+          }
+        ],
+        "browser_navigation": [],
+        "browser_lifecycle": [
+          {
+            "path": "app.mjs",
+            "lines": [
+              50,
+              59
+            ]
+          }
+        ],
+        "browser_device_feature": []
+      },
+      "errors": [],
+      "capacitor_config": [],
+      "ios_directory_present": false,
+      "package": null,
+      "server_route_files": []
+    }
+  ]
+}

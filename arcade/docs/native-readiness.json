@@ -1,0 +1,34 @@
+{
+  "record_type": "native-readiness-adoption",
+  "app": "SLR Rat Arcade",
+  "owner": "SLR 2.0",
+  "source_revision": "Arcade 0.4.0; runtime hashes in build-manifest.json",
+  "assessed_at": "2026-12-03",
+  "web_origin": "https://labrats.saltyviewfinder.com/arcade/",
+  "bundle": {
+    "command": "Buildless static ES modules; node --test arcade/games/*.test.mjs",
+    "output": "arcade/",
+    "server_dependencies": []
+  },
+  "boundaries": {
+    "api_transport": "No API requests. Static same-origin assets only. Future shared-score adapter must be authenticated and server-validated.",
+    "session": "Explicit local Rat slots, separate from authenticated SLR identity. No credentials copied or read.",
+    "storage_and_migrations": "Versioned score/round/adventure/milestone/prefs adapters. Unknown originals preserved with export. Snapshot isolation; old fields default safely; legacy Escape route coordinates migrate once.",
+    "sync_and_idempotency": "No sync. Stable round IDs deduplicate terminal saves. Milestones once per game/slot. Local XP is not SLR XP.",
+    "routes": "Whitelisted game hash IDs; main app entries are static /arcade/ links. Return goes to /.",
+    "lifecycle": "Fixed 120Hz physics, bounded lag, one active RAF; pause on blur/hidden/leave. Orientation frame captures Start/Resume and releases on Pause.",
+    "web_install_behavior": "Worker and manifest scoped to /arcade/; no root push-worker edits. Explicit idle update only."
+  },
+  "native_capabilities_needed": [],
+  "browser_draft_migration_plan": "Existing local/private-test scores remain at their origin. Export recovery is supported; authenticated import/sync remains future work. Main SLR data keys never written.",
+  "evidence": {
+    "web_foundations_tested": "142 automated tests passed; 76 arcade tests. 18 staged all-game phone/landscape start/pause layout cases; no overflow, control targets >=44x44. Desktop rendering samples stored separately.",
+    "native_bundle_tested": null,
+    "device_accepted": null,
+    "distributed": null
+  },
+  "open_questions": [
+    "Physical iPhone/iPad multitouch, orientation sensors, enlarged text, standalone/offline and feel acceptance.",
+    "Authenticated shared leaderboards and SLR XP integration require a separate validated server adapter."
+  ]
+}
