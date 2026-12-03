@@ -1,0 +1,45 @@
+/* SLR Floating. Same commands and data; Classic keeps its original housing. */
+.floatingPortrait,.floatingProfileMeta,.floatingAddIcon,#arcadeDockBtn,.headerSearch{display:none}
+.layoutChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+:root.slr-ui.slr-floating #actionDock{width:min(720px,calc(100vw - var(--safe-l) - var(--safe-r) - 32px));height:180px;display:none;isolation:isolate}
+:root.slr-ui.slr-floating body.lab-open:not(.detail-open):not(.add-open) #actionDock{display:block}
+:root.slr-ui.slr-floating #actionDock::before{content:'';position:absolute;z-index:-1;inset:30px -16px calc(-1 * var(--phone-dock-bottom));background:linear-gradient(transparent,color-mix(in srgb,var(--ink) 88%,transparent));pointer-events:none}
+:root.slr-ui.slr-floating #actionDock .dockGroup{display:contents;pointer-events:none;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;isolation:auto}
+:root.slr-ui.slr-floating #actionDock .dockGroup::after{display:none}
+:root.slr-ui.slr-floating #actionDock .dockBtn{position:absolute;box-sizing:border-box;pointer-events:auto;min-width:46px;width:46px;height:46px;min-height:46px;padding:8px;display:grid;place-items:center;gap:0;flex:none;border-radius:50%;border:1px solid rgba(var(--accent-rgb),.32);background:var(--slr-solid);color:var(--text);box-shadow:inset 0 1px 0 #ffffff18,0 4px 12px #0003}
+:root.slr-ui.slr-floating.slr-glass #actionDock .dockBtn{background:linear-gradient(145deg,#ffffff12,transparent 65%),color-mix(in srgb,var(--slr-solid) 86%,transparent);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+:root.slr-ui.slr-floating #actionDock .dockBtn>span:not(.floatingPortrait,.floatingProfileMeta,.floatingAddIcon){display:none}
+:root.slr-ui.slr-floating #actionDock .dockBtn svg{width:25px;height:25px;padding:0;color:inherit;stroke-width:1.8}
+:root.slr-ui.slr-floating #labDockBtn{right:0;bottom:0}
+:root.slr-ui.slr-floating #addStrainBtn{right:0;bottom:60px}
+:root.slr-ui.slr-floating #arcadeDockBtn{right:0;bottom:120px}
+:root.slr-ui.slr-floating #actionDock #arcadeDockBtn svg{width:28px;height:26px;stroke-width:1.9}
+:root.slr-ui.slr-floating #actionDock .classicAddIcon{display:none}
+:root.slr-ui.slr-floating .floatingAddIcon{display:grid;place-items:center;position:relative;width:28px;height:28px}
+:root.slr-ui.slr-floating #actionDock .floatingLeaf{width:27px;height:27px;stroke-width:1.65}
+.floatingAddPlus{position:absolute;bottom:-2px;right:-4px;display:grid;place-items:center;width:13px;height:13px;border-radius:50%;background:var(--slr-solid);color:var(--green);font:700 15px/1 'Space Grotesk',sans-serif;box-shadow:0 0 0 2px var(--slr-solid)}
+:root.slr-ui.slr-floating #actionDock #blazeFab{left:50%;bottom:0;transform:translateX(-50%);width:66px;height:66px;min-width:66px;background:var(--selection-accent);color:#050607;border:3px solid color-mix(in srgb,var(--selection-accent) 24%,var(--ink));box-shadow:0 5px 20px #0004,0 0 0 1px rgba(var(--accent-rgb),.5);backdrop-filter:none;-webkit-backdrop-filter:none}
+:root.slr-ui.slr-floating #actionDock #blazeFab svg{width:31px;height:31px;fill:currentColor;stroke:none}
+:root.slr-ui.slr-floating:not(.slr-filled-selection) #actionDock #blazeFab{background:#030303;color:var(--selection-accent)}
+:root.slr-ui.slr-floating #actionDock #profileDockBtn{left:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px;padding:0;width:90px;height:auto;min-height:94px;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;text-align:left}
+:root.slr-ui.slr-floating .floatingPortrait{display:grid;place-items:center;width:56px;height:56px;border:2px solid var(--green);border-radius:50%;background:var(--ink);box-sizing:border-box;overflow:hidden;box-shadow:0 4px 12px #0004}
+.floatingPortrait img{display:block;width:48px;height:48px;object-fit:contain;filter:var(--member-icon-filter)}
+:root.slr-ui.slr-floating .floatingProfileMeta{display:grid;gap:3px;max-width:90px;color:var(--text)}
+.floatingProfileMeta b{font:600 13px/1.2 'Space Grotesk',sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:90px}
+.floatingProfileMeta small{font:400 11px/1.2 'Space Grotesk',sans-serif;color:var(--dim)}
+.floatingXpTrack{display:block;width:56px;height:3px;border-radius:2px;overflow:hidden;background:color-mix(in srgb,var(--text) 20%,transparent);margin:0 0 2px}
+.floatingXpTrack i{display:block;height:100%;width:var(--dock-level-progress,0%);background:var(--green)}
+:root.slr-ui.slr-floating body.lab-open main{padding-bottom:calc(var(--phone-dock-bottom) + 202px)}
+:root.slr-ui.slr-floating body.lab-open:not(.detail-open):not(.add-open) .toast{bottom:calc(var(--phone-dock-bottom) + 184px)}
+/* Search remains the existing input; the chevron still opens all filters. */
+:root.slr-ui.slr-floating .headerArcade{display:none}
+:root.slr-ui.slr-floating .headerSearch{display:grid;place-items:center;padding:8px;border:1px solid rgba(var(--accent-rgb),.4);background:var(--panel);color:var(--green);cursor:pointer}
+.headerSearch svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+:root.slr-ui.slr-floating header .hstat>button{border-radius:50%}
+:root.slr-ui.slr-floating #headerControls::before{right:66px}
+.headerSearch:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+@media(max-width:370px){:root.slr-ui.slr-floating header .brandbox{gap:7px}:root.slr-ui.slr-floating header .brandicon{width:34px;height:34px}:root.slr-ui.slr-floating header .hstat{gap:5px}:root.slr-ui.slr-floating header .hstat>button{width:36px;height:36px}}
+@media(max-height:500px) and (min-width:500px){:root.slr-ui.slr-floating #actionDock{height:94px}:root.slr-ui.slr-floating #arcadeDockBtn{right:120px;bottom:0}:root.slr-ui.slr-floating #addStrainBtn{right:60px;bottom:0}:root.slr-ui.slr-floating body.lab-open main{padding-bottom:calc(var(--phone-dock-bottom) + 110px)}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:root.slr-ui.slr-floating.slr-glass #actionDock .dockBtn{background:var(--slr-solid);backdrop-filter:none;-webkit-backdrop-filter:none}:root.slr-ui.slr-floating #actionDock #profileDockBtn{background:transparent}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root.slr-ui.slr-floating.slr-glass #actionDock .dockBtn{background:var(--slr-solid)}}
+@media(forced-colors:active){:root.slr-ui.slr-floating #actionDock .dockBtn,:root.slr-ui.slr-floating #actionDock #blazeFab{background:ButtonFace!important;color:ButtonText!important;border:1px solid ButtonText;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}:root.slr-ui.slr-floating #actionDock #profileDockBtn{border:0;background:transparent!important}.floatingPortrait{border-color:CanvasText!important}.floatingAddPlus{background:Canvas;color:CanvasText;box-shadow:none}.floatingXpTrack i{background:Highlight}:root.slr-ui.slr-floating #actionDock::before{display:none}}

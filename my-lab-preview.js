@@ -142,7 +142,9 @@
   function currentProgress(){return engine.calculateMember(normalizeContext(),CURRENT_MEMBER);}
   function updateProfileXp(){
     const value=document.getElementById('profileXpValue');if(!value)return;
-    value.textContent=CURRENT_MEMBER&&SLR_MIXES_AVAILABLE?currentProgress().totalXp.toLocaleString():'—';
+    const progress=CURRENT_MEMBER?currentProgress():null;
+    value.textContent=progress&&SLR_MIXES_AVAILABLE?progress.totalXp.toLocaleString():'—';
+    window.updateDockProfile?.(progress);
   }
   function orderedAchievements(items){
     return items.map((item,index)=>({...item,_catalogIndex:index})).sort((a,b)=>{
