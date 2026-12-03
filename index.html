@@ -949,7 +949,7 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <style id="slr-arcade-entry">
 .slrArcadeEntry{display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;padding:18px 16px 21px;margin:16px 0;border:1px solid rgba(var(--accent-rgb),.35);border-radius:15px;background:linear-gradient(120deg,rgba(var(--accent-rgb),.1),transparent 65%),var(--panel);color:var(--green);text-decoration:none}.slrArcadeEntry:after{content:'';position:absolute;bottom:0;left:0;right:0;height:5px;background:repeating-linear-gradient(130deg,transparent 0 9px,rgba(var(--accent-rgb),.45) 9px 16px)}.slrArcadeEntry>svg{width:42px;height:42px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.slrArcadeEntry>span{display:grid;gap:3px;min-width:0}.slrArcadeEntry small{font:8px 'Space Mono',monospace;letter-spacing:1.7px}.slrArcadeEntry strong{font:700 21px/1.25 'Space Grotesk',sans-serif;color:var(--text)}.slrArcadeEntry em{font:11px/1.5 'Space Grotesk',sans-serif;font-style:normal;color:var(--dim)}.slrArcadeEntry>b{font:600 12px 'Space Grotesk',sans-serif;margin-left:auto;white-space:nowrap}.slrArcadeEntry:focus-visible{outline:2px solid var(--green);outline-offset:3px}@media(max-width:370px){.slrArcadeEntry{gap:10px;padding:14px 12px 19px}.slrArcadeEntry strong{font-size:19px}.slrArcadeEntry>svg{width:34px;height:34px}.slrArcadeEntry em{font-size:10px}}
 </style>
-</head>
+<style>.labNoticeActions{display:flex;gap:8px;align-items:center}.labNoticeActions>a{display:grid;place-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--green);border-radius:10px;background:var(--green);color:var(--ink);font:700 12px Space Grotesk,sans-serif;text-decoration:none;white-space:nowrap}.labNoticeActions>.labNoticeDone{flex:1;min-height:44px;width:auto;margin:0}.labNoticeActions>[hidden]{display:none}</style></head>
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
   <img id="lightboxImg" src="" alt="">
 </div>
@@ -1161,17 +1161,12 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 <aside class="labNotice" id="labNotice" role="dialog" aria-modal="false" aria-labelledby="labNoticeTitle">
   <div class="labNoticeHead">
-    <div><div class="labNoticeLabel" id="labNoticeLabel">↻ Lab notice · version 2.0.0</div><div class="labNoticeTitle" id="labNoticeTitle">The Lab Rats have arrived.</div></div>
+    <div><div class="labNoticeLabel" id="labNoticeLabel">↻ Lab notice · version 3.0.0</div><div class="labNoticeTitle" id="labNoticeTitle">Rat Arcade is open 🐀🕹️</div></div>
     <button class="labNoticeClose" id="labNoticeClose" aria-label="Close lab notice">✕</button>
   </div>
-  <div class="labNoticeCopy" id="labNoticeCopy">A quick specimen report before you get back to blazing:</div>
-  <ul class="labNoticeList" id="labNoticeList">
-    <li><span class="labNoticeIcon">⌕</span><span><b>Cleaner home controls</b>Search and New Strain are easier to spot; Refresh now lives beside your profile.</span></li>
-    <li><span class="labNoticeIcon">⚑</span><span><b>Country tracking</b>Add where a strain was purchased, then filter the shared lab by country.</span></li>
-    <li><span class="labNoticeIcon">◐</span><span><b>Your accent color</b>SLR uses dark mode, with accent choices for supported accounts.</span></li>
-    <li><span class="labNoticeIcon">✓</span><span><b>Lab Notices</b>Future updates will explain themselves here. You only see each notice once.</span></li>
-  </ul>
-  <button class="labNoticeDone" id="labNoticeDone">Close notice</button>
+  <div class="labNoticeCopy" id="labNoticeCopy">Welcome to SLR 3.0. Nine games are waiting. Come play.</div>
+  <ul class="labNoticeList" id="labNoticeList"><li><span class="labNoticeIcon">◈</span><span><b>Nine Games</b>Play with touch or a keyboard. Find Rat Arcade in Settings or inside the Lab.</span></li><li><span class="labNoticeIcon">★</span><span><b>Local Progress</b>Scores and Arcade milestones stay on this device, separate from profile XP.</span></li></ul>
+  <div class="labNoticeActions"><a id="labNoticeArcade" href="arcade/">Open Arcade</a><button class="labNoticeDone" id="labNoticeDone">Close notice</button></div>
 </aside>
 
 <div class="menuOverlay" id="menuOverlay">
@@ -1321,11 +1316,11 @@ const WORKER_URL = 'https://slr-notion.cleanwataorg.workers.dev';
 let SLR_ACTIVE_WRITES=0;
 async function slrWrite(...args){SLR_ACTIVE_WRITES++;try{return await fetch(...args);}finally{SLR_ACTIVE_WRITES--;}}
 
-const APP_VERSION = 'v2.8.0';
+const APP_VERSION = 'v3.0.0';
 const LAB_NOTICE = {
-  id:'slr-v2.8.0', version:'Version 2.8.0', audience:'all',
-  title:'After Hours at the Lab.',
-  copy:'Rat Arcade is open. Find it in Settings or inside the Lab.',
+  id:'slr-v3.0.0', version:'Version 3.0.0', audience:'all', arcade:true,
+  title:'Rat Arcade is open 🐀🕹️',
+  copy:'Welcome to SLR 3.0. Nine games are waiting. Come play.',
   items:[
     ['◈','Nine Games','Joint Tail, Rat Run, Lab Pairs, Rat Race, Lab Escape, Rat Break, Vent Rats, Specimen Drop and Midnight Munchies.'],
     ['▣','Console Controls','Play with touch or a keyboard. Pause to change orientation, choose levels or return to the arcade.'],
@@ -5073,6 +5068,7 @@ function configureLabNotice(){
   label.textContent='↻ Lab notice · '+notice.version.toLowerCase();
   title.textContent=notice.title;
   copy.textContent=notice.copy;
+  document.getElementById('labNoticeArcade').hidden=!notice.arcade;
   list.innerHTML=notice.items.map(item=>'<li><span class="labNoticeIcon">'+item[0]+'</span><span><b>'+item[1]+'</b>'+item[2]+'</span></li>').join('');
   document.getElementById('menuNoticeVersion').textContent=notice.version;
   document.getElementById('menuNoticeSummary').innerHTML='<b>'+notice.title+'</b><br>'+notice.items.map(item=>item[0]+' '+item[1]+': '+item[2]).join('<br><br>');
@@ -5188,7 +5184,7 @@ showCheckingGate();refresh(true);
 <script src="my-lab-preview.js?v=2.7.2"></script>
 <link rel="stylesheet" href="mixes/mixes.css?v=2.7.2">
 <script type="module" src="mixes/app.mjs?v=2.7.2"></script>
-<script type="module" src="push/settings.mjs?v=2.6.18"></script>
+<script type="module" src="push/settings.mjs?v=3.0.0"></script>
 <script type="module" src="assets/navigation/slr-navigation.mjs"></script>
 </body>
 </html>

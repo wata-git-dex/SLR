@@ -48,7 +48,7 @@ export class NotificationClient {
     sub ||= await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:keyBytes(this.state.publicKey)});
     try{
       if(owner!==this.identity()||generation!==this.generation)throw Error('Account changed. Open settings again.');
-      const result=await this.request('subscribe',{subscription:sub.toJSON()});if(owner!==this.identity()||generation!==this.generation)throw Error('Account changed. Open settings again.');this.deviceId=result.id;this.device={subject:owner,id:result.id};try{localStorage.setItem('slr.push.device.v1',JSON.stringify(this.device));}catch{}
+      const result=await this.request('subscribe',{subscription:sub.toJSON(),announcements:installed?.announcements===true});if(owner!==this.identity()||generation!==this.generation)throw Error('Account changed. Open settings again.');this.deviceId=result.id;this.device={subject:owner,id:result.id};try{localStorage.setItem('slr.push.device.v1',JSON.stringify(this.device));}catch{}
     }catch(error){await sub.unsubscribe().catch(()=>{});throw error;}
     return this.refresh();
   }
@@ -67,7 +67,9 @@ export class NotificationClient {
     if(!sub||globalThis.Notification?.permission!=='granted')return;
     if(this.device?.subject!==owner||!this.state?.devices?.some(d=>d.id===this.device.id)){await sub.unsubscribe();this.deviceId=null;return;}
     if(owner!==this.identity()||generation!==this.generation)return;
-    const result=await this.request('subscribe',{subscription:sub.toJSON()});
+    const installed=await workerMessage(reg.active,{type:'SLR_VERSION'}).catch(()=>null);
+    if(owner!==this.identity()||generation!==this.generation)return;
+    const result=await this.request('subscribe',{subscription:sub.toJSON(),announcements:installed?.announcements===true});
     if(owner===this.identity()&&generation===this.generation)this.deviceId=result.id;
   }
 }

@@ -1,4 +1,4 @@
-# Arcade 0.4.0 / SLR 2.8.0 validation
+# Arcade 0.4.0 / SLR 3.0.0 validation
 
 2026-12-03. Release staged from `origin/main` 54d9e81 in an isolated worktree. Original SLR checkout remains untouched. Notion sync data/photo changes are included from the latest remote baseline.
 
@@ -16,7 +16,7 @@ Both screen looks exercised every renderer for three seconds at 1280×720, DPR1.
 
 Scoped worker displayed Offline assets ready locally. Cache-hit/offline/scope/explicit-update tests pass. No physical airplane-mode or standalone-phone test is claimed. Static source introduces zero API/provider calls during gameplay or local saves.
 
-Local root SLR displayed the 2.8.0 landing page and preserved its invite gate. Signed-in add/rate writes were covered by fixtures, not exercised against production. The main HTTPS baseline was verified as GitHub Pages v2.7.2 before publication.
+Local root SLR displayed the 3.0.0 landing page and preserved its invite gate. Signed-in add/rate writes were covered by fixtures, not exercised against production. The main HTTPS baseline was verified as GitHub Pages v2.7.2 before publication.
 
 ## Remaining acceptance
 
@@ -24,4 +24,6 @@ Physical iPhone/iPad multitouch, sensors, enlarged text, installed mode, offline
 
 ## Release and rollback
 
-Runtime file hashes and 253,920-byte static budget: build-manifest.json. Main entries, guides and What's New are the only existing product files changed. Root worker.js, push worker/sw.js, achievements engine, mix implementation, credential handling and Notion records are unchanged. Revert only this arcade release commit to roll back; do not reset later Notion sync commits. The scoped arcade worker stays within /arcade/.
+Runtime file hashes and 253,920-byte static budget: build-manifest.json. Main entries, guides and What's New introduce the Arcade. The 3.0 follow-up also updates the existing push worker/client/delivery modules for the explicitly authorized launch message. Worker entry worker.js, achievements engine, mix implementation, credential handling and Notion records are unchanged. Revert only this arcade release commit to roll back; do not reset later Notion sync commits. The scoped arcade worker stays within /arcade/.
+
+SLR 3.0 launch follow-up: 145 source tests plus compiled Worker v1 fixtures pass. Notification capability migration preserves subscriptions/preferences. Launch event uses existing account-alert opt-in, stable per-subject ID, per-device unique delivery, explicit active-invite revalidation, same-origin Arcade tap and fixed public text. Old worker versions defer until the 3.0 capability is confirmed; no wrong device-status message is sent. The existing push source changed only for this authorized launch announcement.

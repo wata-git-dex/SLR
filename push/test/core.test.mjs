@@ -12,7 +12,7 @@ import appWorker from '../../worker.js';
 import {arm,runAlarm,kickDelivery} from '../scheduler.mjs';
 const b64=bytes=>Buffer.from(bytes).toString('base64url');
 function db(){
- const sqlite=new DatabaseSync(':memory:');sqlite.exec(readFileSync(new URL('../migrations/0001.sql',import.meta.url),'utf8'));sqlite.exec(readFileSync(new URL('../migrations/0002-mixes.sql',import.meta.url),'utf8'));
+ const sqlite=new DatabaseSync(':memory:');sqlite.exec(readFileSync(new URL('../migrations/0001.sql',import.meta.url),'utf8'));sqlite.exec(readFileSync(new URL('../migrations/0002-mixes.sql',import.meta.url),'utf8'));sqlite.exec(readFileSync(new URL('../migrations/0003-announcements.sql',import.meta.url),'utf8'));
  return {sqlite,prepare(sql){return {bind(...args){const stmt=sqlite.prepare(sql);return {async first(){return stmt.get(...args)||null;},async all(){return {results:stmt.all(...args)};},async run(){return stmt.run(...args);}};}};},async batch(statements){return Promise.all(statements.map(s=>s.all()));}};
 }
 const request=(path,subject='alice',data)=>new Request('https://internal'+path,{method:data===undefined?'GET':'POST',headers:{'x-slr-app':'stoned-lab-rats','x-slr-subject':subject},body:data===undefined?undefined:JSON.stringify(data)});
@@ -245,4 +245,23 @@ test('read-all invalidates a pending pre-ack refresh and rejects a late old-acco
   assert.equal(client.state.unread,1);assert.deepEqual(badges,[1]);
   let acknowledge;client.request=()=>new Promise(resolve=>acknowledge=resolve);const pending=client.markAllRead();owner='bob';client.reset();acknowledge({ok:true});await pending;assert.equal(client.state,null);assert.deepEqual(badges,[1,0]);
  }finally{if(descriptor)Object.defineProperty(globalThis,'navigator',descriptor);else delete globalThis.navigator;}
+});
+
+test('launch delivery waits for a capable worker without consuming attempts, then sends once',async()=>{
+ const DB=db(),env={DB,...await keys()},s=await subscription();const saved=await(await handle(request('/subscribe','alice',{subscription:s}),env)).json();DB.sqlite.exec("UPDATE deliveries SET status='sent'");
+ const id='release:slr-3.0.0:alice';await emit(DB,'alice',id,'account');let sent=0;
+ await drain(env,async()=>{sent++;return new Response('',{status:201})},Date.now()+1000,async()=>true);
+ assert.equal(sent,0);assert.equal(DB.sqlite.prepare('SELECT attempts FROM deliveries WHERE event_id=?').get(id).attempts,0);
+ await handle(request('/subscribe','alice',{subscription:s,announcements:true}),env);
+ await drain(env,async()=>{sent++;return new Response('',{status:201})},Date.now()+1000,async()=>true);
+ await drain(env,async()=>{sent++;return new Response('',{status:201})},Date.now()+2000,async()=>true);
+ assert.equal(sent,1);assert.equal(DB.sqlite.prepare('SELECT status FROM deliveries WHERE event_id=?').get(id).status,'sent');
+ await handle(request('/subscribe','alice',{subscription:s}),env);assert.equal(DB.sqlite.prepare('SELECT announcement_capable FROM subscriptions WHERE id=?').get(saved.id).announcement_capable,1);
+});
+test('launch honors disabled account alerts and expires old-worker jobs after seven days',async()=>{
+ const DB=db(),env={DB,...await keys()},s=await subscription();await handle(request('/subscribe','alice',{subscription:s,announcements:true}),env);DB.sqlite.exec("UPDATE deliveries SET status='sent'; UPDATE subscriptions SET account_enabled=0");await emit(DB,'alice','release:slr-3.0.0:disabled','account');assert.equal(DB.sqlite.prepare("SELECT count(*) n FROM deliveries WHERE event_id='release:slr-3.0.0:disabled'").get().n,0);
+ DB.sqlite.exec('UPDATE subscriptions SET account_enabled=1,announcement_capable=0');const now=Date.now(),id='release:slr-3.0.0:old';await emit(DB,'alice',id,'account',now-8*86400000);DB.sqlite.prepare('INSERT OR IGNORE INTO deliveries(event_id,subscription_id,due) SELECT ?,id,? FROM subscriptions').run(id,now-1);await drain(env,async()=>{throw Error('must not send')},now,async()=>true);assert.equal(DB.sqlite.prepare('SELECT status FROM deliveries WHERE event_id=?').get(id).status,'failed');
+});
+test('launch worker uses fixed public text and opens only the same-origin arcade',async()=>{
+ const handlers={},shown=[],opened=[];const self={location:{origin:'https://labrats.saltyviewfinder.com'},navigator:{},registration:{showNotification:async(...a)=>shown.push(a)},clients:{matchAll:async()=>[],openWindow:async url=>opened.push(url)},addEventListener:(type,fn)=>handlers[type]=fn};vm.runInNewContext(readFileSync(new URL('../sw-runtime.js',import.meta.url),'utf8'),{self,URL});self.installSLRNotifications({version:'3.0.0',icon:'/rat.png'});let pending;handlers.push({data:{json:()=>({id:'release:slr-3.0.0:alice',category:'account',title:'untrusted',body:'private',url:'/arcade/'})},waitUntil:p=>pending=p});await pending;assert.equal(shown[0][0],'Rat Arcade is open 🐀🕹️');assert.equal(shown[0][1].body,'Nine games are waiting. Come play.');handlers.notificationclick({notification:{close(){},data:shown[0][1].data},waitUntil:p=>pending=p});await pending;assert.equal(opened[0],'https://labrats.saltyviewfinder.com/arcade/');
 });

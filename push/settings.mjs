@@ -1,4 +1,4 @@
-import {NotificationClient,installationRequired,workerMessage,badge} from './client.mjs?v=2.6.17';
+import {NotificationClient,installationRequired,workerMessage,badge} from './client.mjs?v=3.0.0';
 import {checkAppUpdate,applyAppUpdate} from './updates.mjs';
 const host=window.SLRPushHost;
 const root=document.getElementById('slrPush'),updates=document.getElementById('slrUpdates');
@@ -55,9 +55,11 @@ function render(){
   if(!state.events.length)events.append(make('p','No notifications yet. New achievements will appear here.'));
   state.events.forEach(event=>{
     const row=make('div');row.className='slrPushRow';if(event.read_at===null)row.dataset.unread='';
-    const label=make('span',event.category==='achievement'?'New achievement':event.category==='test'?'Test notification':'Device enabled');const time=make('time',new Date(event.created).toLocaleString());time.dateTime=new Date(event.created).toISOString();label.append(time);row.append(label);
+    const launch=event.id.startsWith('release:slr-3.0.0:');
+    const label=make('span',launch?'Rat Arcade is open 🐀🕹️':event.category==='achievement'?'New achievement':event.category==='test'?'Test notification':'Device enabled');const time=make('time',new Date(event.created).toLocaleString());time.dateTime=new Date(event.created).toISOString();label.append(time);row.append(label);
     const read=async()=>{await request('read',{ids:[event.id]});await refresh(true);};
-    if(event.category==='achievement')row.append(button('View',async()=>{await read();host.profile();}));
+    if(launch)row.append(button('Open Arcade',async()=>{await read();location.assign('/arcade/');}));
+    else if(event.category==='achievement')row.append(button('View',async()=>{await read();host.profile();}));
     else if(event.read_at===null)row.append(button('Mark read',read,true));events.append(row);
   });
   get('pushRead').disabled=busy||!state.unread||!Number.isSafeInteger(state.readThrough);

@@ -47,3 +47,11 @@ Notifications stay in Lab Settings → Notifications. SLR deliberately keeps its
 State returns a snapshot cursor `readThrough`, alongside total unread and at most 50 event rows, using one D1 transactional batch. Explicit `read-all` updates only this authenticated app/account's unread rows through that cursor, covering every page. Events are append-only; later inserted rows have larger SQLite rowids, so same-timestamp/backdated arrivals during acknowledgement remain unread. Do not introduce event deletion/rowid-rewriting retention without migrating this cursor contract. The legacy per-event read API remains compatible.
 
 After success the client invalidates older unfinished reads and refreshes authoritative state before changing settings unread counts/the OS badge. Offline/server failures retain counts. A failed follow-up read may leave the old count visible until a successful refresh; it never pretends all alerts were cleared. Account changes reject late responses. The Worker still requires canonical Origin and freshly validated invite identity; no browser subject/app is trusted.
+
+## SLR 3.0 launch announcement
+
+Migration 0003 adds a per-subscription worker capability flag, default off. The fixed `release:slr-3.0.0:<subject>` account event introduces Rat Arcade with a same-origin `/arcade/` target. It uses existing account/device-alert preferences and unique delivery keys. No arbitrary browser-provided message or recipient emitter was added.
+
+The 3.0 worker advertises announcement support; existing opted-in foreground reconciliation reports it and makes pending launch jobs due. Older workers defer without consuming transport attempts, rather than displaying the wrong generic device message. Deferred launch jobs expire after seven days. The provider send still revalidates active invites, preferences and read state and keeps existing bounded retries. A successful provider receipt is not physical alert-display acceptance.
+
+This one launch campaign is explicitly user-authorized on 3 December 2026. Do not enqueue another broadcast without authorization. The stable campaign ID makes queue creation idempotent. Exact operation/deployment evidence is outside the public source under `output/slr-3-launch-20261203/`.

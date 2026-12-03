@@ -54,10 +54,11 @@ export async function handle(request,env) {
     const count=await statement(db,'SELECT count(*) AS total FROM subscriptions WHERE app=? AND subject=?',APP,subject).first();
     if(!owner&&count.total>=20)fail('Remove an old device before registering another',409);
     const id=owner?.id||crypto.randomUUID();
-    await statement(db,`INSERT INTO subscriptions(id,app,subject,endpoint,p256dh,auth,created,updated) VALUES(?,?,?,?,?,?,?,?)
-      ON CONFLICT(endpoint) DO UPDATE SET p256dh=excluded.p256dh,auth=excluded.auth,updated=excluded.updated WHERE subject=excluded.subject AND app=excluded.app`,id,APP,subject,s.endpoint,s.keys.p256dh,s.keys.auth,now,now).run();
+    await statement(db,`INSERT INTO subscriptions(id,app,subject,endpoint,p256dh,auth,created,updated,announcement_capable) VALUES(?,?,?,?,?,?,?,?,?)
+      ON CONFLICT(endpoint) DO UPDATE SET p256dh=excluded.p256dh,auth=excluded.auth,updated=excluded.updated,announcement_capable=CASE WHEN ?=1 THEN excluded.announcement_capable ELSE subscriptions.announcement_capable END WHERE subject=excluded.subject AND app=excluded.app`,id,APP,subject,s.endpoint,s.keys.p256dh,s.keys.auth,now,now,Number(data.announcements===true),Number(typeof data.announcements==='boolean')).run();
     const saved=await statement(db,'SELECT id,created FROM subscriptions WHERE endpoint=? AND subject=? AND app=?',s.endpoint,subject,APP).first();
     if(!saved)fail('Subscription belongs to another account',409);
+    if(data.announcements===true)await statement(db,"UPDATE deliveries SET due=? WHERE subscription_id=? AND status='pending' AND event_id LIKE 'release:slr-3.0.0:%'",now,saved.id).run();
     await emit(db,subject,`device:${saved.id}`,'account',saved.created);
     return reply({id:saved.id});
   }
@@ -98,6 +99,13 @@ export async function drain(env,send=fetch,now=Date.now(),authorized=async()=>fa
   const db=env.DB;
   const rows=(await statement(db,`SELECT d.event_id,d.subscription_id FROM deliveries d WHERE d.status='pending' AND d.due<=? AND d.attempts<5 ORDER BY d.due LIMIT 25`,now).all()).results;
   for(const row of rows) {
+    if(row.event_id.startsWith('release:slr-3.0.0:')){
+      const capable=await statement(db,'SELECT announcement_capable FROM subscriptions WHERE id=?',row.subscription_id).first();
+      if(!capable?.announcement_capable){
+        // Never send a launch payload to an old worker that would display device-status text.
+        await statement(db,"UPDATE deliveries SET due=?,status=CASE WHEN (SELECT created FROM events WHERE id=?)<? THEN 'failed' ELSE status END WHERE event_id=? AND subscription_id=? AND status='pending'",now+3600000,row.event_id,now-7*86400000,row.event_id,row.subscription_id).run();continue;
+      }
+    }
     const lease=crypto.randomUUID();
     const claimed=await statement(db,`UPDATE deliveries SET lease=?,attempts=attempts+1,due=? WHERE event_id=? AND subscription_id=? AND status='pending' AND due<=? AND attempts<5 RETURNING attempts`,lease,now+120000,row.event_id,row.subscription_id,now).first();
     if(!claimed)continue;
@@ -112,7 +120,7 @@ export async function drain(env,send=fetch,now=Date.now(),authorized=async()=>fa
     try {
       if(!validEndpoint(item.endpoint))status=410;
       else {
-        const payload=await buildPushPayload({data:JSON.stringify({id:row.event_id,category:item.category,unread:count.unread,url:'/#notifications'}),options:{ttl:300,urgency:'normal'}},
+        const payload=await buildPushPayload({data:JSON.stringify({id:row.event_id,category:item.category,unread:count.unread,url:row.event_id.startsWith('release:slr-3.0.0:')?'/arcade/':'/#notifications'}),options:{ttl:300,urgency:'normal'}},
           {endpoint:item.endpoint,keys:{p256dh:item.p256dh,auth:item.auth}},
           {publicKey:env.VAPID_PUBLIC_KEY,privateKey:env.VAPID_PRIVATE_KEY,subject:'https://labrats.saltyviewfinder.com'});
         const response=await send(item.endpoint,{...payload,redirect:'manual',signal:AbortSignal.timeout(10000)});status=response.status;
