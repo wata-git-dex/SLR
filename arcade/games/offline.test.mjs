@@ -10,3 +10,12 @@ test('Arcade worker never intercepts other app routes or write requests',()=>{co
 test('A cached game module is returned while network access is unavailable',async()=>{const {events,cached}=worker();let response;events.fetch({request:{url:'https://example.test/arcade/play/app.mjs',method:'GET'},respondWith:p=>response=p});assert.deepEqual(await response,cached)});
 
 test('Worker activates an update only after the explicit idle-update message',()=>{const {events,context}=worker();let activated=0;context.self.skipWaiting=()=>activated++;events.message({data:{type:'other'}});assert.equal(activated,0);events.message({data:{type:'ACTIVATE_WHEN_IDLE'}});assert.equal(activated,1)});
+test('offline cache includes the exact versioned entry module graph',async()=>{
+ const {events,context}=worker();let pending;events.install({waitUntil:p=>pending=p});await pending;
+ const base=new URL('../',import.meta.url),assets=new Set(context.assets.map(path=>new URL(path,base).href));
+ for(const asset of context.assets){
+  const url=new URL(asset,base);if(!url.pathname.endsWith('.mjs'))continue;
+  const text=readFileSync(fileURLToPath(url),'utf8');
+  for(const match of text.matchAll(/\bfrom\s+['"]([^'"]+)['"]/g))if(match[1].startsWith('.'))assert(assets.has(new URL(match[1],url).href),'Offline dependency missing: '+match[1]);
+ }
+});

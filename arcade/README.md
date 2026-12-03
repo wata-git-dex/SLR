@@ -1,6 +1,6 @@
-# SLR Rat Arcade — 0.5.2
+# SLR Rat Arcade — 0.5.3
 
-SLR 3.0.2 owns this module. The header, Settings cabinet and Lab header open it in a same-origin fullscreen frame inside SLR. Exit Arcade restores the previous SLR view, scroll and focus without replaying the entrance or launch notice. Direct /arcade/ links enter through /#arcade. No native release. The existing authenticated read now includes its already-derived viewerSubject; no new API request or write.
+SLR 3.1.1 owns this module. The header, Settings cabinet and Lab header open it in a same-origin fullscreen frame inside SLR. Exit Arcade restores the previous SLR view, scroll and focus without replaying the entrance or launch notice. Direct /arcade/ links enter through /#arcade. No native release. The existing authenticated read now includes its already-derived viewerSubject; no new API request or write.
 
 ## Run and verify
 
@@ -22,6 +22,12 @@ From the SLR repository: `python3 -m http.server 8996 --bind 127.0.0.1`. Open `/
 
 ## Refinements
 
-Two molded cartridge choices; visible Retro Green shelf preview; pixel hearts and separate lives; trailing Joint Tail ember; rail/crate guidance and disappearing pickups; floating match/hit scores; adaptive Pairs grid; Levels & Modes in the game menu; looped mazes with queued turns; three solo circuits; eight Break racks and falling W / S / 3× / ↓ capsules, with timed width/slow effects and multiball persistence.
+Two molded console styles; saved Grid/Slider shelf, larger phone covers, local search and A–Z order; full-color games; pixel hearts and separate lives; trailing Joint Tail ember; rail/crate guidance and disappearing pickups; floating match/hit scores; adaptive Pairs grid; Levels & Modes in the game menu; looped mazes with queued turns; three solo circuits; eight Break racks and falling W / S / 3× / ↓ capsules, with timed width/slow effects and multiball persistence.
 
 Phone/tablet hardware acceptance, real multitouch, sensors, standalone offline reopening and game difficulty still need user playtesting. Desktop layout and renderer checks are preliminary evidence.
+
+## 3.1.1 startup and browsing
+
+The embedded entry reports bootstrap, ready and module-load failure separately. The parent probes readiness only at bounded startup points, rearms its timeout for each explicit Retry, and uses a fresh entry URL on Retry while reusing versioned modules. Close cancels pending startup work; stale blank-frame loads do not close a new launch. Exact same-origin/source checks remain intact.
+
+Grid or Slider is saved in the existing display-preference record; old records default to an adaptive view. Phones use large cover artwork; larger screens retain cartridge art. Search and A–Z sorting are local. Games appear before Arcade Progress. Retro Green is removed from hosted shelf and Escape options; saved scores/rounds remain unchanged. The separate renderer diagnostic retains legacy visual comparison only.

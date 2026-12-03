@@ -43,3 +43,17 @@
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:root.slr-ui.slr-floating.slr-glass #actionDock .dockBtn{background:var(--slr-solid);backdrop-filter:none;-webkit-backdrop-filter:none}:root.slr-ui.slr-floating #actionDock #profileDockBtn{background:transparent}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root.slr-ui.slr-floating.slr-glass #actionDock .dockBtn{background:var(--slr-solid)}}
 @media(forced-colors:active){:root.slr-ui.slr-floating #actionDock .dockBtn,:root.slr-ui.slr-floating #actionDock #blazeFab{background:ButtonFace!important;color:ButtonText!important;border:1px solid ButtonText;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}:root.slr-ui.slr-floating #actionDock #profileDockBtn{border:0;background:transparent!important}.floatingPortrait{border-color:CanvasText!important}.floatingAddPlus{background:Canvas;color:CanvasText;box-shadow:none}.floatingXpTrack i{background:Highlight}:root.slr-ui.slr-floating #actionDock::before{display:none}}
+/* Each control has its own shadow; cards stay clear between the controls. */
+:root.slr-ui.slr-floating #actionDock::before{display:none}
+:root.slr-ui.slr-floating #actionDock .dockBtn{box-shadow:inset 0 1px 0 #ffffff18,0 3px 14px #0007}
+:root.slr-ui.slr-floating #actionDock #blazeFab{box-shadow:0 4px 18px #0008,0 0 0 1px rgba(var(--accent-rgb),.45)}
+:root.slr-ui.slr-floating .floatingPortrait{box-shadow:0 3px 14px #0008}
+:root.slr-ui.slr-floating:not(.slr-light) .floatingProfileMeta{text-shadow:0 1px 4px #000,0 1px 8px #000}
+/* Match the existing black iPhone status area, without adding another safe inset. */
+:root.slr-ui.slr-floating:not(.slr-light) header{background:linear-gradient(180deg,#000 0%,color-mix(in srgb,var(--ink) 86%,#000) 100%);backdrop-filter:none;-webkit-backdrop-filter:none}
+@media(forced-colors:active){:root.slr-ui.slr-floating #actionDock .dockBtn,:root.slr-ui.slr-floating #actionDock #blazeFab,.floatingPortrait{box-shadow:none!important}:root.slr-ui.slr-floating:not(.slr-light) header{background:Canvas}.floatingProfileMeta{text-shadow:none!important}}
+/* Wider iPad/laptop/desktop layouts use a low horizontal group. */
+@media(min-width:740px){:root.slr-ui.slr-floating #actionDock{height:110px}:root.slr-ui.slr-floating #arcadeDockBtn{right:120px;bottom:0}:root.slr-ui.slr-floating #addStrainBtn{right:60px;bottom:0}:root.slr-ui.slr-floating body.lab-open main{padding-bottom:calc(var(--phone-dock-bottom) + 126px)}:root.slr-ui.slr-floating body.lab-open:not(.detail-open):not(.add-open) .toast{bottom:calc(var(--phone-dock-bottom) + 114px)}}
+@media(hover:hover) and (pointer:fine){:root.slr-ui.slr-floating #actionDock .dockBtn:not(#profileDockBtn):not(#blazeFab):hover{border-color:var(--green);background:var(--slr-solid);box-shadow:0 3px 14px #0007,0 0 0 2px rgba(var(--accent-rgb),.14)}}
+/* Resize/rotation must reflow instantly; never animate controls through each other. */
+:root.slr-ui.slr-floating #actionDock .dockBtn{transition:box-shadow .15s,border-color .15s,background-color .15s}

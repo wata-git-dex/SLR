@@ -2,7 +2,7 @@
   "record_type": "native-readiness-adoption",
   "app": "SLR Rat Arcade",
   "owner": "SLR",
-  "source_revision": "Arcade 0.5.2 / SLR 3.0.2; runtime hashes in build-manifest.json",
+  "source_revision": "Arcade 0.5.3 / SLR 3.1.1; runtime hashes in build-manifest.json",
   "assessed_at": "2026-12-03",
   "web_origin": "https://labrats.saltyviewfinder.com/arcade/",
   "bundle": {
@@ -17,12 +17,12 @@
     "sync_and_idempotency": "No sync. Stable round IDs deduplicate terminal saves. Milestones once per game/slot. Local XP is not SLR XP.",
     "routes": "Fullscreen iframe inside SLR preserves source view/scroll/focus. Child All Games returns to shelf. Exit Arcade unloads frame and restores SLR without entrance/notice. Direct /arcade/ redirects to /#arcade; offline cached context can open standalone Arcade.",
     "lifecycle": "Fixed 120Hz physics, bounded lag, one active RAF; pause on blur/hidden/leave. Orientation frame captures Start/Resume and releases on Pause.",
-    "web_install_behavior": "Arcade worker remains /arcade/ scoped. Versioned module graph prevents mixed old cache-first releases. Main root remains push-only and uncached. Cold SLR startup retains existing online requirements."
+    "web_install_behavior": "Arcade worker remains /arcade/ scoped. Versioned module graph prevents mixed old cache-first releases. Main root remains push-only and uncached. Cold SLR startup retains existing online requirements. Startup bootstrap/readiness probes are bounded; Retry refreshes the entry document. No active-game forced update."
   },
   "native_capabilities_needed": [],
   "browser_draft_migration_plan": "Existing local/private-test scores remain at their origin. Export recovery is supported; authenticated import/sync remains future work. Main SLR data keys never written.",
   "evidence": {
-    "web_foundations_tested": "149 source tests; 80 Arcade tests. All nine games started/resumed and paused in embedded portrait 320x568 and landscape 844x390 browser checks; no horizontal overflow. Verified save/resume, theme inheritance and return context. Physical device acceptance pending.",
+    "web_foundations_tested": "Prior gameplay/storage validation retained. 157 current source tests pass including new startup handshake/failure/retry tests, catalog discovery and view preference persistence. Browser fixture checked all nine game entries, a Rat Break terminal score save, Grid/Slider, search, A\u2013Z and return navigation. Floating responsive layout checked at 320\u20131440px with no overlap/overflow after resize fix. Physical device acceptance pending.",
     "native_bundle_tested": null,
     "device_accepted": null,
     "distributed": null
