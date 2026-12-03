@@ -1,6 +1,6 @@
 # Arcade 0.5.2 / SLR 3.0.2 request budget
 
-GitHub Pages static assets. Main adds one CSS and one module (under 12 KB combined) to support the cabinet entrance and lazy fullscreen frame. Opening Arcade uses the existing verified viewerSubject from the existing authenticated read: zero additional authentication, Notion, Worker or database reads. No new polling, analytics, shared score writes or retries.
+GitHub Pages static assets. Main adds one CSS and one module (12,151 bytes combined) to support the cabinet entrance and lazy fullscreen frame. Opening Arcade uses the existing verified viewerSubject from the existing authenticated read: zero additional authentication, Notion, Worker or database reads. No new polling, analytics, shared score writes or retries.
 
 Arcade startup loads one HTML, two CSS, module graph, one SVG identity and one web manifest. Scoped offline installation precaches 26 static URLs (including embedded index). Budget <=60 static requests before cache/coalescing. A worker update check occurs once per frame load; updates only activate from the idle lobby. Same-version assets are versioned throughout the graph.
 

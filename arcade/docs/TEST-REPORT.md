@@ -10,7 +10,7 @@ Browser review used a loopback-only fake provider and exact staged static files.
 
 SLR theme context matched Cyrus, Amber, Piero and Felipe. Light mode with Blue accent produced light Arcade surfaces and accent #006eab after ready. Mobile header uses the owner name without a selector. Desktop 1280×720 Settings fits its collapsed controls, Lab door, ID and Arcade cabinet on one screen. 320px and 393px filter rows fit five adjacent type pills with compact actions below. No game console errors observed. A final Back-navigation check caught a blank iframe history entry; frame navigation now replaces that entry, and browser Back returns to SLR. Earlier cumulative observer logs did not recur in the corrected navigation checks.
 
-The runtime graph uses 0.5.2 query versions throughout and scoped cache 20261203-13. Host CSS/module together are 11,904 bytes. Runtime hashes and exact totals are in build-manifest.json. Static navigation/gameplay/save paths add zero provider calls. Parent exit does not reload the main app. No additional announcement or push campaign is queued by this update; the 3.0 Lab Notice identifier is retained to avoid replay.
+The runtime graph uses 0.5.2 query versions throughout and scoped cache 20261203-13. Host CSS/module together are 12,151 bytes. Runtime hashes and exact totals are in build-manifest.json. Static navigation/gameplay/save paths add zero provider calls. Parent exit does not reload the main app. No additional announcement or push campaign is queued by this update; the 3.0 Lab Notice identifier is retained to avoid replay.
 
 ## Boundaries and remaining acceptance
 
@@ -27,3 +27,9 @@ The only backend source change is adding already-derived viewerSubject to the au
 The 0.4 release exercised 900 random rounds, 200 connected mazes plus 200 loop/junction samples, 60 ordinary-input character/sector traversals, all eight Break rack clears, three solo circuit clears, pickup removal/jump timing, target-position score popups, Pairs aspect/hit tests, falling/caught/expired pills, multiball persistence, immutable checkpoints and once-only/practice-separated milestones. Game mechanics are unchanged in 0.5.2.
 
 Existing Full Color/Retro Green renderer microbenchmarks and prior layout artifacts remain historical evidence, not new physical-phone performance claims.
+
+## Published verification
+
+Published runtime: commit db645ba73656fa32e1f0f26cd1cc846e9cc4c6e1. GitHub Pages build 47191478279 succeeded. Six critical live assets match their tested release hashes. Backend version 02182096-7681-43a3-bfca-044bcf23bade, deployment 9940ff8c-13ee-4e3a-adeb-d6f70d53660e, serves the additive verified-subject field with existing bindings preserved.
+
+Live signed-in browser review confirmed the Rat name and accent match SLR, existing star ratings/profile average are displayed, Rat Break starts and pauses, and Exit Arcade returns to the same Settings screen. Landing stays closed and Lab Notice opacity remains zero. No new runtime error appeared during that live flow. No live strain/rating/mix records were created for testing. No additional push campaign was queued.
