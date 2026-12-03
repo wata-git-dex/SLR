@@ -1,8 +1,8 @@
 {
   "record_type": "native-readiness-adoption",
   "app": "SLR Rat Arcade",
-  "owner": "SLR 2.0",
-  "source_revision": "Arcade 0.4.0; runtime hashes in build-manifest.json",
+  "owner": "SLR",
+  "source_revision": "Arcade 0.5.1 / SLR 3.0.1; runtime hashes in build-manifest.json",
   "assessed_at": "2026-12-03",
   "web_origin": "https://labrats.saltyviewfinder.com/arcade/",
   "bundle": {
@@ -11,18 +11,18 @@
     "server_dependencies": []
   },
   "boundaries": {
-    "api_transport": "No API requests. Static same-origin assets only. Future shared-score adapter must be authenticated and server-validated.",
-    "session": "Explicit local Rat slots, separate from authenticated SLR identity. No credentials copied or read.",
+    "api_transport": "Arcade makes no API requests. Existing main authenticated GET adds already-derived viewerSubject without new provider work. Static assets lazy-load only when Arcade opens.",
+    "session": "Exact same-origin parent supplies verified subject, name and theme; no credential copied. No selectable identity. Per-subject local progress; earlier named slots preserved/exportable, not silently imported. Cached presentation permits offline play only and grants no remote authority.",
     "storage_and_migrations": "Versioned score/round/adventure/milestone/prefs adapters. Unknown originals preserved with export. Snapshot isolation; old fields default safely; legacy Escape route coordinates migrate once.",
     "sync_and_idempotency": "No sync. Stable round IDs deduplicate terminal saves. Milestones once per game/slot. Local XP is not SLR XP.",
-    "routes": "Whitelisted game hash IDs; main app entries are static /arcade/ links. Return goes to /.",
+    "routes": "Fullscreen iframe inside SLR preserves source view/scroll/focus. Child All Games returns to shelf. Exit Arcade unloads frame and restores SLR without entrance/notice. Direct /arcade/ redirects to /#arcade; offline cached context can open standalone Arcade.",
     "lifecycle": "Fixed 120Hz physics, bounded lag, one active RAF; pause on blur/hidden/leave. Orientation frame captures Start/Resume and releases on Pause.",
-    "web_install_behavior": "Arcade worker and manifest remain scoped to /arcade/. Root push worker separately updated for the fixed 3.0 launch message. Arcade API/auth/data boundaries unchanged."
+    "web_install_behavior": "Arcade worker remains /arcade/ scoped. Versioned module graph prevents mixed old cache-first releases. Main root remains push-only and uncached. Cold SLR startup retains existing online requirements."
   },
   "native_capabilities_needed": [],
   "browser_draft_migration_plan": "Existing local/private-test scores remain at their origin. Export recovery is supported; authenticated import/sync remains future work. Main SLR data keys never written.",
   "evidence": {
-    "web_foundations_tested": "145 automated tests passed; 76 arcade tests. 18 staged all-game phone/landscape start/pause layout cases; no overflow, control targets >=44x44. Desktop rendering samples stored separately.",
+    "web_foundations_tested": "149 source tests; 80 Arcade tests. All nine games started/resumed and paused in embedded portrait 320x568 and landscape 844x390 browser checks; no horizontal overflow. Verified save/resume, theme inheritance and return context. Physical device acceptance pending.",
     "native_bundle_tested": null,
     "device_accepted": null,
     "distributed": null

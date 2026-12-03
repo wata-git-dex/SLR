@@ -1,11 +1,12 @@
 const prefix='slr.arcade.playground.v1a.';
+export const validProfile=p=>profileIds.includes(p)||(typeof p==='string'&&/^slr-[a-f0-9]{64}$/.test(p));
 export const profileIds=['cyrus','amber','piero','felipe'];
 const gameIds=['tail','run','pairs','race','escape','break','vents','drop','maze'];
 const empty=()=>({version:1,runs:[],scores:{}});
 export function scoreStore(storage){
  const memory=new Map(),blocked=new Set(),recovery=new Map();let error='';
  function read(profile){
-  if(!profileIds.includes(profile))throw new Error('Unknown preview profile');
+  if(!validProfile(profile))throw new Error('Unknown Rat');
   if(memory.has(profile))return memory.get(profile);
   let value=empty(),raw=null;
   try{

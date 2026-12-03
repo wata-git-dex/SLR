@@ -1,29 +1,29 @@
-# Arcade 0.4.0 / SLR 3.0.0 validation
+# Arcade 0.5.1 / SLR 3.0.1 validation
 
-2026-12-03. Release staged from `origin/main` 54d9e81 in an isolated worktree. Original SLR checkout remains untouched. Notion sync data/photo changes are included from the latest remote baseline.
+2026-12-03. Isolated SLR release worktree; original app checkout untouched. Based on published 3.0 commit be49493, preserving the earlier Notion sync baseline.
 
-## Automated
+## Current integration checks
 
-142 tests passed, zero failures: existing ratings, brand/strain identity, mixes, achievement notices, push, navigation plus 76 arcade tests. Test-only missing dependency was resolved by linking the original checkout's existing ignored `push/node_modules`; no package/version changes.
+149 source tests pass, zero failures, including 80 Arcade tests and existing ratings, brand/strain identity, mixes, achievements, push and navigation. The compiled Worker v1 fixtures also pass. The authenticated read returns stable, distinct viewer subjects for two invite owners. Wrong-owner saves are rejected by local adapters; exact-parent/same-origin checks and bounded presentation tokens are tested. No production strain/rating/mix writes were used for this review.
 
-Arcade coverage includes nine engine lifecycle paths, 900 random rounds, 200 connected mazes plus 200 loop/junction samples, 60 ordinary-input character/sector traversals, all eight Break rack clears, three solo circuit clears, pickup removal/jump timing, target-position score popups, Pairs aspect/hit tests, falling/caught/expired pills, multiball last-ball life rules, power-up checkpoint round trips, legacy defaults, immutable snapshot objects, unknown-record preservation and once-only/practice-separated milestones.
+Browser review used a loopback-only fake provider and exact staged static files. All nine games started/resumed and paused in embedded 320×568 portrait and 844×390 landscape layouts. Canvas widths were 276px and 542px respectively; no horizontal overflow. Rat Run saved score/distance 7, exited to SLR, reopened, and restored the same paused round. All Games stays in the Arcade; Exit Arcade preserves the Settings screen, scroll/focus, main entrance state and closed launch notice. The Lab shortcut uses the same host controller.
 
-## Browser, exact staged runtime
+SLR theme context matched Cyrus, Amber, Piero and Felipe. Light mode with Blue accent produced light Arcade surfaces and accent #006eab after ready. Mobile header uses the owner name without a selector. Desktop 1280×720 Settings fits its collapsed controls, Lab door, ID and Arcade cabinet on one screen. 320px and 393px filter rows fit five adjacent type pills with compact actions below. No new game console errors observed; one pre-existing observer log from the earlier review origin remained in the cumulative tab log.
 
-IAB: 18 cases, all nine games at 320×568 and 844×390. Each started/resumed and paused. No horizontal overflow; footer fits; control buttons >=44×44. Additional 393×852 shelf, Full Color/Retro Green contrast, handheld shape and Break level menu inspected. Pairs 8-pair landscape layout and narrow phone cards inspected. Hearts and separate lives inspected in portrait and landscape. No game console errors observed. Evidence: artifact-layout-checks.json and console-shelf.jpg.
+The runtime graph uses 0.5.1 query versions throughout and scoped cache 20261203-12. Host CSS/module together are 11,904 bytes. Runtime hashes and exact totals are in build-manifest.json. Static navigation/gameplay/save paths add zero provider calls. Parent exit does not reload the main app. No additional announcement or push campaign is queued by this update; the 3.0 Lab Notice identifier is retained to avoid replay.
 
-Both screen looks exercised every renderer for three seconds at 1280×720, DPR1. Full Color paint/update/HUD p95 0.3–1.0ms; Retro Green 1.2–2.7ms. Frame-interval p95 <=10.3ms in this desktop sample. Retro Green had one 25.7ms maximum paint sample. This is a desktop microbenchmark, not physical iPhone performance or sustained FPS acceptance.
+## Boundaries and remaining acceptance
 
-Scoped worker displayed Offline assets ready locally. Cache-hit/offline/scope/explicit-update tests pass. No physical airplane-mode or standalone-phone test is claimed. Static source introduces zero API/provider calls during gameplay or local saves.
+Scores, paused rounds and Arcade XP remain local to the verified subject on this browser/origin. Earlier named prototype slots remain untouched and offer a separate export; no silent import. No cloud leaderboard or SLR profile XP writes. Direct online /arcade/ links enter through SLR; cached offline Arcade presentation context grants no API authority. Root cold-start connection requirements are unchanged.
 
-Local root SLR displayed the 3.0.0 landing page and preserved its invite gate. Signed-in add/rate writes were covered by fixtures, not exercised against production. The main HTTPS baseline was verified as GitHub Pages v2.7.2 before publication.
-
-## Remaining acceptance
-
-Physical iPhone/iPad multitouch, sensors, enlarged text, installed mode, offline reopen and feel/difficulty require user playtesting. Rat Race is solo. Scores/Arcade XP are local; no SLR XP or shared leaderboard integration. Existing localhost/private-test scores remain at their original origin.
+Physical iPhone/iPad multitouch, orientation sensors, enlarged system text, installed mode, airplane-mode reopen and game feel/difficulty require user playtesting. Desktop viewport tests are preliminary layout evidence, not physical-device acceptance.
 
 ## Release and rollback
 
-Runtime file hashes and 253,920-byte static budget: build-manifest.json. Main entries, guides and What's New introduce the Arcade. The 3.0 follow-up also updates the existing push worker/client/delivery modules for the explicitly authorized launch message. Worker entry worker.js, achievements engine, mix implementation, credential handling and Notion records are unchanged. Revert only this arcade release commit to roll back; do not reset later Notion sync commits. The scoped arcade worker stays within /arcade/.
+The only backend source change is adding already-derived viewerSubject to the authenticated GET response. Existing security, credentials, rate/session/mix writes, push delivery and Notion records remain intact. Publish the compatible backend first, then GitHub Pages frontend. Revert this integration commit to restore the previous frontend without resetting later Notion sync changes; backend rollback target before this update is Worker version 09350f1c-6ce9-4032-8ec6-8f56391f38c0. No schema migration in 3.0.1. Root push runtime remains 3.0.0; it is separate from the Arcade cache version.
 
-SLR 3.0 launch follow-up: 145 source tests plus compiled Worker v1 fixtures pass. Notification capability migration preserves subscriptions/preferences. Launch event uses existing account-alert opt-in, stable per-subject ID, per-device unique delivery, explicit active-invite revalidation, same-origin Arcade tap and fixed public text. Old worker versions defer until the 3.0 capability is confirmed; no wrong device-status message is sent. The existing push source changed only for this authorized launch announcement.
+## Earlier game-mechanics evidence
+
+The 0.4 release exercised 900 random rounds, 200 connected mazes plus 200 loop/junction samples, 60 ordinary-input character/sector traversals, all eight Break rack clears, three solo circuit clears, pickup removal/jump timing, target-position score popups, Pairs aspect/hit tests, falling/caught/expired pills, multiball persistence, immutable checkpoints and once-only/practice-separated milestones. Game mechanics are unchanged in 0.5.1.
+
+Existing Full Color/Retro Green renderer microbenchmarks and prior layout artifacts remain historical evidence, not new physical-phone performance claims.

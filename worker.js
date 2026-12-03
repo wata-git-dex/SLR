@@ -170,6 +170,7 @@ export default {
       const payload = {
         updated: new Date().toISOString(),
         viewer: member.name,
+        viewerSubject: member.subject,
         members,
         strains: strainPages.map(p => ({
           url:       idToUrl(p.id),

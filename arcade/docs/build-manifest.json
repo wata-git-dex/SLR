@@ -1,12 +1,12 @@
 {
-  "version": "0.4.0",
-  "slr_version": "3.0.0",
+  "version": "0.5.1",
+  "slr_version": "3.0.1",
   "generated": "2026-12-03",
   "runtime": [
     {
       "path": "app.mjs",
-      "bytes": 30117,
-      "sha256": "d76b61d43c932beb777bc419e939048efb465dbcdb2dae1fd31c1959b7521148"
+      "bytes": 32525,
+      "sha256": "4d1f97a41d0b5fd7735be01f70372ebcaf2b94644a1185ded2a58d6bc2871098"
     },
     {
       "path": "assets/art.mjs",
@@ -25,8 +25,8 @@
     },
     {
       "path": "games/checkpoints.mjs",
-      "bytes": 10922,
-      "sha256": "7e6a151c1aafe49959ed3fe92f856ddc07955f971a7f44e2611167a023a90e0d"
+      "bytes": 10949,
+      "sha256": "77b03f62000751e0af4bf2bd125365505ef25b9d5ab75392b57a922fe7c69c4a"
     },
     {
       "path": "games/clock.mjs",
@@ -35,23 +35,23 @@
     },
     {
       "path": "games/escape-map.mjs",
-      "bytes": 4778,
-      "sha256": "3ecf566216899482a8ef833acfaff435c22bd54942d63a78df3187cbec27feec"
+      "bytes": 4861,
+      "sha256": "268c660b3982f9747b4f1e9d4a2347f1e3cbc9bf952475e3ad0b0bb3f486bf6d"
     },
     {
       "path": "games/escape-migrate.mjs",
-      "bytes": 786,
-      "sha256": "31b805eabbefbff5eda2fac6d1d3add56bd7e0ba85b3e65d2aaa7b1bac3d25ff"
+      "bytes": 794,
+      "sha256": "f45e14e5d087572a57b24a3501c350d17af141dd46c31906b5dd1f0cab95f4ec"
     },
     {
       "path": "games/escape-progress.mjs",
-      "bytes": 2382,
-      "sha256": "91db6bbab6df1079a600c17536b02726aab8e02527016086898b933eedd10dde"
+      "bytes": 2407,
+      "sha256": "00f4fb1f5582006dfe8bc8f9a22730eb88d6d5fb0224fb2cb2d8b19fdff07331"
     },
     {
       "path": "games/escape-render.mjs",
-      "bytes": 16550,
-      "sha256": "d9d56ccc8e3e4a08d783407fa7f63d6696bc6c6c7d804e23b4ed6e7ef6591b77"
+      "bytes": 16558,
+      "sha256": "c0a7c97a91d3091a389df87638080c21bbb29fa04e9e3a91eb9a5b4fd153092d"
     },
     {
       "path": "games/escape-world.mjs",
@@ -59,19 +59,24 @@
       "sha256": "eb3655ad962f166b12e365432e1d02e67082d1a44a6e30b1a9377bb2a0cee533"
     },
     {
+      "path": "games/host-context.mjs",
+      "bytes": 1205,
+      "sha256": "09652ca1f13f240c741a2bab5e57ec7aeff9a75038552c25481505f9a8d22cc4"
+    },
+    {
       "path": "games/map-art.mjs",
-      "bytes": 4541,
-      "sha256": "184ed48549bcb9676385d1338ed8f60484cd79a595f420ed93a7840d125a037d"
+      "bytes": 4549,
+      "sha256": "40fc5eeafbaa58d99dea07e32e02379f9261b273ed4ea263993cec4f6cf6b674"
     },
     {
       "path": "games/milestones.mjs",
-      "bytes": 2195,
-      "sha256": "17c2d6f45f9c6df886e302a8426e091485c829a57d28b9a9dac89a685e59f4c2"
+      "bytes": 2198,
+      "sha256": "d6ad7d098f0c54341aeaa590be35ae6366af71a6d5132447cf02eccc3e329c16"
     },
     {
       "path": "games/models.mjs",
-      "bytes": 29243,
-      "sha256": "d42298da50c5e7f36e40fa2ff3d38f73aed0ec619a938eab5332263d76b5349a"
+      "bytes": 29259,
+      "sha256": "c4f1de9a9f68a7bb8879c26ad6354be8fe9e14b4bf669204721baacecf3819b2"
     },
     {
       "path": "games/orientation.mjs",
@@ -85,13 +90,13 @@
     },
     {
       "path": "games/render.mjs",
-      "bytes": 12127,
-      "sha256": "89492f9f31c32a6a260186ddc155625325b111eeb923e1016fc8f24d503b608b"
+      "bytes": 12143,
+      "sha256": "db7346978a4e74065585c7a2c3c5a375cd89a86a56b466223231a4fca7f381b9"
     },
     {
       "path": "games/storage.mjs",
-      "bytes": 2275,
-      "sha256": "2aa08cb0fe7ecde4c1156582cb595f67aa3091f5132349b0f996e2558f9f41af"
+      "bytes": 2362,
+      "sha256": "3d258756ab99edb8b307f79c52194988620e5c027270b23838d16d62f844e31f"
     },
     {
       "path": "games/ui-art.mjs",
@@ -100,8 +105,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 1330,
-      "sha256": "91bf4ccfa8060efbeba6b71eea9b50dd205e0fc838e1c06e874d5c68774cad79"
+      "bytes": 2226,
+      "sha256": "1c508c59b68a722348d2363759f17ac81a61f656746b772943249b5d070cc96c"
     },
     {
       "path": "manifest.webmanifest",
@@ -110,8 +115,8 @@
     },
     {
       "path": "play.css",
-      "bytes": 30925,
-      "sha256": "b553dba0e728fcb2a8ad76be50efa7edf462c867a84ae04ce7ab15e130166461"
+      "bytes": 34343,
+      "sha256": "16d672dc0b0729ba5219ebdd7c2f9a268d7b97e48bac9a901bffcd8e9e9d0b0f"
     },
     {
       "path": "styles.css",
@@ -120,9 +125,21 @@
     },
     {
       "path": "sw.js",
-      "bytes": 1450,
-      "sha256": "6fc8b0240cb5d4dc198b6b4b87cc759829fda28eee81caaf55a0664712cf9523"
+      "bytes": 1679,
+      "sha256": "a692f0371e68b5487322eaa33ca08138b7fb0d6913f34d924ccc16a946c31832"
     }
   ],
-  "runtime_bytes": 253920
+  "runtime_bytes": 262357,
+  "host": [
+    {
+      "path": "assets/arcade/slr-arcade-host.mjs",
+      "bytes": 4145,
+      "sha256": "37a0473dfa5e78f7fcc5474aa6873160ee16c263cb9f9233ea0e0275afc8d704"
+    },
+    {
+      "path": "assets/arcade/slr-arcade-shell.css",
+      "bytes": 7759,
+      "sha256": "219ab63a773a47601d9dba7dbbfe1e76f92448893ae009f5aa703a24cdcf3570"
+    }
+  ]
 }

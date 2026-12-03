@@ -1,6 +1,6 @@
-import {createGame,seeded} from './games/models.mjs';
-import {makeSprites,paint} from './games/render.mjs';
-import {FixedClock} from './games/clock.mjs';
+import {createGame,seeded} from './games/models.mjs?v=0.5.1';
+import {makeSprites,paint} from './games/render.mjs?v=0.5.1';
+import {FixedClock} from './games/clock.mjs?v=0.5.1';
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),status=document.querySelector('#status'),table=document.querySelector('#results'),summary=document.querySelector('#summary');
 const ids=['tail','run','pairs','race','escape','break','vents','drop','maze'];
 const percentile=(a,p)=>[...a].sort((x,y)=>x-y)[Math.floor((a.length-1)*p)]||0;

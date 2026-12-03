@@ -38,6 +38,11 @@ const getRes=await worker.fetch(new Request('https://worker.test/?code=TEST-CODE
 assert.equal(getRes.status,200);
 const getData=await getRes.json();
 assert.equal(getData.viewer,'Cyrus');
+assert.match(getData.viewerSubject,/^slr-[a-f0-9]{64}$/);
+const repeatIdentity=await worker.fetch(new Request('https://worker.test/?code=TEST-CODE'),env).then(r=>r.json());
+assert.equal(repeatIdentity.viewerSubject,getData.viewerSubject);
+const otherIdentity=await worker.fetch(new Request('https://worker.test/?code=AMBER-CODE'),env).then(r=>r.json());
+assert.notEqual(otherIdentity.viewerSubject,getData.viewerSubject);
 assert.deepEqual(getData.members,['Amber','Cyrus']);
 assert.equal(getData.sessions[0].OverallRating,5);
 assert.equal(getData.sessions[0].Sleepy,'🟢🟢');
