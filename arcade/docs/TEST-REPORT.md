@@ -39,3 +39,7 @@ Live signed-in browser review confirmed the Rat name and accent match SLR, exist
 Layout-only follow-up: the Arcade entrance occupies one cell of the two-column destination grid, leaving the fourth cell empty. iPad portrait places Settings above the destination grid; wide layouts keep Settings alongside it. Phone and narrow Split View stack the destination cards, with the cabinet capped at 360px. No backend, game, storage, XP or notification behavior changes; Arcade runtime remains 0.5.2.
 
 Browser checks at 1280×800, 820×1180, 1180×820, 768×1024, 1024×768, 640×900, 393×852 and 320×568 show no horizontal menu overflow. The cabinet measures 280–373px wide and 228px tall; desktop width is 346px instead of the prior roughly 707px full row. Close control remains 44px. Local provider fixtures only; physical iPad/iPhone acceptance remains separate. Screenshots and geometry are recorded in the owning workspace output. Existing 149-test runtime result remains applicable; no game code changed.
+
+## SLR 3.0.4 cabinet sign
+
+Copy-only follow-up: the cabinet screen reads PRESS START. The 9 Games count moves into the marquee; redundant Enter Arcade and Your Lab Rat lines are removed. The whole cabinet retains its accessible Enter Rat Arcade label and existing click behavior. Loopback browser review confirmed entry and return still work. No animation, backend, game or storage changes. The separate floating-home design study is a conversation-only concept and is not included in this release.

@@ -1250,7 +1250,7 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div class="profileEffects" id="profileEffects" aria-labelledby="profileFeelingsLabel"></div>
     </div>
     </section>
-<a class="arcadeEntrance" href="arcade/" data-open-arcade aria-label="Enter Rat Arcade"><span class="arcadeMarquee"><i aria-hidden="true">●</i> RAT ARCADE <small>AFTER HOURS</small></span><span class="arcadeScreen"><span class="arcadePixel" aria-hidden="true">✦ &nbsp; ✦ &nbsp; ✦</span><strong>Press Start.</strong><em>Nine games. Your Lab Rat.</em><b>Enter Arcade <span aria-hidden="true">→</span></b></span><span class="arcadeDeck" aria-hidden="true"><i class="arcadeStick"></i><i class="arcadeButton"></i><i class="arcadeButton"></i><small>SLR · PLAY A LITTLE</small></span></a>
+<a class="arcadeEntrance" href="arcade/" data-open-arcade aria-label="Enter Rat Arcade"><span class="arcadeMarquee"><i aria-hidden="true">●</i> RAT ARCADE <small>9 GAMES</small></span><span class="arcadeScreen"><strong>PRESS START</strong></span><span class="arcadeDeck" aria-hidden="true"><i class="arcadeStick"></i><i class="arcadeButton"></i><i class="arcadeButton"></i><small>SLR · PLAY A LITTLE</small></span></a>
 </div>
 
     </div>
@@ -1319,7 +1319,7 @@ const WORKER_URL = 'https://slr-notion.cleanwataorg.workers.dev';
 let SLR_ACTIVE_WRITES=0;
 async function slrWrite(...args){SLR_ACTIVE_WRITES++;try{return await fetch(...args);}finally{SLR_ACTIVE_WRITES--;}}
 
-const APP_VERSION = 'v3.0.3';
+const APP_VERSION = 'v3.0.4';
 const LAB_NOTICE = {
   id:'slr-v3.0.0', version:'Version 3.0.0', audience:'all', arcade:true,
   title:'Rat Arcade is open 🐀🕹️',
