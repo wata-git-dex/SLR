@@ -1,17 +1,17 @@
 {
-  "version": "0.6.0",
-  "slr_version": "3.1.2",
+  "version": "0.6.1",
+  "slr_version": "3.1.3",
   "generated": "2026-12-04",
   "runtime": [
     {
       "path": "runtime.mjs",
-      "bytes": 142048,
-      "sha256": "0db095a3f9599b8019dd9da96eefac4a9d5aac5d324f11d4624d4cf1b4193945"
+      "bytes": 142778,
+      "sha256": "743974e30d1db47d720b2ec183c7e4903cc4b43a5a3fb0bcb4d6700ffeff9d8d"
     },
     {
       "path": "index.html",
       "bytes": 2575,
-      "sha256": "389224886793ef356087c62cea5aac2363943e50ba591dc951773c16d0635e19"
+      "sha256": "466239f9de620904291d6af6ed5899a204cd3fc14eea90b121b1400069f111f3"
     },
     {
       "path": "styles.css",
@@ -20,8 +20,8 @@
     },
     {
       "path": "play.css",
-      "bytes": 45080,
-      "sha256": "3a853adb0ec8cc376c296b2851170af55f1c39bba87fae1ff7bb9610f1e655f6"
+      "bytes": 46665,
+      "sha256": "9d9ec2e45dbded9506967b46ac483a48d820d1d65a3903fe7e887dd3afbbaf9d"
     },
     {
       "path": "assets/rat-mark.svg",
@@ -35,21 +35,46 @@
     },
     {
       "path": "sw.js",
-      "bytes": 1166,
-      "sha256": "b601882aab27abaa37b506bd46bf06fae7b3bf8cd89dec2266b280304e7fa83b"
+      "bytes": 1317,
+      "sha256": "8bc481e7be85049ee753aab9b3d324b6b01fcf5bc58962e0eef36953d1d56dee"
+    },
+    {
+      "path": "assets/avatars/cyrus.png",
+      "bytes": 44445,
+      "sha256": "59c6a2c99c2fcb248a3c6f5f475eab2a5c0ced96465a15e066c4cc01dc7a325e"
+    },
+    {
+      "path": "assets/avatars/amber.png",
+      "bytes": 24452,
+      "sha256": "988aea0421442a1d1d6cee9606690c284472806455b1e57a4c94a110d4ede623"
+    },
+    {
+      "path": "assets/avatars/felipe.png",
+      "bytes": 45587,
+      "sha256": "63fb81b18311010d45edaa67dcf8cd9731b01976d97d03098a684a68e5c39a7e"
+    },
+    {
+      "path": "assets/avatars/piero.png",
+      "bytes": 11940,
+      "sha256": "a23657087a9e0b65163bbcb22087d89e007cf95a16cf9ae7be32e7b3602d0c43"
     }
   ],
   "host": [
     {
       "path": "assets/arcade/slr-arcade-host.mjs",
       "bytes": 5195,
-      "sha256": "7b48a2a64c3f19246d5c54bae0f436b8872e098569b80a5da909dee4ad28eb58"
+      "sha256": "5820202f423b5b721dd0e5fe565cf44abaab3d5c0d5a0c38878777638422265e"
     },
     {
       "path": "assets/arcade/slr-arcade-shell.css",
-      "bytes": 8131,
-      "sha256": "e5936e2d3ef106ba85eefb315e3c2771f0550278ef1bd101d77e35f5951e3554"
+      "bytes": 10067,
+      "sha256": "06c4d5985cef4143cc3ebf883e32e114afc1ccd57c90f0abd159d7632ee6a3d7"
+    },
+    {
+      "path": "assets/navigation/floating.css",
+      "bytes": 14810,
+      "sha256": "383d95cd3e1e86171e386dd080f8f25c39749ca0c848131234927e2e7d983a46"
     }
   ],
-  "runtime_bytes": 252778
+  "runtime_bytes": 381668
 }

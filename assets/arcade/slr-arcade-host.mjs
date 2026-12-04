@@ -1,6 +1,6 @@
 let frame=document.getElementById('arcadeFrame');
 const overlay=document.getElementById('arcadeOverlay'),loading=document.getElementById('arcadeLoading'),status=document.getElementById('arcadeLoadStatus');
-const ARCADE_URL='arcade/index.html?embedded=1&v=0.6.0';
+const ARCADE_URL='arcade/index.html?embedded=1&v=0.6.1';
 let open=false,ready=false,returnFocus,previousURL,previousOverflow='',inertNodes=[],lastContext='',loadTimer,probeTimer,attempt=0;
 const host=()=>window.SLRArcadeHost;
 function context(){return host()?.context?.()||null}

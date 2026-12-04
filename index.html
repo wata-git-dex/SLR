@@ -947,7 +947,7 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </style>
 <link rel="stylesheet" href="push/settings.css?v=2.6.18">
 
-<style>.labNoticeActions{display:flex;gap:8px;align-items:center}.labNoticeActions>a{display:grid;place-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--green);border-radius:10px;background:var(--green);color:var(--ink);font:700 12px Space Grotesk,sans-serif;text-decoration:none;white-space:nowrap}.labNoticeActions>.labNoticeDone{flex:1;min-height:44px;width:auto;margin:0}.labNoticeActions>[hidden]{display:none}</style><link rel="stylesheet" href="assets/arcade/slr-arcade-shell.css?v=3.1.2"><link rel="stylesheet" href="assets/navigation/floating.css?v=3.1.1"></head>
+<style>.labNoticeActions{display:flex;gap:8px;align-items:center}.labNoticeActions>a{display:grid;place-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--green);border-radius:10px;background:var(--green);color:var(--ink);font:700 12px Space Grotesk,sans-serif;text-decoration:none;white-space:nowrap}.labNoticeActions>.labNoticeDone{flex:1;min-height:44px;width:auto;margin:0}.labNoticeActions>[hidden]{display:none}</style><link rel="stylesheet" href="assets/arcade/slr-arcade-shell.css?v=3.1.3"><link rel="stylesheet" href="assets/navigation/floating.css?v=3.1.3"></head>
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
   <img id="lightboxImg" src="" alt="">
 </div>
@@ -1049,6 +1049,8 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" />
 </svg><span>Arcade</span></button>
   <button class="dockBtn blaze" id="blazeFab" title="Blaze" aria-label="Blaze"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.048 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3.001 2.48ZM12 18a3.75 3.75 0 0 0 .495-7.467 5.99 5.99 0 0 0-1.925 3.546 5.974 5.974 0 0 1-2.133-1.001A3.75 3.75 0 0 0 12 18Z" clip-rule="evenodd"/></svg><span>Blaze</span></button>
+  <button class="dockBtn desktopDockBtn" id="railSearchBtn" type="button" aria-label="Search strains"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></button>
+  <button class="dockBtn desktopDockBtn" id="railSettingsBtn" type="button" aria-label="Open Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3-1 3-3 1-2 3 2 2-1 3 2 3 3-1 3 2 3-2 3 1 2-3-1-3 2-2-2-3-3-1-1-3Z"/><circle cx="12" cy="11" r="3"/></svg><span>Settings</span></button>
 </nav>
 
 <!-- ============ BLAZE LAUNCHER ============ -->
@@ -1208,7 +1210,7 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="menuHead"><span class="menuBrandIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3h8M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 16h10"/></svg></span><div class="menuBrand"><h2 id="menuTitle">Lab Settings</h2><span>Stoned Lab Rats</span></div><button class="menuClose" id="menuClose" aria-label="Close menu">✕</button></div>
     <div class="menuContentGrid">
     <section class="menuSection" aria-labelledby="menuSettingsHeading">
-    <h3 class="menuEyebrow" id="menuSettingsHeading">Settings &amp; More</h3>
+    <h3 class="menuEyebrow" id="menuSettingsHeading">Settings</h3>
     <div class="menuList">
       <div class="menuDisclosure">
         <button class="menuItem appearanceToggle" id="appearanceToggle" aria-expanded="false" aria-controls="appearancePanel"><span class="menuIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16Z" fill="currentColor" stroke="none"/></svg></span><span class="menuCopy"><b>Appearance</b><span>Mode, accent and menu style</span></span><span class="menuArrow">⌄</span></button>
@@ -1269,7 +1271,7 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </div>
     </div>
     </section>
-    <div class="menuDestinations">
+    <section class="menuExplore" aria-labelledby="menuExploreHeading"><h3 class="menuEyebrow" id="menuExploreHeading">Explore</h3><div class="menuDestinations">
     <section class="menuSection labDestination" aria-labelledby="menuLabHeading">
       <button class="menuItem" id="menuTheLab" aria-label="Enter the Lab"><span class="labDoorLeaf left" aria-hidden="true"></span><span class="labDoorLeaf right" aria-hidden="true"></span><span class="labDoorCopy"><span class="labEntranceLabel">COMMUNITY ACCESS</span><span class="labEntranceTitle" id="menuLabHeading">The Lab</span><span class="labEntranceFoot">Lab Rats · Results · Lab Tests</span><span class="labEntranceArrow">Enter the Lab <span aria-hidden="true">→</span></span></span></button>
     </section>
@@ -1287,7 +1289,7 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
     </section>
 <a class="arcadeEntrance" href="arcade/" data-open-arcade aria-label="Enter Rat Arcade"><span class="arcadeMarquee"><i aria-hidden="true">●</i> RAT ARCADE <small>9 GAMES</small></span><span class="arcadeScreen"><strong>PRESS START</strong></span><span class="arcadeDeck" aria-hidden="true"><i class="arcadeStick"></i><i class="arcadeButton"></i><i class="arcadeButton"></i><small>SLR · PLAY A LITTLE</small></span></a>
-</div>
+</div></section>
 
     </div>
     <div class="menuFoot">SLR <span id="menuVersion"></span> · Saltyview Productions</div>
@@ -1355,15 +1357,15 @@ const WORKER_URL = 'https://slr-notion.cleanwataorg.workers.dev';
 let SLR_ACTIVE_WRITES=0;
 async function slrWrite(...args){SLR_ACTIVE_WRITES++;try{return await fetch(...args);}finally{SLR_ACTIVE_WRITES--;}}
 
-const APP_VERSION = 'v3.1.2';
+const APP_VERSION = 'v3.1.3';
 const LAB_NOTICE = {
-  id:'slr-v3.1.0', version:'Version 3.1.2', audience:'all', arcade:false,
+  id:'slr-v3.1.0', version:'Version 3.1.3', audience:'all', arcade:false,
   title:'A new way around the Lab',
   copy:'Floating controls keep your next move close.',
   items:[
-    ['◎','Floating Controls','Your profile on the left. Blaze in the center. Arcade, Add Strain and Lab on the right.'],
+    ['◎','Controls That Fit','Floating or Classic on your phone. A compact side rail on desktop and wider iPad windows keeps the strain shelf clear.'],
     ['↔','Keep It Classic','Prefer the original action bar? Open Settings → Appearance → Menu layout → Classic. Your choice stays with your Lab Rat on this device.'],
-    ['▣','Find Your Game','Choose Grid or Slider, swipe through larger phone covers, search by game name or type, or sort A–Z. Arcade Progress is below the games.'],
+    ['▣','Find Your Game','Browse framed cartridges in Grid or Slider, search by game name or type, or sort A–Z. Your Rat’s portrait follows you into the Arcade.'],
     ['◇','Your Rat, Your Colors','Your avatar, name and current level stay connected to your profile. Existing sessions, ratings, mixes and Arcade progress keep working as before.']
   ]
 };
@@ -5203,6 +5205,8 @@ document.getElementById('referenceClose').addEventListener('click',closeReferenc
 document.getElementById('referenceOverlay').addEventListener('click',e=>{if(e.target.id==='referenceOverlay')closeReference();});
 function setDockSearch(open){const panel=document.getElementById('dockSearch');panel.classList.toggle('show',open);const button=document.getElementById('dockSearchBtn');button.classList.toggle('active',open);button.setAttribute('aria-expanded',String(open));document.getElementById('headerSearch').setAttribute('aria-expanded',String(open));if(open)requestAnimationFrame(()=>document.getElementById('q').focus());}
 function closeDockSearch(){setDockSearch(false);}
+document.getElementById('railSettingsBtn').addEventListener('click',openMenu);
+document.getElementById('railSearchBtn').addEventListener('click',()=>{setHeaderPanel(true);setDockSearch(true);});
 document.getElementById('headerSearch').addEventListener('click',()=>{setHeaderPanel(true);setDockSearch(!document.getElementById('dockSearch').classList.contains('show'));});
 document.getElementById('dockSearchBtn').addEventListener('click',()=>setDockSearch(!document.getElementById('dockSearch').classList.contains('show')));
 document.getElementById('searchClose').addEventListener('click',closeDockSearch);
@@ -5231,8 +5235,11 @@ setColorMode();
 setHeaderPanel(localStorage.getItem(HEADER_PANEL_KEY)==='open',false);
 syncCardViewButton();
 buildChips(); render();
+// Keep the desktop rail below the actual header, including expanded filters and text zoom.
+const dockHeader=document.querySelector('header');
+if(dockHeader&&'ResizeObserver' in window){const dockHeaderObserver=new ResizeObserver(()=>document.documentElement.style.setProperty('--slr-header-edge',Math.ceil(dockHeader.getBoundingClientRect().height)+'px'));dockHeaderObserver.observe(dockHeader);}
 window.SLRArcadeHost={
-  context:()=>{if(!CURRENT_MEMBER||!SLR_ARCADE_SUBJECT||SLR_VERIFIED_CODE!==getStoredCode())return null;const css=getComputedStyle(document.documentElement);return {version:1,owner:SLR_ARCADE_SUBJECT,name:displayName(CURRENT_MEMBER),accent:css.getPropertyValue('--green').trim(),rgb:css.getPropertyValue('--accent-rgb').trim(),tint:CURRENT_MEMBER.trim().toLowerCase(),mode:document.documentElement.classList.contains('slr-light')?'light':'dark',gameAccent:css.getPropertyValue('--accent-hi').trim()};},
+  context:()=>{if(!CURRENT_MEMBER||!SLR_ARCADE_SUBJECT||SLR_VERIFIED_CODE!==getStoredCode())return null;const css=getComputedStyle(document.documentElement);return {version:1,owner:SLR_ARCADE_SUBJECT,name:displayName(CURRENT_MEMBER),accent:css.getPropertyValue('--green').trim(),rgb:css.getPropertyValue('--accent-rgb').trim(),tint:CURRENT_MEMBER.trim().toLowerCase()==='felipe carvalho'?'felipe':CURRENT_MEMBER.trim().toLowerCase(),mode:document.documentElement.classList.contains('slr-light')?'light':'dark',gameAccent:css.getPropertyValue('--accent-hi').trim()};},
   enter:()=>{document.body.classList.add('lab-open');landing.classList.add('opening');landing.style.display='none';},
   acknowledge:closeLabNotice,
   unavailable:()=>toast('Your Rat is still being verified. Try again when SLR has connected.','err')
@@ -5245,7 +5252,7 @@ window.SLRPushHost={
 showCheckingGate();refresh(true);
 </script>
 <div id="arcadeOverlay" class="arcadeOverlay" role="dialog" aria-modal="true" aria-label="Rat Arcade" hidden><div id="arcadeLoading" class="arcadeLoading"><strong id="arcadeLoadStatus" role="status">Opening Rat Arcade…</strong><div><button id="arcadeRetry">Retry</button><button id="arcadeCancel">Return to SLR</button></div></div><iframe id="arcadeFrame" title="Rat Arcade" allow="fullscreen" src="about:blank"></iframe></div>
-<script type="module" src="assets/arcade/slr-arcade-host.mjs?v=3.1.2"></script>
+<script type="module" src="assets/arcade/slr-arcade-host.mjs?v=3.1.3"></script>
 <script src="my-lab-preview.js?v=3.1.0"></script>
 <link rel="stylesheet" href="mixes/mixes.css?v=2.7.2">
 <script type="module" src="mixes/app.mjs?v=2.7.2"></script>

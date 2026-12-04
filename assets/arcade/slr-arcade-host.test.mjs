@@ -20,7 +20,7 @@ function fixture(){
   runTimer(ms){const entry=[...timers].find(([,t])=>t.ms===ms);assert.ok(entry);timers.delete(entry[0]);entry[1].fn()}};
 }
 test('lost initial readiness is recovered by bounded parent probes; foreign frames cannot open the overlay',()=>{
- const h=fixture();h.enter();assert.match(h.navigations[0],/v=0\.6\.0/);assert.equal(h.nodes.arcadeLoading.hidden,false);
+ const h=fixture();h.enter();assert.match(h.navigations[0],/v=0\.6\.1/);assert.equal(h.nodes.arcadeLoading.hidden,false);
  h.message('SLR_ARCADE_READY',{origin:'https://other.test'});assert.equal(h.nodes.arcadeLoading.hidden,false);
  h.message('SLR_ARCADE_READY',{source:{}});assert.equal(h.nodes.arcadeLoading.hidden,false);
  h.runTimer(3000);assert(h.messages.some(m=>m.data.type==='SLR_ARCADE_HELLO'));
@@ -29,7 +29,7 @@ test('lost initial readiness is recovered by bounded parent probes; foreign fram
 test('cold boot, explicit module failure and retry are distinct; retry rearms the timeout and refreshes only the entry',()=>{
  const h=fixture();h.enter();h.message('SLR_ARCADE_BOOT');assert.equal(h.nodes.arcadeLoadStatus.textContent,'Loading games…');
  h.message('SLR_ARCADE_ERROR');assert.match(h.nodes.arcadeLoadStatus.textContent,/files could not load/);assert.equal(h.timers.size,0);
- h.nodes.arcadeRetry.handlers.click();assert.match(h.navigations.at(-1),/v=0\.6\.0&retry=2/);assert.equal(h.timers.size,2);
+ h.nodes.arcadeRetry.handlers.click();assert.match(h.navigations.at(-1),/v=0\.6\.1&retry=2/);assert.equal(h.timers.size,2);
  h.runTimer(20000);assert.match(h.nodes.arcadeLoadStatus.textContent,/still loading/);
  h.message('SLR_ARCADE_READY');assert.equal(h.nodes.arcadeLoading.hidden,true);
 });

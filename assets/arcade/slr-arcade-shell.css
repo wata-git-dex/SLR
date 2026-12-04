@@ -15,3 +15,18 @@
 
 /* The host owns iOS safe areas; embedded games receive the remaining viewport. */
 .arcadeOverlay{box-sizing:border-box;padding:var(--safe-t,0px) var(--safe-r,0px) var(--safe-b,0px) var(--safe-l,0px)}
+
+/* Full-bleed Settings header; only the content columns have a width limit. */
+:root.slr-ui .menuSheet{padding:0!important;width:100%;height:100dvh;max-height:100dvh}
+:root.slr-ui .menuSheet>.menuHead{position:sticky;top:0;box-sizing:border-box;width:100%;max-width:none;margin:0!important;padding:calc(var(--safe-t) + 16px) max(20px,var(--safe-r),calc((100% - 1220px)/2)) 20px max(20px,var(--safe-l),calc((100% - 1220px)/2));background:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none;z-index:3;box-shadow:0 4px 14px #0002}
+.menuSheet>.menuContentGrid{box-sizing:border-box;padding:24px max(20px,var(--safe-r)) 0 max(20px,var(--safe-l));max-width:1260px;gap:24px}
+.menuContentGrid>.menuSection{background:transparent;border:0;padding:0!important}
+.menuContentGrid .menuEyebrow{margin:0 0 14px;font-size:10px}
+.menuExplore{min-width:0}
+.menuExplore>.menuDestinations{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.menuExplore .arcadeEntrance{width:100%;max-width:none;min-height:220px}
+.menuSheet>.menuFoot{box-sizing:border-box;padding:24px 20px calc(var(--safe-b) + 24px);margin:0 auto}
+@media(min-width:740px){.menuSheet>.menuContentGrid{grid-template-columns:minmax(280px,.9fr) minmax(0,1.1fr);max-width:1260px}.menuExplore>.menuDestinations{grid-template-columns:minmax(0,1fr)}.menuExplore .profileDestination{padding:18px}.menuExplore .labDestination #menuTheLab{min-height:214px}}
+@media(min-width:1180px){.menuSheet>.menuContentGrid{grid-template-columns:minmax(340px,.9fr) minmax(0,1.2fr);gap:32px}.menuExplore>.menuDestinations{grid-template-columns:repeat(2,minmax(0,1fr))}.menuExplore .profileDestination{grid-column:1/-1;grid-row:2}.menuExplore .labDestination{grid-column:1;grid-row:1}.menuExplore .arcadeEntrance{grid-column:2;grid-row:1;min-height:232px}.menuExplore .labDestination #menuTheLab{min-height:232px}}
+
+.menuExplore .arcadeEntrance{box-sizing:border-box}

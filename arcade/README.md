@@ -1,6 +1,6 @@
-# SLR Rat Arcade — 0.6.0
+# SLR Rat Arcade — 0.6.1
 
-SLR 3.1.2 owns this module. The header, Settings cabinet and Lab header open it in a same-origin fullscreen frame inside SLR. Exit Arcade restores the previous SLR view, scroll and focus without replaying the entrance or launch notice. Direct /arcade/ links enter through /#arcade. No native release. The existing authenticated read now includes its already-derived viewerSubject; no new API request or write.
+SLR 3.1.3 owns this module. The header, Settings cabinet and Lab header open it in a same-origin fullscreen frame inside SLR. Exit Arcade restores the previous SLR view, scroll and focus without replaying the entrance or launch notice. Direct /arcade/ links enter through /#arcade. No native release. The existing authenticated read now includes its already-derived viewerSubject; no new API request or write.
 
 ## Run and verify
 
@@ -48,3 +48,9 @@ node tools/build.mjs --check
 The lockfile pins esbuild 0.28.2; install scripts are disabled. The checked-in runtime is ready for static Pages hosting without installing dependencies during deployment. Runtime hashes and the exact source inputs are in `docs/runtime-build.json`. Target: Safari 16.4 / ES2020. Source remains directly testable with `node --test arcade/games/*.test.mjs` from the repository root.
 
 The parent owns embedded iOS safe-area insets; the child uses the remaining viewport. Standalone games retain their own safe-area fallback. Pointer capture belongs to the first canvas contact, and held actions track independent touch/keyboard sources. Pointer cancellation, lost capture, pause and disposal release controls. Framed cartridge cards group art, title, Play and best score in both Grid and Slider. Device progress remains local to each Rat on each device; this release does not add cross-device score sync.
+
+## 3.1.3 sidebar and shelf refinement
+
+Desktop and tablet windows at least 740px wide and 600px tall use one labelled side menu for either phone layout preference. Desktop at 1180px uses plain icon/text rows; tablet uses a narrow rail. Search and Settings reuse existing commands. A ResizeObserver measures the real main-header height so the rail stays below expanded filters; short windows scroll the rail instead of overlapping the header. Smaller/short landscape windows retain existing phone controls. Settings uses a full-width opaque sticky header and separate Settings/Explore columns which stack on phones.
+
+The Arcade lobby uses SLR neutral black surfaces. A bordered shelf encloses both Grid and Slider; Slider fits 3 complete cards on desktop, 2 on tablets and 1 on phones. Player portraits use exact copies of the 4 existing public SLR icon assets, selected by the already validated tint, with no new identity field. The Arcade-scoped worker precaches these 126,424 bytes of portraits for offline presentation. Main startup adds no request; Arcade still loads one game bundle. Joint Tail's paper head has eyes and a forked tongue; its burning ash remains the tail. Game mechanics and saves are unchanged.

@@ -57,3 +57,50 @@
 @media(hover:hover) and (pointer:fine){:root.slr-ui.slr-floating #actionDock .dockBtn:not(#profileDockBtn):not(#blazeFab):hover{border-color:var(--green);background:var(--slr-solid);box-shadow:0 3px 14px #0007,0 0 0 2px rgba(var(--accent-rgb),.14)}}
 /* Resize/rotation must reflow instantly; never animate controls through each other. */
 :root.slr-ui.slr-floating #actionDock .dockBtn{transition:box-shadow .15s,border-color .15s,background-color .15s}
+
+/* Desktop and roomy tablet windows share a labelled side rail in both layouts. */
+@media(min-width:740px) and (min-height:600px){
+ :root.slr-ui #actionDock{left:max(12px,var(--safe-l));right:auto;top:calc(var(--slr-header-edge,80px) + 20px);bottom:auto!important;transform:none;width:88px!important;height:auto!important;max-height:calc(100dvh - var(--slr-header-edge,80px) - var(--safe-b) - 40px);display:none;flex-direction:column;justify-content:flex-start;gap:6px;padding:8px;border:1px solid var(--line);border-radius:22px;background:var(--ink2)!important;box-shadow:0 6px 24px #0004;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:auto;overflow-y:auto;scrollbar-width:thin}
+ :root.slr-ui body.lab-open:not(.detail-open):not(.add-open) #actionDock{display:flex}
+ :root.slr-ui #actionDock .dockGroup{display:contents!important}
+ :root.slr-ui #actionDock .dockGroup::after,:root.slr-ui #actionDock::before{display:none}
+ :root.slr-ui #actionDock .dockBtn{position:relative!important;inset:auto!important;transform:none!important;display:flex!important;flex-direction:column;align-items:center!important;justify-content:center!important;flex:0 0 auto;gap:5px!important;width:70px!important;min-width:0!important;height:64px!important;min-height:64px!important;padding:7px!important;border-radius:14px!important;border:0!important;background:transparent;box-shadow:none!important;text-align:center!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ :root.slr-ui #actionDock .dockBtn svg{width:24px;height:24px}
+ :root.slr-ui #actionDock .dockBtn>span:not(.floatingPortrait,.floatingProfileMeta,.floatingAddIcon,.dockRatMark){display:block!important;font:600 10px/1.3 'Space Grotesk',sans-serif;color:inherit}
+ :root.slr-ui #actionDock .classicAddIcon,:root.slr-ui #actionDock .dockRatMark,:root.slr-ui #actionDock .classicProfileLabel{display:none!important}
+ :root.slr-ui #actionDock .floatingAddIcon{display:grid;place-items:center;position:relative;width:28px;height:28px}
+ :root.slr-ui #actionDock #profileDockBtn{height:92px!important}
+ :root.slr-ui #actionDock .floatingPortrait{display:grid;place-items:center;box-sizing:border-box;width:40px;height:40px;border:1px solid var(--green);border-radius:50%;overflow:hidden;background:var(--ink)}
+ :root.slr-ui #actionDock .floatingPortrait img{width:36px;height:36px}
+ :root.slr-ui #actionDock .floatingProfileMeta{display:grid;gap:2px;max-width:64px;text-shadow:none!important;align-items:center}
+ :root.slr-ui #actionDock .floatingProfileMeta b{font-size:11px;max-width:64px}
+ :root.slr-ui #actionDock .floatingProfileMeta small{font-size:9px}
+ :root.slr-ui #actionDock .floatingXpTrack{display:none}
+ :root.slr-ui #actionDock #blazeFab{border-radius:15px!important;margin-top:3px}
+ :root.slr-ui body.lab-open main{box-sizing:border-box;width:calc(100% - 136px);max-width:1180px;margin-left:max(112px,calc((100vw - 1180px)/2));margin-right:24px;padding-bottom:32px!important}
+ :root.slr-ui.slr-floating body.lab-open:not(.detail-open):not(.add-open) .toast{bottom:24px}
+ :root.slr-ui #actionDock .dockBtn:focus-visible{outline-offset:-2px}
+}
+@media(min-width:740px) and (min-height:600px) and (forced-colors:active){:root.slr-ui #actionDock{background:Canvas!important;border-color:ButtonText}}
+@media(min-width:740px) and (min-height:600px){:root.slr-ui #actionDock #profileDockBtn .classicProfileLabel{display:none!important}}
+@media(min-width:740px) and (min-height:600px) and (max-height:740px){:root.slr-ui #actionDock .dockBtn{height:56px!important;min-height:56px!important}:root.slr-ui #actionDock #profileDockBtn{height:84px!important}}
+
+/* Plain labelled desktop navigation; extra commands stay out of phone layouts. */
+.desktopDockBtn{display:none!important}
+@media(min-width:740px) and (min-height:600px){:root.slr-ui #actionDock .desktopDockBtn{display:flex!important}}
+@media(min-width:1180px) and (min-height:600px){
+ :root.slr-ui #actionDock{width:180px!important;padding:10px;gap:4px;border-radius:16px}
+ :root.slr-ui #actionDock .dockBtn{width:158px!important;height:48px!important;min-height:48px!important;flex-direction:row;justify-content:flex-start!important;gap:12px!important;padding:10px 12px!important;border-radius:10px!important;background:transparent!important}
+ :root.slr-ui #actionDock .dockBtn>span:not(.floatingPortrait,.floatingProfileMeta,.floatingAddIcon,.dockRatMark){font-size:12px}
+ :root.slr-ui #actionDock .dockBtn svg{flex-shrink:0;width:24px!important;height:24px!important}
+ :root.slr-ui #actionDock #profileDockBtn{height:68px!important}
+ :root.slr-ui #actionDock .floatingProfileMeta{align-items:start;text-align:left}
+ :root.slr-ui #actionDock .floatingProfileMeta b{font-size:12px}
+ :root.slr-ui #actionDock #blazeFab{border-radius:10px!important;background:var(--selection-accent)!important;color:#050607!important}
+ :root.slr-ui:not(.slr-filled-selection) #actionDock #blazeFab{background:#030303!important;color:var(--selection-accent)!important}
+ :root.slr-ui body.lab-open main{width:calc(100% - 240px);margin-left:max(216px,calc((100vw - 1180px)/2))}
+ :root.slr-ui #actionDock .dockBtn:hover{background:var(--panel)!important}
+ :root.slr-ui #actionDock #blazeFab:hover{outline:1px solid var(--green);outline-offset:-1px}
+}
+@media(min-width:740px) and (min-height:600px){:root.slr-ui #actionDock .floatingPortrait{flex:0 0 40px;min-height:40px}:root.slr-ui:not(.slr-light) #actionDock{background:#101114!important;border-color:#2b2d33}}
+@media(min-width:1180px) and (min-height:600px){:root.slr-ui #actionDock #profileDockBtn{flex-direction:row!important}}

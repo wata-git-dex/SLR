@@ -4,11 +4,11 @@
   "inputs": [
     {
       "path": "app.mjs",
-      "sha256": "7c08ea59763f196f21b9e5505737dd68ca0a88c993df3319a2dab14f0d347565"
+      "sha256": "5716ea43a7f6491820f870b70de6f76e41f6d168c4e60a4a7b1d3b9edfc6838f"
     },
     {
       "path": "assets/art.mjs",
-      "sha256": "d465f7a76dc62cd86f95e05cb3775888394595454e504588a6a41863ee95ba38"
+      "sha256": "876c15826e7d19796c9e0f87547101591fe85797735e88de257228957015de45"
     },
     {
       "path": "games/break-racks.mjs",
@@ -76,7 +76,7 @@
     },
     {
       "path": "games/render.mjs",
-      "sha256": "083cd3e81a9348131bd525ba0ea8825588b42d7157373670bd880951d346d596"
+      "sha256": "45a0381c35135a99d61020cfca19cd6c24082b94a6b73202f334d8737e61e8af"
     },
     {
       "path": "games/storage.mjs",
@@ -84,13 +84,13 @@
     },
     {
       "path": "games/ui-art.mjs",
-      "sha256": "0bd13d260308a3b2782826f739d91b37c691a2126f6d7ab19c865fe728ef29fa"
+      "sha256": "e058e70c3bea38e978e9464d177058e2e74c76c43fcc4e5af293661b808fa0e1"
     }
   ],
   "output": {
     "path": "runtime.mjs",
-    "bytes": 142048,
-    "gzip_bytes": 51874,
-    "sha256": "0db095a3f9599b8019dd9da96eefac4a9d5aac5d324f11d4624d4cf1b4193945"
+    "bytes": 142778,
+    "gzip_bytes": 52106,
+    "sha256": "743974e30d1db47d720b2ec183c7e4903cc4b43a5a3fb0bcb4d6700ffeff9d8d"
   }
 }
