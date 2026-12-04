@@ -30,3 +30,8 @@
 @media(min-width:1180px){.menuSheet>.menuContentGrid{grid-template-columns:minmax(340px,.9fr) minmax(0,1.2fr);gap:32px}.menuExplore>.menuDestinations{grid-template-columns:repeat(2,minmax(0,1fr))}.menuExplore .profileDestination{grid-column:1/-1;grid-row:2}.menuExplore .labDestination{grid-column:1;grid-row:1}.menuExplore .arcadeEntrance{grid-column:2;grid-row:1;min-height:232px}.menuExplore .labDestination #menuTheLab{min-height:232px}}
 
 .menuExplore .arcadeEntrance{box-sizing:border-box}
+
+/* Explore belongs on the left; Settings stays below the close action on the right. */
+@media(min-width:740px){.menuSheet>.menuContentGrid{grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr)}.menuContentGrid>.menuSection{grid-column:2;grid-row:1}.menuContentGrid>.menuExplore{grid-column:1;grid-row:1}}
+@media(min-width:1180px){.menuSheet>.menuContentGrid{grid-template-columns:minmax(0,1.2fr) minmax(340px,.9fr)}}
+@media(min-width:1180px){.menuExplore .arcadeEntrance,.menuExplore .labDestination #menuTheLab{box-sizing:border-box;height:232px;min-height:232px}}

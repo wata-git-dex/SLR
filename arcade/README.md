@@ -1,6 +1,6 @@
-# SLR Rat Arcade — 0.6.1
+# SLR Rat Arcade — 0.6.2
 
-SLR 3.1.3 owns this module. The header, Settings cabinet and Lab header open it in a same-origin fullscreen frame inside SLR. Exit Arcade restores the previous SLR view, scroll and focus without replaying the entrance or launch notice. Direct /arcade/ links enter through /#arcade. No native release. The existing authenticated read now includes its already-derived viewerSubject; no new API request or write.
+SLR 3.1.4 owns this module. The header, Settings cabinet and Lab header open it in a same-origin fullscreen frame inside SLR. Exit Arcade restores the previous SLR view, scroll and focus without replaying the entrance or launch notice. Direct /arcade/ links enter through /#arcade. No native release. The existing authenticated read now includes its already-derived viewerSubject; no new API request or write.
 
 ## Run and verify
 
@@ -54,3 +54,9 @@ The parent owns embedded iOS safe-area insets; the child uses the remaining view
 Desktop and tablet windows at least 740px wide and 600px tall use one labelled side menu for either phone layout preference. Desktop at 1180px uses plain icon/text rows; tablet uses a narrow rail. Search and Settings reuse existing commands. A ResizeObserver measures the real main-header height so the rail stays below expanded filters; short windows scroll the rail instead of overlapping the header. Smaller/short landscape windows retain existing phone controls. Settings uses a full-width opaque sticky header and separate Settings/Explore columns which stack on phones.
 
 The Arcade lobby uses SLR neutral black surfaces. A bordered shelf encloses both Grid and Slider; Slider fits 3 complete cards on desktop, 2 on tablets and 1 on phones. Player portraits use exact copies of the 4 existing public SLR icon assets, selected by the already validated tint, with no new identity field. The Arcade-scoped worker precaches these 126,424 bytes of portraits for offline presentation. Main startup adds no request; Arcade still loads one game bundle. Joint Tail's paper head has eyes and a forked tongue; its burning ash remains the tail. Game mechanics and saves are unchanged.
+
+## 3.1.4 responsive control panel
+
+Desktop pointer/fine-hover windows at least 740px wide keep side navigation even below600px tall; touch tablets use it at740px wide/600px tall. A single matchMedia change listener toggles the side-nav class and moves the existing profile button first, restoring phone DOM order below the breakpoint. Short desktop panels scroll internally. Header shortcuts already in the sidebar are hidden only while side navigation is active. The header has no900px width cap. Neutral button surfaces, an accent hazard strip and a restrained border make one control panel.
+
+At tablet/desktop widths, Explore is on the left and Settings is on the right below Close. Phones keep Settings first in one column. The whole game-picker section has a thin theme-colored outline and top hazard trim. A wrapper-owned chevron is15px from the game-order menu edge, with34px right text padding; main app native form menus use the same inset arrow convention. No engine, save, identity, API or XP behavior changes.
