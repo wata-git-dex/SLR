@@ -1,0 +1,20 @@
+// Device input adapter. Physics, scoring and storage remain in their existing engines.
+export function mountGameInputs({game,id,canvas,buttons,document:doc,point,draw,wake,togglePause,signal,dev=false}){
+ const sources=new Map(),pointerButtons=new Map();let drag=null;
+ const listen=(target,type,fn)=>target.addEventListener(type,fn,{signal});
+ const hold=(action,source,on)=>{const active=sources.get(action)||new Set(),was=active.size>0;if(on)active.add(source);else active.delete(source);if(active.size)sources.set(action,active);else sources.delete(action);if(on&&!was)game.input(action,true);else if(!on&&was&&!active.size)game.input(action,false)};
+ function reset(){for(const action of sources.keys())game.input(action,false);sources.clear();pointerButtons.clear();drag=null;for(const button of buttons)button.classList.remove('held')}
+ const capture=(element,pointerId)=>{try{element.setPointerCapture?.(pointerId)}catch{}};
+ listen(canvas,'pointerdown',event=>{if(game.status!=='playing'||drag||(event.button!==undefined&&event.button!==0))return;event.preventDefault();capture(canvas,event.pointerId);drag={...point(event),pointerId:event.pointerId,clientX:event.clientX,clientY:event.clientY,swiped:false};if(!['tail','run','maze'].includes(id))game.pointer?.(drag.x,drag.y,'down');draw();wake()});
+ listen(canvas,'pointermove',event=>{if(!drag||drag.pointerId!==event.pointerId||game.status!=='playing')return;event.preventDefault();const p=point(event);if(id==='break'){game.pointer(p.x,p.y,'move');draw();return}if(['tail','run','maze'].includes(id)&&!drag.swiped&&Math.max(Math.abs(event.clientX-drag.clientX),Math.abs(event.clientY-drag.clientY))>=18){const dx=p.x-drag.x,dy=p.y-drag.y;game.input(Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'down':'up');drag.swiped=true;draw();wake()}});
+ const end=event=>{if(drag?.pointerId===event.pointerId)drag=null};for(const name of ['pointerup','pointercancel','lostpointercapture'])listen(canvas,name,end);
+ for(const button of buttons){const action=button.dataset.action,key=()=>{let value=pointerButtons.get(button);if(!value){value=new Set();pointerButtons.set(button,value)}return value};
+  listen(button,'pointerdown',event=>{if(game.status!=='playing'||(event.button!==undefined&&event.button!==0))return;event.preventDefault();capture(button,event.pointerId);key().add(event.pointerId);button.classList.add('held');hold(action,'pointer:'+event.pointerId,true);draw();wake()});
+  const release=event=>{const held=key();if(!held.delete(event.pointerId))return;hold(action,'pointer:'+event.pointerId,false);if(!held.size)button.classList.remove('held')};for(const name of ['pointerup','pointercancel','lostpointercapture'])listen(button,name,release);
+  listen(button,'click',event=>{if(event.detail===0&&game.status==='playing'){game.input(action,true);game.input(action,false);draw();wake()}});
+ }
+ const keys={Enter:'confirm','1':'slot0','2':'slot1','3':'slot2','4':'slot3','5':'slot4','6':'slot5',ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down',' ':id==='drop'?'drop':'jump',x:id==='escape'?'attack':'rotate',X:id==='escape'?'attack':'rotate',z:'attack',Z:'attack'};
+ listen(doc,'keydown',event=>{if(['INPUT','SELECT','TEXTAREA'].includes(event.target?.tagName)||event.target?.isContentEditable)return;if(dev&&event.shiftKey&&event.key==='N'&&id==='escape'&&game.status==='playing'){event.preventDefault();game.end(true,'Synthetic browser-flow check');draw();return}if(event.key==='Escape'||event.key==='p'||event.key==='P'){event.preventDefault();reset();togglePause();return}const action=keys[event.key];if(!action||game.status!=='playing'||event.repeat)return;event.preventDefault();hold(action,'key:'+(event.code||event.key),true);draw();wake()});
+ listen(doc,'keyup',event=>{const action=keys[event.key];if(action)hold(action,'key:'+(event.code||event.key),false)});
+ signal?.addEventListener('abort',reset,{once:true});return {reset};
+}

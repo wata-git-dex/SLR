@@ -1,6 +1,6 @@
-# SLR Rat Arcade — 0.5.3
+# SLR Rat Arcade — 0.6.0
 
-SLR 3.1.1 owns this module. The header, Settings cabinet and Lab header open it in a same-origin fullscreen frame inside SLR. Exit Arcade restores the previous SLR view, scroll and focus without replaying the entrance or launch notice. Direct /arcade/ links enter through /#arcade. No native release. The existing authenticated read now includes its already-derived viewerSubject; no new API request or write.
+SLR 3.1.2 owns this module. The header, Settings cabinet and Lab header open it in a same-origin fullscreen frame inside SLR. Exit Arcade restores the previous SLR view, scroll and focus without replaying the entrance or launch notice. Direct /arcade/ links enter through /#arcade. No native release. The existing authenticated read now includes its already-derived viewerSubject; no new API request or write.
 
 ## Run and verify
 
@@ -31,3 +31,20 @@ Phone/tablet hardware acceptance, real multitouch, sensors, standalone offline r
 The embedded entry reports bootstrap, ready and module-load failure separately. The parent probes readiness only at bounded startup points, rearms its timeout for each explicit Retry, and uses a fresh entry URL on Retry while reusing versioned modules. Close cancels pending startup work; stale blank-frame loads do not close a new launch. Exact same-origin/source checks remain intact.
 
 Grid or Slider is saved in the existing display-preference record; old records default to an adaptive view. Phones use large cover artwork; larger screens retain cartridge art. Search and A–Z sorting are local. Games appear before Arcade Progress. Retro Green is removed from hosted shelf and Escape options; saved scores/rounds remain unchanged. The separate renderer diagnostic retains legacy visual comparison only.
+
+## 3.1.2 installed-app startup and device input
+
+The host attaches a fresh iframe with its destination configured before insertion on each launch/retry. Old-frame messages cannot complete a new launch. Games ship as one checked-in browser bundle: `runtime.mjs`, built from the existing 21 source modules. Main SLR startup remains lazy; no API or storage schema changes.
+
+Rebuild after editing Arcade source:
+
+```sh
+cd arcade
+CI=true pnpm install --frozen-lockfile --ignore-scripts
+pnpm build
+node tools/build.mjs --check
+```
+
+The lockfile pins esbuild 0.28.2; install scripts are disabled. The checked-in runtime is ready for static Pages hosting without installing dependencies during deployment. Runtime hashes and the exact source inputs are in `docs/runtime-build.json`. Target: Safari 16.4 / ES2020. Source remains directly testable with `node --test arcade/games/*.test.mjs` from the repository root.
+
+The parent owns embedded iOS safe-area insets; the child uses the remaining viewport. Standalone games retain their own safe-area fallback. Pointer capture belongs to the first canvas contact, and held actions track independent touch/keyboard sources. Pointer cancellation, lost capture, pause and disposal release controls. Framed cartridge cards group art, title, Play and best score in both Grid and Slider. Device progress remains local to each Rat on each device; this release does not add cross-device score sync.

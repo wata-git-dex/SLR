@@ -2,12 +2,12 @@
   "record_type": "native-readiness-adoption",
   "app": "SLR Rat Arcade",
   "owner": "SLR",
-  "source_revision": "Arcade 0.5.3 / SLR 3.1.1; runtime hashes in build-manifest.json",
-  "assessed_at": "2026-12-03",
+  "source_revision": "Arcade 0.6.0 / SLR 3.1.2; runtime hashes in build-manifest.json",
+  "assessed_at": "2026-12-04",
   "web_origin": "https://labrats.saltyviewfinder.com/arcade/",
   "bundle": {
-    "command": "Buildless static ES modules; node --test arcade/games/*.test.mjs",
-    "output": "arcade/",
+    "command": "cd arcade && CI=true pnpm install --frozen-lockfile --ignore-scripts && pnpm build; node tools/build.mjs --check",
+    "output": "arcade/ (checked-in static runtime.mjs; esbuild 0.28.2, Safari16.4 / ES2020)",
     "server_dependencies": []
   },
   "boundaries": {
@@ -16,13 +16,13 @@
     "storage_and_migrations": "Versioned score/round/adventure/milestone/prefs adapters. Unknown originals preserved with export. Snapshot isolation; old fields default safely; legacy Escape route coordinates migrate once.",
     "sync_and_idempotency": "No sync. Stable round IDs deduplicate terminal saves. Milestones once per game/slot. Local XP is not SLR XP.",
     "routes": "Fullscreen iframe inside SLR preserves source view/scroll/focus. Child All Games returns to shelf. Exit Arcade unloads frame and restores SLR without entrance/notice. Direct /arcade/ redirects to /#arcade; offline cached context can open standalone Arcade.",
-    "lifecycle": "Fixed 120Hz physics, bounded lag, one active RAF; pause on blur/hidden/leave. Orientation frame captures Start/Resume and releases on Pause.",
-    "web_install_behavior": "Arcade worker remains /arcade/ scoped. Versioned module graph prevents mixed old cache-first releases. Main root remains push-only and uncached. Cold SLR startup retains existing online requirements. Startup bootstrap/readiness probes are bounded; Retry refreshes the entry document. No active-game forced update."
+    "lifecycle": "Fixed 120Hz physics, bounded lag, one active RAF; pause on blur/hidden/leave. Orientation frame captures Start/Resume and releases on Pause. Independent touch/keyboard action holds; canvas drag has one pointer owner; cancel/lostcapture/pause/abort clears input. Parent owns embedded safe-area padding; child owns standalone safe areas.",
+    "web_install_behavior": "Arcade-only worker, cache revision15; one bundled game-code request replaces 21 module requests. Parent creates a destination-configured iframe for every launch/retry, exact source/origin guards retained. Bounded startup messages and timeout; no navigation retry loop. No forced active-game update. Main root remains push-only and uncached; its existing cold online requirements remain."
   },
   "native_capabilities_needed": [],
   "browser_draft_migration_plan": "Existing local/private-test scores remain at their origin. Export recovery is supported; authenticated import/sync remains future work. Main SLR data keys never written.",
   "evidence": {
-    "web_foundations_tested": "Prior gameplay/storage validation retained. 157 current source tests pass including new startup handshake/failure/retry tests, catalog discovery and view preference persistence. Browser fixture checked all nine game entries, a Rat Break terminal score save, Grid/Slider, search, A\u2013Z and return navigation. Floating responsive layout checked at 320\u20131440px with no overlap/overflow after resize fix. Physical device acceptance pending.",
+    "web_foundations_tested": "165 current automated checks pass, including all-nine-engine touch/store reload/owner isolation, simultaneous touch and mixed keyboard input, pointer cancellation, fresh-frame/stale-source startup tests, offline bundle graph, 900 randomized game rounds and 180 checkpoint/resume rounds. Browser fixture: all nine phone game start/pause, iPad saved rounds, full-page reload, Escape Resume Saved, native-scroll slider buttons, Grid, search and A\u2013Z, exit/re-entry. Layouts checked at 320x568,393x852,852x393,820x1180,1180x820,1440x900; simulated59px/34px iPhone safe areas fit. Physical acceptance pending.",
     "native_bundle_tested": null,
     "device_accepted": null,
     "distributed": null

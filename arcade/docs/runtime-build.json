@@ -1,0 +1,96 @@
+{
+  "bundler": "esbuild 0.28.2",
+  "target": "Safari 16.4 / ES2020",
+  "inputs": [
+    {
+      "path": "app.mjs",
+      "sha256": "7c08ea59763f196f21b9e5505737dd68ca0a88c993df3319a2dab14f0d347565"
+    },
+    {
+      "path": "assets/art.mjs",
+      "sha256": "d465f7a76dc62cd86f95e05cb3775888394595454e504588a6a41863ee95ba38"
+    },
+    {
+      "path": "games/break-racks.mjs",
+      "sha256": "1dca00e02cdd127be7cd64478cbc03affd91bc30bc0306330bdedc6eed9a0864"
+    },
+    {
+      "path": "games/catalog.mjs",
+      "sha256": "848789bd59e5c9231d130ddc38dff7f1e2966192d915349d24b770cfe625ba2a"
+    },
+    {
+      "path": "games/checkpoints.mjs",
+      "sha256": "c25be19aa26ae6f6edf72e5ca7e2becd08b4e0d5366a41ba44896d8faf3d3bd7"
+    },
+    {
+      "path": "games/clock.mjs",
+      "sha256": "c9bf5b5d2f1bf077aa2816311546fc9035cbde61eee92eb75082843a1851b353"
+    },
+    {
+      "path": "games/escape-map.mjs",
+      "sha256": "05c4f42b6f56c98f7a79c1120767328315a72e4be6fb5ac551f04533f2a6c8d7"
+    },
+    {
+      "path": "games/escape-migrate.mjs",
+      "sha256": "901148da60faddf15638b9253bae82bb340f36594a510d01be0e8e4a73141d79"
+    },
+    {
+      "path": "games/escape-progress.mjs",
+      "sha256": "a58b53d0634a948a4d25a81dd8e5e8ffa67b6e2d56dc20c1a91b26ac58717718"
+    },
+    {
+      "path": "games/escape-render.mjs",
+      "sha256": "0b61ac8555ca5608f3a96efc86408cc2d2a5193eb41a0f04fa5ed3f601f8da80"
+    },
+    {
+      "path": "games/escape-world.mjs",
+      "sha256": "eb3655ad962f166b12e365432e1d02e67082d1a44a6e30b1a9377bb2a0cee533"
+    },
+    {
+      "path": "games/host-context.mjs",
+      "sha256": "09652ca1f13f240c741a2bab5e57ec7aeff9a75038552c25481505f9a8d22cc4"
+    },
+    {
+      "path": "games/input.mjs",
+      "sha256": "222cbb6b9c8a3835d44dd2ae026d55b5a7db80db3af97f616323d83ddb1b2ca5"
+    },
+    {
+      "path": "games/map-art.mjs",
+      "sha256": "91457da1e10960d5e1a2a4cd1b9c1ca3fe66d74dd33f0a9b4e9aeb5c6eeafaf2"
+    },
+    {
+      "path": "games/milestones.mjs",
+      "sha256": "eec8a746550af88805f398bc72b28ac020357fab941c9d9fefd99eeb69c37098"
+    },
+    {
+      "path": "games/models.mjs",
+      "sha256": "3a2b09ffba94fb01cc590dbe3d1f37f5ab3cf0b6d55db7fd40b43af9ec868bba"
+    },
+    {
+      "path": "games/orientation.mjs",
+      "sha256": "16a5937144e26d01b82c74736ba4e51a4df8d88a0bf73e0608097bba8a1fd45a"
+    },
+    {
+      "path": "games/preferences.mjs",
+      "sha256": "2a2d3fea99f1ca764f599c8d98adc058689920a8a9cc1474619c0134637dc53c"
+    },
+    {
+      "path": "games/render.mjs",
+      "sha256": "083cd3e81a9348131bd525ba0ea8825588b42d7157373670bd880951d346d596"
+    },
+    {
+      "path": "games/storage.mjs",
+      "sha256": "3d258756ab99edb8b307f79c52194988620e5c027270b23838d16d62f844e31f"
+    },
+    {
+      "path": "games/ui-art.mjs",
+      "sha256": "0bd13d260308a3b2782826f739d91b37c691a2126f6d7ab19c865fe728ef29fa"
+    }
+  ],
+  "output": {
+    "path": "runtime.mjs",
+    "bytes": 142048,
+    "gzip_bytes": 51874,
+    "sha256": "0db095a3f9599b8019dd9da96eefac4a9d5aac5d324f11d4624d4cf1b4193945"
+  }
+}
