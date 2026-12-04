@@ -1357,9 +1357,9 @@ const WORKER_URL = 'https://slr-notion.cleanwataorg.workers.dev';
 let SLR_ACTIVE_WRITES=0;
 async function slrWrite(...args){SLR_ACTIVE_WRITES++;try{return await fetch(...args);}finally{SLR_ACTIVE_WRITES--;}}
 
-const APP_VERSION = 'v3.1.4';
+const APP_VERSION = 'v3.1.5';
 const LAB_NOTICE = {
-  id:'slr-v3.1.0', version:'Version 3.1.4', audience:'all', arcade:false,
+  id:'slr-v3.1.0', version:'Version 3.1.5', audience:'all', arcade:false,
   title:'A new way around the Lab',
   copy:'Floating controls keep your next move close.',
   items:[
@@ -5237,7 +5237,12 @@ syncCardViewButton();
 buildChips(); render();
 // Keep the desktop rail below the actual header, including expanded filters and text zoom.
 const desktopNavigation=matchMedia('(min-width:740px) and (hover:hover) and (pointer:fine), (min-width:740px) and (min-height:600px)');
-function syncDesktopNavigation(){const side=desktopNavigation.matches;document.documentElement.classList.toggle('slr-side-nav',side);const group=document.querySelector('#actionDock .dockGroup'),profile=document.getElementById('profileDockBtn');if(side)group.prepend(profile);else group.insertBefore(profile,document.getElementById('addStrainBtn'));}
+function syncDesktopNavigation(){
+  const side=desktopNavigation.matches;document.documentElement.classList.toggle('slr-side-nav',side);
+  const dock=document.getElementById('actionDock'),group=dock.querySelector('.dockGroup'),profile=document.getElementById('profileDockBtn'),blaze=document.getElementById('blazeFab');
+  if(side)group.prepend(profile,blaze);
+  else{group.insertBefore(profile,document.getElementById('addStrainBtn'));dock.insertBefore(blaze,document.getElementById('railSearchBtn'));}
+}
 desktopNavigation.addEventListener('change',syncDesktopNavigation);syncDesktopNavigation();
 const dockHeader=document.querySelector('header');
 if(dockHeader&&'ResizeObserver' in window){const dockHeaderObserver=new ResizeObserver(()=>document.documentElement.style.setProperty('--slr-header-edge',Math.ceil(dockHeader.getBoundingClientRect().height)+'px'));dockHeaderObserver.observe(dockHeader);}
