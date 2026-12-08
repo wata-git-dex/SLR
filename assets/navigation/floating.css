@@ -104,3 +104,14 @@
 /* Native form menus use the same inset arrow instead of a browser-edge glyph. */
 :root.slr-ui :is(select.asSelect,select.blazeSelect,select.filterSelect){appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%2397a39c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px}
 :root.slr-ui.slr-side-nav header .hstat>.headerToggle{border-radius:10px}
+
+/* Approved XP-ring profile: Floating phone control only. */
+.floatingLevelBadge{display:none}
+:root.slr-ui.slr-floating:not(.slr-side-nav) #profileDockBtn .floatingPortrait{position:relative;isolation:isolate;width:64px;height:64px;flex:0 0 64px;min-height:64px;border:0;overflow:visible;background:conic-gradient(var(--green) var(--dock-level-progress,0%),color-mix(in srgb,var(--text) 25%,var(--ink)) 0);box-shadow:0 3px 14px #0008}
+:root.slr-ui.slr-floating:not(.slr-side-nav) #profileDockBtn .floatingPortrait::before{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--ink);pointer-events:none}
+:root.slr-ui.slr-floating:not(.slr-side-nav) #profileDockBtn .floatingPortrait img{position:relative;z-index:1;border-radius:50%}
+:root.slr-ui.slr-floating:not(.slr-side-nav) #profileDockBtn .floatingLevelBadge{position:absolute;z-index:2;right:-4px;bottom:-2px;display:grid;place-items:center;min-width:27px;height:25px;padding:0 4px;box-sizing:border-box;border:1px solid var(--green);border-radius:9px;background:var(--slr-solid);color:var(--text);font:600 12px/1 'Space Grotesk',sans-serif;white-space:nowrap}
+:root.slr-ui.slr-floating:not(.slr-side-nav) #profileDockBtn .floatingProfileMeta{display:block;width:max-content;max-width:90px;padding:6px 11px;border:1px solid var(--line);border-radius:10px;background:var(--slr-solid);box-shadow:0 3px 14px #0006;text-shadow:none!important}
+:root.slr-ui.slr-floating:not(.slr-side-nav) #profileDockBtn .floatingProfileMeta b{display:block;max-width:66px}
+:root.slr-ui.slr-floating:not(.slr-side-nav) #profileDockBtn :is(.floatingXpTrack,#dockProfileLevel){display:none}
+@media(forced-colors:active){:root.slr-ui.slr-floating:not(.slr-side-nav) #profileDockBtn .floatingPortrait{background:Canvas;border:2px solid Highlight;box-shadow:none}:root.slr-ui.slr-floating:not(.slr-side-nav) #profileDockBtn .floatingPortrait::before{background:Canvas}:root.slr-ui.slr-floating:not(.slr-side-nav) #profileDockBtn :is(.floatingLevelBadge,.floatingProfileMeta){background:Canvas;color:CanvasText;border-color:ButtonText;box-shadow:none}}

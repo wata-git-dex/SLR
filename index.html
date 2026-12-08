@@ -947,7 +947,7 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </style>
 <link rel="stylesheet" href="push/settings.css?v=2.6.18">
 
-<style>.labNoticeActions{display:flex;gap:8px;align-items:center}.labNoticeActions>a{display:grid;place-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--green);border-radius:10px;background:var(--green);color:var(--ink);font:700 12px Space Grotesk,sans-serif;text-decoration:none;white-space:nowrap}.labNoticeActions>.labNoticeDone{flex:1;min-height:44px;width:auto;margin:0}.labNoticeActions>[hidden]{display:none}</style><link rel="stylesheet" href="assets/arcade/slr-arcade-shell.css?v=3.1.4"><link rel="stylesheet" href="assets/navigation/floating.css?v=3.1.4"></head>
+<style>.labNoticeActions{display:flex;gap:8px;align-items:center}.labNoticeActions>a{display:grid;place-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--green);border-radius:10px;background:var(--green);color:var(--ink);font:700 12px Space Grotesk,sans-serif;text-decoration:none;white-space:nowrap}.labNoticeActions>.labNoticeDone{flex:1;min-height:44px;width:auto;margin:0}.labNoticeActions>[hidden]{display:none}</style><link rel="stylesheet" href="assets/arcade/slr-arcade-shell.css?v=3.1.4"><link rel="stylesheet" href="assets/navigation/floating.css?v=3.1.6"></head>
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
   <img id="lightboxImg" src="" alt="">
 </div>
@@ -1012,7 +1012,7 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <nav class="actionDock" id="actionDock" aria-label="Main actions">
   <div class="dockGroup">
   <button class="dockBtn" id="labDockBtn" title="Lab" aria-label="Open The Lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5l-5 9a2.5 2.5 0 0 0 2.2 3.7h9.6A2.5 2.5 0 0 0 19 17l-5-9V3M8 14h8M9.5 17h.01M14.5 18h.01"/></svg><span>Lab</span></button>
-  <button class="dockBtn" id="profileDockBtn" title="View profile" aria-label="Open your profile"><span class="dockRatMark" aria-hidden="true"></span><span class="floatingPortrait" aria-hidden="true"><img id="dockProfileAvatar" src="slr-original-631039b0cf5b.png" alt=""></span><span class="classicProfileLabel">Profile</span><span class="floatingProfileMeta"><span class="floatingXpTrack" aria-hidden="true"><i></i></span><b id="dockProfileName">Lab Rat</b><small id="dockProfileLevel">Level —</small></span></button>
+  <button class="dockBtn" id="profileDockBtn" title="View profile" aria-label="Open your profile"><span class="dockRatMark" aria-hidden="true"></span><span class="floatingPortrait" aria-hidden="true"><img id="dockProfileAvatar" src="slr-original-631039b0cf5b.png" alt=""><span class="floatingLevelBadge" id="dockProfileLevelBadge">—</span></span><span class="classicProfileLabel">Profile</span><span class="floatingProfileMeta"><span class="floatingXpTrack" aria-hidden="true"><i></i></span><b id="dockProfileName">Lab Rat</b><small id="dockProfileLevel">Level —</small></span></button>
   <button class="dockBtn" id="addStrainBtn" title="Add Strain" aria-label="Add new strain"><svg class="classicAddIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="floatingAddIcon" aria-hidden="true"><svg
   class="floatingLeaf" aria-hidden="true"
   xmlns="http://www.w3.org/2000/svg"
@@ -1357,9 +1357,9 @@ const WORKER_URL = 'https://slr-notion.cleanwataorg.workers.dev';
 let SLR_ACTIVE_WRITES=0;
 async function slrWrite(...args){SLR_ACTIVE_WRITES++;try{return await fetch(...args);}finally{SLR_ACTIVE_WRITES--;}}
 
-const APP_VERSION = 'v3.1.5';
+const APP_VERSION = 'v3.1.6';
 const LAB_NOTICE = {
-  id:'slr-v3.1.0', version:'Version 3.1.5', audience:'all', arcade:false,
+  id:'slr-v3.1.0', version:'Version 3.1.6', audience:'all', arcade:false,
   title:'A new way around the Lab',
   copy:'Floating controls keep your next move close.',
   items:[
@@ -4361,8 +4361,9 @@ function updateDockProfile(progress){
   if(avatar&&CURRENT_MEMBER){const source=memberIconFor(CURRENT_MEMBER);if(avatar.getAttribute('src')!==source)avatar.src=source;}
   const level=progress&&SLR_MIXES_AVAILABLE?progress.level:null;
   document.getElementById('dockProfileLevel').textContent=level?'Level '+level.level:'Level —';
+  document.getElementById('dockProfileLevelBadge').textContent=level?String(level.level):'—';
   document.getElementById('profileDockBtn').style.setProperty('--dock-level-progress',level?Math.round(level.progress*100)+'%':'0%');
-  document.getElementById('profileDockBtn').setAttribute('aria-label','Open '+name+'’s profile'+(level?', Level '+level.level:''));
+  document.getElementById('profileDockBtn').setAttribute('aria-label','Open '+name+'’s profile'+(level?', Level '+level.level+', '+Math.round(level.progress*100)+'% to next level':''));
 }
 function renderProfile(){
   updateDockProfile();
