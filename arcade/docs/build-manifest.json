@@ -1,6 +1,6 @@
 {
   "version": "0.7.0",
-  "slr_version": "3.2.0",
+  "slr_version": "3.2.1",
   "generated": "2026-12-09",
   "runtime": [
     {
@@ -67,8 +67,8 @@
     },
     {
       "path": "assets/arcade/slr-arcade-shell.css",
-      "bytes": 12210,
-      "sha256": "66cedeea854dfc756611f6e6af41af1191e8fd3fc70f832177a8e05288a7b36e"
+      "bytes": 12761,
+      "sha256": "80eff0243a5eb85a90693e3722e129a96998fbf90440193526b9edea91641406"
     },
     {
       "path": "assets/navigation/floating.css",
