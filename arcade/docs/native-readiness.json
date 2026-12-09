@@ -2,8 +2,8 @@
   "record_type": "native-readiness-adoption",
   "app": "SLR Rat Arcade",
   "owner": "SLR",
-  "source_revision": "Arcade 0.6.2 / SLR 3.1.4; runtime hashes in build-manifest.json",
-  "assessed_at": "2026-12-04",
+  "source_revision": "Arcade 0.7.0 / SLR 3.2.0; runtime hashes in build-manifest.json",
+  "assessed_at": "2026-12-09",
   "web_origin": "https://labrats.saltyviewfinder.com/arcade/",
   "bundle": {
     "command": "cd arcade && CI=true pnpm install --frozen-lockfile --ignore-scripts && pnpm build; node tools/build.mjs --check",
@@ -15,14 +15,14 @@
     "session": "Exact same-origin parent supplies verified subject, name and theme; no credential copied. No selectable identity. Per-subject local progress; earlier named slots preserved/exportable, not silently imported. Cached presentation permits offline play only and grants no remote authority.",
     "storage_and_migrations": "Versioned score/round/adventure/milestone/prefs adapters. Unknown originals preserved with export. Snapshot isolation; old fields default safely; legacy Escape route coordinates migrate once.",
     "sync_and_idempotency": "No sync. Stable round IDs deduplicate terminal saves. Milestones once per game/slot. Local XP is not SLR XP.",
-    "routes": "Fullscreen iframe inside SLR preserves source view/scroll/focus. Child All Games returns to shelf. Exit Arcade unloads frame and restores SLR without entrance/notice. Direct /arcade/ redirects to /#arcade; offline cached context can open standalone Arcade.",
-    "lifecycle": "Fixed 120Hz physics, bounded lag, one active RAF; pause on blur/hidden/leave. Orientation frame captures Start/Resume and releases on Pause. Independent touch/keyboard action holds; canvas drag has one pointer owner; cancel/lostcapture/pause/abort clears input. Parent owns embedded safe-area padding; child owns standalone safe areas.",
-    "web_install_behavior": "Arcade-only worker, cache revision17; one bundled game-code request replaces 21 module requests. Parent creates a destination-configured iframe for every launch/retry, exact source/origin guards retained. Bounded startup messages and timeout; no navigation retry loop. No forced active-game update. Main root remains push-only and uncached; its existing cold online requirements remain. Four existing public profile icons are copied within Arcade scope for offline rendering; 126,424 bytes, no external origin."
+    "routes": "Fullscreen iframe preserves the source SLR view, scroll, focus and inert state. Minimize pauses and retains the ready same-owner iframe; reopening reuses it and leaves the round paused. All Games returns to the shelf; Exit Arcade returns to SLR. Pending/canceled first launch or Retry still uses a fresh destination-configured frame. Direct /arcade/ redirects to /#arcade.",
+    "lifecycle": "Fixed 120Hz physics, bounded lag, one active RAF; pause on blur/hidden/leave. Orientation frame captures Start/Resume and releases on Pause. Independent touch/keyboard action holds; canvas drag has one pointer owner; cancel/lostcapture/pause/abort clears input. Parent owns embedded safe-area padding; child owns standalone safe areas. Minimize cancels the game RAF, resets held inputs and fixed clock, cancels level-travel timers, and checkpoints before returning. Reopen redraws without resuming. Same-owner theme updates preserve the session; logout/owner change unloads the retained frame. A retained child reboot receives context plus suspension while hidden. Full app reload/OS eviction uses existing saved rounds, not guaranteed retained memory.",
+    "web_install_behavior": "Arcade-only worker, cache revision18; one bundled game-code request replaces 21 module requests. Parent creates a destination-configured iframe for cold launch/retry; ready same-owner reopens retain the frame, exact source/origin guards retained. Bounded startup messages and timeout; no navigation retry loop. No forced active-game update. Main root remains push-only and uncached; its existing cold online requirements remain. Four existing public profile icons are copied within Arcade scope for offline rendering; 126,424 bytes, no external origin."
   },
   "native_capabilities_needed": [],
   "browser_draft_migration_plan": "Existing local/private-test scores remain at their origin. Export recovery is supported; authenticated import/sync remains future work. Main SLR data keys never written.",
   "evidence": {
-    "web_foundations_tested": "165 current automated checks retained. Browser fixture checked side navigation at1440x900,1000x500,820x1180,740x400 and phone393x852/320x568. Pointer-capable short desktop keeps sidebar, transparent button surfaces, full-width header and profile-first DOM; phone restores original order. Settings right/Explore left on desktop; single phone column. Arcade theme frame, native A\u2013Z selection, inset chevron, Grid and Slider checked. Physical device acceptance pending.",
+    "web_foundations_tested": "177 automated checks including 16 host-bridge checks for all nine game IDs, cold startup, Retry, stale source/origin, repeated minimize/reopen, hidden child reboot and account isolation. Browser fixture: all nine Start/Pause/Resume/minimize/paused-return flows; same score across return; SLR Add Strain remains usable; same-owner appearance updates preserve round. 320x568 and 393x852 phone, 852x393 landscape, 820x1180 tablet and 1440x900 desktop. New footer targets measured 44px in portrait and landscape. Source-tested and browser-size evidence only; physical Home Screen iPhone/iPad acceptance pending.",
     "native_bundle_tested": null,
     "device_accepted": null,
     "distributed": null

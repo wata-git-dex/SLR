@@ -1,17 +1,17 @@
 {
-  "version": "0.6.2",
-  "slr_version": "3.1.4",
-  "generated": "2026-12-04",
+  "version": "0.7.0",
+  "slr_version": "3.2.0",
+  "generated": "2026-12-09",
   "runtime": [
     {
       "path": "runtime.mjs",
-      "bytes": 142813,
-      "sha256": "350f954e48e0f44522dcdd84ebd7378940fc9c98da9044457005b241e0df81e8"
+      "bytes": 143853,
+      "sha256": "775b041dbfe3676b9d70240e04f4fe7ca4e713352d3ac6870ad23a7bb973daf3"
     },
     {
       "path": "index.html",
-      "bytes": 2575,
-      "sha256": "b60c9f5b9e6c1aeb1f3b0146f2bab105b991c511178ec6a5a3e205db080ecbc9"
+      "bytes": 2684,
+      "sha256": "7d058d0aa3eecdf11d6ff69d448306046396035825b36851dd013694ce4999c4"
     },
     {
       "path": "styles.css",
@@ -20,8 +20,8 @@
     },
     {
       "path": "play.css",
-      "bytes": 48050,
-      "sha256": "bd736f5e5fe830018a56897f9c7b186bdaf9e5222c37eb9c38530ff040795b8d"
+      "bytes": 49441,
+      "sha256": "2c5fddc2a5f55675599b95c87257eea38e9409a227b64bcf2652a58a8df9a611"
     },
     {
       "path": "assets/rat-mark.svg",
@@ -35,8 +35,8 @@
     },
     {
       "path": "sw.js",
-      "bytes": 1351,
-      "sha256": "bb840a0547ab3320e41fc2b041592f6265cd61c85ec1274345484191765aa90b"
+      "bytes": 1385,
+      "sha256": "aa10c4dc4ae0e5c96911777f581468d924a4aea309270886c355d483a4158468"
     },
     {
       "path": "assets/avatars/cyrus.png",
@@ -62,19 +62,19 @@
   "host": [
     {
       "path": "assets/arcade/slr-arcade-host.mjs",
-      "bytes": 5195,
-      "sha256": "2ec021579a8ec43ced78439525f6fe145859f69717db56ace140d6f32aa50e74"
+      "bytes": 6744,
+      "sha256": "2be902c9218a3ceff9cbe032da88fe7fd897cbaa6d216d96b088fbc88b4613c2"
     },
     {
       "path": "assets/arcade/slr-arcade-shell.css",
-      "bytes": 10637,
-      "sha256": "f17095d5ec948fb05563079d993f1a035fbdb7f67afd4c11f4ca6422d0ab6234"
+      "bytes": 12210,
+      "sha256": "66cedeea854dfc756611f6e6af41af1191e8fd3fc70f832177a8e05288a7b36e"
     },
     {
       "path": "assets/navigation/floating.css",
-      "bytes": 15661,
-      "sha256": "6a36ed02b9b6553a2eb1a63d3f55f040ba95f8bd644616c5e2be7ec090865de1"
+      "bytes": 17764,
+      "sha256": "1b6a6690bc1c3789b1f9333908b4ea0ac4cc24c86844548fcb8f578512cc8f4b"
     }
   ],
-  "runtime_bytes": 383122
+  "runtime_bytes": 385696
 }

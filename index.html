@@ -947,7 +947,7 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </style>
 <link rel="stylesheet" href="push/settings.css?v=2.6.18">
 
-<style>.labNoticeActions{display:flex;gap:8px;align-items:center}.labNoticeActions>a{display:grid;place-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--green);border-radius:10px;background:var(--green);color:var(--ink);font:700 12px Space Grotesk,sans-serif;text-decoration:none;white-space:nowrap}.labNoticeActions>.labNoticeDone{flex:1;min-height:44px;width:auto;margin:0}.labNoticeActions>[hidden]{display:none}</style><link rel="stylesheet" href="assets/arcade/slr-arcade-shell.css?v=3.1.4"><link rel="stylesheet" href="assets/navigation/floating.css?v=3.1.6"></head>
+<style>.labNoticeActions{display:flex;gap:8px;align-items:center}.labNoticeActions>a{display:grid;place-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--green);border-radius:10px;background:var(--green);color:var(--ink);font:700 12px Space Grotesk,sans-serif;text-decoration:none;white-space:nowrap}.labNoticeActions>.labNoticeDone{flex:1;min-height:44px;width:auto;margin:0}.labNoticeActions>[hidden]{display:none}</style><link rel="stylesheet" href="assets/arcade/slr-arcade-shell.css?v=3.2.0"><link rel="stylesheet" href="assets/navigation/floating.css?v=3.1.6"></head>
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
   <img id="lightboxImg" src="" alt="">
 </div>
@@ -1357,16 +1357,16 @@ const WORKER_URL = 'https://slr-notion.cleanwataorg.workers.dev';
 let SLR_ACTIVE_WRITES=0;
 async function slrWrite(...args){SLR_ACTIVE_WRITES++;try{return await fetch(...args);}finally{SLR_ACTIVE_WRITES--;}}
 
-const APP_VERSION = 'v3.1.6';
+const APP_VERSION = 'v3.2.0';
 const LAB_NOTICE = {
-  id:'slr-v3.1.0', version:'Version 3.1.6', audience:'all', arcade:false,
-  title:'A new way around the Lab',
-  copy:'Floating controls keep your next move close.',
+  id:'slr-v3.2.0', version:'Version 3.2.0', audience:'all', arcade:true,
+  title:'Your Game Can Wait',
+  copy:'Pop into the Arcade. Pop back into the Lab.',
   items:[
-    ['◎','Controls That Fit','Floating or Classic on your phone. A compact side rail on desktop and wider iPad windows keeps the strain shelf clear.'],
-    ['↔','Keep It Classic','Prefer the original action bar? Open Settings → Appearance → Menu layout → Classic. Your choice stays with your Lab Rat on this device.'],
-    ['▣','Find Your Game','Browse framed cartridges in Grid or Slider, search by game name or type, or sort A–Z. Your Rat’s portrait follows you into the Arcade.'],
-    ['◇','Your Rat, Your Colors','Your avatar, name and current level stay connected to your profile. Existing sessions, ratings, mixes and Arcade progress keep working as before.']
+    ['Ⅱ','Start, Pause, Resume','Every game has a labeled console button. Pause whenever you need a breather.'],
+    ['▣','Minimize Your Game','Tap Minimize to pause and use SLR. The purple Arcade button fills when a game is waiting. Tap it to return, then Resume when you’re ready.'],
+    ['◇','A Purple Arcade','Arcade has its own purple accents. Your Rat keeps its profile colors.'],
+    ['↔','Keep Your Place','Your game stays loaded while you use SLR in the same open app. Existing device saves remain available if the app reloads.']
   ]
 };
 const MEMBER_LAB_NOTICES = {};
@@ -5283,7 +5283,7 @@ window.SLRPushHost={
 showCheckingGate();refresh(true);
 </script>
 <div id="arcadeOverlay" class="arcadeOverlay" role="dialog" aria-modal="true" aria-label="Rat Arcade" hidden><div id="arcadeLoading" class="arcadeLoading"><strong id="arcadeLoadStatus" role="status">Opening Rat Arcade…</strong><div><button id="arcadeRetry">Retry</button><button id="arcadeCancel">Return to SLR</button></div></div><iframe id="arcadeFrame" title="Rat Arcade" allow="fullscreen" src="about:blank"></iframe></div>
-<script type="module" src="assets/arcade/slr-arcade-host.mjs?v=3.1.4"></script>
+<script type="module" src="assets/arcade/slr-arcade-host.mjs?v=3.2.0"></script>
 <script src="my-lab-preview.js?v=3.1.0"></script>
 <link rel="stylesheet" href="mixes/mixes.css?v=2.7.2">
 <script type="module" src="mixes/app.mjs?v=2.7.2"></script>

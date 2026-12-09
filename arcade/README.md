@@ -1,6 +1,6 @@
-# SLR Rat Arcade — 0.6.2
+# SLR Rat Arcade — 0.7.0
 
-SLR 3.1.4 owns this module. The header, Settings cabinet and Lab header open it in a same-origin fullscreen frame inside SLR. Exit Arcade restores the previous SLR view, scroll and focus without replaying the entrance or launch notice. Direct /arcade/ links enter through /#arcade. No native release. The existing authenticated read now includes its already-derived viewerSubject; no new API request or write.
+SLR 3.2.0 owns this module. The header, Settings cabinet and Lab header open it in a same-origin fullscreen frame inside SLR. Exit Arcade or Minimize restores the previous SLR view, scroll and focus without replaying the entrance or launch notice. Direct /arcade/ links enter through /#arcade. No native release. The existing authenticated read now includes its already-derived viewerSubject; no new API request or write.
 
 ## Run and verify
 
@@ -60,3 +60,9 @@ The Arcade lobby uses SLR neutral black surfaces. A bordered shelf encloses both
 Desktop pointer/fine-hover windows at least 740px wide keep side navigation even below600px tall; touch tablets use it at740px wide/600px tall. A single matchMedia change listener toggles the side-nav class and moves the existing profile button first, restoring phone DOM order below the breakpoint. Short desktop panels scroll internally. Header shortcuts already in the sidebar are hidden only while side navigation is active. The header has no900px width cap. Neutral button surfaces, an accent hazard strip and a restrained border make one control panel.
 
 At tablet/desktop widths, Explore is on the left and Settings is on the right below Close. Phones keep Settings first in one column. The whole game-picker section has a thin theme-colored outline and top hazard trim. A wrapper-owned chevron is15px from the game-order menu edge, with34px right text padding; main app native form menus use the same inset arrow convention. No engine, save, identity, API or XP behavior changes.
+
+## 3.2.0 — Pause and Minimize
+
+All nine console dashboards show Start, Pause or Resume directly on their button (Esc remains the pause keyboard shortcut). Minimize pauses the controller, clears held inputs and the RAF, checkpoints to the existing owner-scoped round store, and hides the iframe. SLR remains usable. Reopen reuses that ready browsing context without a network reload and shows the paused round; it never starts playing automatically. The main Arcade entries have purple accents and fill when a round is waiting. Arcade UI uses purple; Rat artwork keeps its profile tint.
+
+The first cold launch and an explicit Retry still attach a fresh destination-configured frame. A canceled pending launch unloads. Logout or a different verified owner discards a retained frame; theme changes for the same owner preserve it. This is same-open-app minimization, not guaranteed background execution: full reload / OS process eviction falls back to existing saved rounds and their normal game entry. No extra polling, API request, XP write or storage migration. No server or native release.

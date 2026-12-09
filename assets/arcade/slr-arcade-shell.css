@@ -35,3 +35,15 @@
 @media(min-width:740px){.menuSheet>.menuContentGrid{grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr)}.menuContentGrid>.menuSection{grid-column:2;grid-row:1}.menuContentGrid>.menuExplore{grid-column:1;grid-row:1}}
 @media(min-width:1180px){.menuSheet>.menuContentGrid{grid-template-columns:minmax(0,1.2fr) minmax(340px,.9fr)}}
 @media(min-width:1180px){.menuExplore .arcadeEntrance,.menuExplore .labDestination #menuTheLab{box-sizing:border-box;height:232px;min-height:232px}}
+
+/* Arcade is purple; profile and Lab colors remain owned by SLR. */
+[data-open-arcade]{--arcade-purple:#bca0ff;--arcade-purple-rgb:188,160,255}
+:root.slr-ui :is(#arcadeDockBtn,.headerArcade,.labArcadeShortcut,.arcadeEntrance){--green:var(--arcade-purple);--accent-rgb:var(--arcade-purple-rgb);color:var(--arcade-purple)!important;border-color:rgba(var(--arcade-purple-rgb),.7)!important}
+:root.slr-ui :is(#arcadeDockBtn,.headerArcade,.labArcadeShortcut)[data-arcade-active=true]{background:#bca0ff!important;color:#160c28!important;border-color:#d6c3ff!important;box-shadow:0 0 0 3px #bca0ff26,0 3px 14px #0006!important}
+:root.slr-ui.slr-side-nav #actionDock #arcadeDockBtn{box-shadow:inset 0 0 0 1px #bca0ff70!important}
+:root.slr-ui.slr-side-nav #actionDock #arcadeDockBtn[data-arcade-active=true]{box-shadow:inset 0 0 0 1px #d6c3ff,0 0 0 2px #bca0ff20!important}
+:root.slr-ui .arcadeEntrance[data-arcade-active=true]{box-shadow:inset 0 0 0 2px #bca0ff66}
+:root.slr-ui.slr-light :is(#arcadeDockBtn,.headerArcade,.labArcadeShortcut,.arcadeEntrance){--arcade-purple:#6541af;--arcade-purple-rgb:101,65,175}
+@media(forced-colors:active){:root.slr-ui [data-open-arcade]{color:ButtonText!important;border-color:ButtonText!important}:root.slr-ui [data-open-arcade][data-arcade-active=true]{background:Highlight!important;color:HighlightText!important}}
+:root.slr-ui.slr-side-nav #actionDock #arcadeDockBtn{color:var(--arcade-purple)!important}
+:root.slr-ui.slr-side-nav #actionDock #arcadeDockBtn[data-arcade-active=true]{background:#bca0ff!important;color:#160c28!important}

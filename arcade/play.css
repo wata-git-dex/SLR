@@ -98,3 +98,18 @@ body[data-shelf-view=slider] .play-lobby .game-on-shelf{flex-basis:calc((100% - 
 .catalog-order::after{content:'';position:absolute;right:15px;top:calc(50% - 5px);width:7px;height:7px;border-right:1.5px solid var(--text);border-bottom:1.5px solid var(--text);transform:rotate(45deg);pointer-events:none}
 @media(max-width:650px){.play-lobby{width:calc(100% - 24px);padding:20px 12px 14px;border-radius:15px;margin-top:12px}.catalog-order{flex-basis:114px}.play-lobby .game-shelf-housing{padding:8px}.play-lobby .outside-title h2{overflow-wrap:anywhere}}
 @media(forced-colors:active){.play-lobby{border-color:ButtonText}.play-lobby::before{display:none}}
+
+/* Explicit console actions and a separate, reversible return to SLR. */
+.live-pause>button{min-width:64px!important;min-height:44px;font:700 12px var(--sans)!important;padding:8px!important;color:#f1eaff;background:linear-gradient(#725597,#49365f);border-color:#21162e;box-shadow:0 2px 0 #bca0ff80}
+.live-pause>span{font:9px var(--mono)!important;color:#c4b8d5}
+.live-footer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px;padding-top:5px}
+.live-footer>button:first-child{text-align:left}.live-footer>button:last-child{text-align:right}
+.live-footer>span{grid-column:1/-1;grid-row:2;font-size:8px;padding:0 0 3px}
+.live-footer .minimize-game{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;color:#d4beff}
+.minimize-game svg{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+body.play-layout-wide .live-footer{display:flex;gap:12px;padding:0 10px}
+body.play-layout-wide .live-footer>span{flex:1;font-size:8px}
+body.play-layout-wide .live-footer>button{flex-shrink:0}
+@media(forced-colors:active){.live-pause>button,.live-footer .minimize-game{background:ButtonFace;color:ButtonText;border-color:ButtonText}}
+body.play-layout-wide .live-cabinet{grid-template-rows:44px 70px minmax(0,1fr) 62px 48px}
+body.play-layout-wide .live-footer>button{min-height:44px}
