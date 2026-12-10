@@ -1,20 +1,20 @@
-# SLR Rat Arcade — 0.7.0
+# SLR Rat Arcade — 0.8.0
 
-SLR 3.2.0 owns this module. The header, Settings cabinet and Lab header open it in a same-origin fullscreen frame inside SLR. Exit Arcade or Minimize restores the previous SLR view, scroll and focus without replaying the entrance or launch notice. Direct /arcade/ links enter through /#arcade. No native release. The existing authenticated read now includes its already-derived viewerSubject; no new API request or write.
+SLR 3.3.0 owns this module. The header, Settings cabinet and Lab header open it in a same-origin fullscreen frame inside SLR. Exit Arcade or Minimize restores the previous SLR view, scroll and focus without replaying the entrance or launch notice. Direct /arcade/ links enter through /#arcade. No native release. The existing authenticated read now includes its already-derived viewerSubject; no new API request or write.
 
 ## Run and verify
 
-From the SLR repository: `python3 -m http.server 8996 --bind 127.0.0.1`. Open `/arcade/?dev=1` for isolated test saves and no worker registration. `node --test arcade/games/*.test.mjs` runs 80 game/storage/lifecycle tests. The full SLR suite also covers existing ratings, identity, mixes, achievements, push and navigation.
+From the SLR repository: `python3 -m http.server 8996 --bind 127.0.0.1`. Open `/arcade/?dev=1` for isolated test saves and no worker registration. `node --test arcade/games/*.test.mjs` runs the game/storage/lifecycle checks. The full SLR suite also covers existing ratings, identity, mixes, achievements, push and navigation.
 
 `qa.html` is an explicit no-storage renderer diagnostic, not part of offline installation. It exercises each renderer for three seconds in Full Color or Retro Green.
 
 ## Boundaries
 
-- Nine pure game engines; Canvas/SVG renderers; controller and lifecycle adapter; storage serializers separated.
-- No application API, Notion, Cloudflare Worker, media, analytics, polling, or shared leaderboard requests. Rat Race is solo, with three circuits.
+- Ten active pure game engines, plus two retired recovery engines; Canvas/SVG renderers; controller and lifecycle adapter; storage serializers separated.
+- No application API, Notion, Cloudflare Worker, media, analytics, polling, or shared leaderboard requests. Rat Race and Vent Rats are retired from routes and discovery; their data remains recoverable.
 - The host supplies the verified subject, display name and SLR theme. No Rat picker or color picker in hosted play. Context messages require the exact same-origin parent; no credential is copied into the frame. Saved presentation context permits cold offline Arcade play, grants no API authority, and is invalidated on observed identity removal.
 - High scores, paused rounds, Escape progress, display preferences and Arcade milestones have separate versioned keys. `dev.` prefixes diagnostic saves. No SLR rating, session, mix, credential or profile XP keys are written.
-- First play +5, first full clear +25, all nine +100 Arcade XP. Rewards are once per game and verified local subject; practice earns none. Escape clear requires sector 15; Break clear requires all eight racks from rack 1. Repeat runs can improve high scores, without repeated milestone XP. These local totals do not add to SLR profile XP and cannot authorize future shared rewards.
+- First play +5, first full clear +25, current collection +100 once Arcade XP. Rewards are once per game and verified local subject; practice earns none. Escape clear requires sector 15; Break clear requires all eight racks from rack 1. Repeat runs can improve high scores, without repeated milestone XP. These local totals do not add to SLR profile XP and cannot authorize future shared rewards.
 - Scores/checkpoints are local to the browser and origin. Existing localhost/private-test data stays there; moving to the live host does not automatically transfer it. Export Progress includes readable and unreadable recovery originals. Earlier named device slots remain untouched and can be exported separately; they are not silently assigned to an authenticated owner. No cross-device sync/import is promised.
 - Checkpoints on Start/Pause/leave and at most every five active seconds; Pairs changed states checkpoint after one second. Restore paused with held inputs released. Abrupt termination can lose the latest five seconds. Snapshot objects are isolated from resumed live objects.
 - Scope `/arcade/` worker precaches only this static bundle. The main SLR push worker stays unchanged. Waiting updates activate only via Update Arcade in the lobby; active rounds are never force-reloaded. Install requests reload static assets to avoid a mixed HTTP-cache release.
@@ -22,7 +22,7 @@ From the SLR repository: `python3 -m http.server 8996 --bind 127.0.0.1`. Open `/
 
 ## Refinements
 
-Two molded console styles; saved Grid/Slider shelf, larger phone covers, local search and A–Z order; full-color games; pixel hearts and separate lives; trailing Joint Tail ember; rail/crate guidance and disappearing pickups; floating match/hit scores; adaptive Pairs grid; Levels & Modes in the game menu; looped mazes with queued turns; three solo circuits; eight Break racks and falling W / S / 3× / ↓ capsules, with timed width/slow effects and multiball persistence.
+Two molded console styles; saved Grid/Slider shelf, larger phone covers, local search and A–Z order; full-color games; pixel hearts and separate lives; trailing Joint Tail ember; rail/crate guidance and disappearing pickups; floating match/hit scores; adaptive Pairs grid; Levels & Modes in the game menu; looped mazes with queued turns; retired solo-race data preserved; eight Break racks and falling W / S / 3× / ↓ capsules, with timed width/slow effects and multiball persistence.
 
 Phone/tablet hardware acceptance, real multitouch, sensors, standalone offline reopening and game difficulty still need user playtesting. Desktop layout and renderer checks are preliminary evidence.
 
@@ -66,3 +66,15 @@ At tablet/desktop widths, Explore is on the left and Settings is on the right be
 All nine console dashboards show Start, Pause or Resume directly on their button (Esc remains the pause keyboard shortcut). Minimize pauses the controller, clears held inputs and the RAF, checkpoints to the existing owner-scoped round store, and hides the iframe. SLR remains usable. Reopen reuses that ready browsing context without a network reload and shows the paused round; it never starts playing automatically. The main Arcade entries have purple accents and fill when a round is waiting. Arcade UI uses purple; Rat artwork keeps its profile tint.
 
 The first cold launch and an explicit Retry still attach a fresh destination-configured frame. A canceled pending launch unloads. Logout or a different verified owner discards a retained frame; theme changes for the same owner preserve it. This is same-open-app minimization, not guaranteed background execution: full reload / OS process eviction falls back to existing saved rounds and their normal game entry. No extra polling, API request, XP write or storage migration. No server or native release.
+
+## 3.3.0 — Three New Games, Focused Lineup
+
+- Joint Engineering (`pipes`): ten deterministic, solvable boards. Place straight/elbow pipes, rotate or erase, then test the animated source-to-lounge flow. Keyboard arrows select; X places/rotates,1–3 choose tools, Enter tests. No timer or loss on a failed test. Board clears persist and entry selects the next uncleared board.
+- Hotbox Survivors (`survivors`): three difficulty modes, three-minute arena runs, automatic bubbles, crystals and three upgrade paths. Move with arrows or hold/drag in the arena. Upgrade selection halts simulation and RAF; choosing resumes. The Cleanup Chief arrives at180seconds; defeating it finishes the run. Damage grace period, bounded entity counts and owner-scoped checkpoints.
+- Hotbox Defense (`defense`): eight waves on three paths. Select a tower and tap a socket to build, select existing towers to upgrade, Send Wave when ready. Leaf Turret, Bubble Cannon and Sticky Flask have distinct damage/range/slow behavior. No background simulation between waves. Keyboard arrows select, Space builds, Z upgrades,1–3 choose towers, Enter sends a wave.
+
+The shared console retains Start/Pause/Resume, Game Menu, Minimize, owner-scoped scores and save warnings. New native action buttons remain mounted while money/selection changes so a live kill cannot interrupt a touch. All other games and main SLR behavior remain intact. Quest has an explicitly non-playable development note, pending story/world design. Card and Munchie Heist concepts are not added.
+
+Retirement does not delete data: score/round registries retain race/vents IDs; historical milestones and the previously earned collection bonus stay earned. Active collection completion uses ten IDs, awards at most one collection bonus, and does not farm repeated runs. Expansion clear history uses new `slr.arcade.expansion.v1.<verified owner>` records; unreadable originals and quota failures remain exportable/in memory. This is local Arcade XP, not authenticated SLR profile XP.
+
+Validation:198 automated checks, including all ten puzzle solutions, legal-policy wins on all three defense maps, legal movement/upgrade wins against the survivor boss across three seeds, retirement recovery, quota/corrupt state handling, owner isolation, touch cancellation and new-game bridge tests. Browser fixture checked actual pointer/keyboard play, puzzle completion/next board, board-history reload, tower building/upgrade, natural crystal upgrade selection, frozen upgrade time across minimize, and320/393px phone,852x393landscape and820x1180tablet layouts. Physical iPhone/iPad acceptance remains pending.

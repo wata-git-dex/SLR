@@ -21,7 +21,7 @@ function fixture(){
   runTimer(ms){const entry=[...timers].find(([,t])=>t.ms===ms);assert.ok(entry);timers.delete(entry[0]);entry[1].fn()}};
 }
 test('lost initial readiness is recovered by bounded parent probes; foreign frames cannot open the overlay',()=>{
- const h=fixture();h.enter();assert.match(h.navigations[0],/v=0\.7\.0/);assert.equal(h.nodes.arcadeLoading.hidden,false);
+ const h=fixture();h.enter();assert.match(h.navigations[0],/v=0\.8\.0/);assert.equal(h.nodes.arcadeLoading.hidden,false);
  h.message('SLR_ARCADE_READY',{origin:'https://other.test'});assert.equal(h.nodes.arcadeLoading.hidden,false);
  h.message('SLR_ARCADE_READY',{source:{}});assert.equal(h.nodes.arcadeLoading.hidden,false);
  h.runTimer(3000);assert(h.messages.some(m=>m.data.type==='SLR_ARCADE_HELLO'));
@@ -30,7 +30,7 @@ test('lost initial readiness is recovered by bounded parent probes; foreign fram
 test('cold boot, explicit module failure and retry are distinct; retry rearms the timeout and refreshes only the entry',()=>{
  const h=fixture();h.enter();h.message('SLR_ARCADE_BOOT');assert.equal(h.nodes.arcadeLoadStatus.textContent,'Loading games…');
  h.message('SLR_ARCADE_ERROR');assert.match(h.nodes.arcadeLoadStatus.textContent,/files could not load/);assert.equal(h.timers.size,0);
- h.nodes.arcadeRetry.handlers.click();assert.match(h.navigations.at(-1),/v=0\.7\.0&retry=2/);assert.equal(h.timers.size,2);
+ h.nodes.arcadeRetry.handlers.click();assert.match(h.navigations.at(-1),/v=0\.8\.0&retry=2/);assert.equal(h.timers.size,2);
  h.runTimer(20000);assert.match(h.nodes.arcadeLoadStatus.textContent,/still loading/);
  h.message('SLR_ARCADE_READY');assert.equal(h.nodes.arcadeLoading.hidden,true);
 });
@@ -51,7 +51,7 @@ test('cold launch and retry replace the browsing context; a ready frame is reuse
 });
 
 const owner='slr-'+'a'.repeat(64);
-for(const id of ['tail','run','pairs','race','escape','break','vents','drop','maze'])test(id+': minimize preserves the ready frame, focus and SLR; reopen never auto-resumes',()=>{
+for(const id of ['tail','run','pairs','race','escape','break','vents','drop','maze','pipes','survivors','defense'])test(id+': minimize preserves the ready frame, focus and SLR; reopen never auto-resumes',()=>{
  const h=fixture();h.enter();h.message('SLR_ARCADE_READY');const frame=h.frame;
  h.message('SLR_ARCADE_STATE',{data:{type:'SLR_ARCADE_STATE',owner,game:{id,status:'playing'}}});
  h.message('SLR_ARCADE_MINIMIZE');assert.equal(h.frame,frame);assert.equal(h.nodes.arcadeOverlay.hidden,true);

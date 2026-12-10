@@ -1,6 +1,6 @@
 let frame=document.getElementById('arcadeFrame');
 const overlay=document.getElementById('arcadeOverlay'),loading=document.getElementById('arcadeLoading'),status=document.getElementById('arcadeLoadStatus');
-const ARCADE_URL='arcade/index.html?embedded=1&v=0.7.0';
+const ARCADE_URL='arcade/index.html?embedded=1&v=0.8.0';
 let open=false,ready=false,returnFocus,previousURL,previousOverflow='',inertNodes=[],lastContext='',loadTimer,probeTimer,attempt=0,frameOwner=null,waitingGame=null;
 const host=()=>window.SLRArcadeHost;
 function context(){return host()?.context?.()||null}
@@ -14,7 +14,7 @@ function navigateFrame(path){
 }
 function send(type,extra={}){frame.contentWindow?.postMessage({type,...extra},location.origin)}
 function probe(){if(!open||ready)return;send('SLR_ARCADE_HELLO');send('SLR_ARCADE_CONTEXT',{context:context()})}
-const games={tail:'Joint Tail',run:'Rat Run',pairs:'Lab Pairs',race:'Rat Race',escape:'Lab Escape',break:'Rat Break',vents:'Vent Rats',drop:'Specimen Drop',maze:'Midnight Munchies'};
+const games={tail:'Joint Tail',run:'Rat Run',pairs:'Lab Pairs',race:'Rat Race',escape:'Lab Escape',break:'Rat Break',vents:'Vent Rats',drop:'Specimen Drop',maze:'Midnight Munchies',pipes:'Joint Engineering',survivors:'Hotbox Survivors',defense:'Hotbox Defense'};
 function indicator(){
  const active=!!waitingGame;
  for(const entry of document.querySelectorAll('[data-open-arcade]')){

@@ -1,20 +1,11 @@
+import {Round} from './round.mjs';
+import {Pipes,Survivors,Defense} from './expansion.mjs';
 import {racks,rackBricks} from './break-racks.mjs?v=0.5.2';
 import {characters,ratTints,sector,stageGeometry} from './escape-world.mjs?v=0.5.2';
 export const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export function seeded(seed=1234){return ()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
 export function shuffle(items,rng){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const dirs={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
-class Round{
- constructor(options={}){this.rng=options.rng||Math.random;this.level=options.level||1;this.status='ready';this.score=0;this.elapsed=0;this.version=0;this.held=new Set();this.reason='';this.message='';this.messageTime=0;this.popups=[];this.startedLevel=this.level;this.practice=!!options.practice}
- start(){if(this.status==='ready')this.status='playing'}
- pause(){if(this.status==='playing'){this.status='paused';this.held.clear()}}
- resume(){if(this.status==='paused')this.status='playing'}
- end(win,reason){if(this.status!=='playing')return;this.status=win?'won':'lost';this.reason=reason;this.held.clear();this.version++}
- input(action,down=true){if(down)this.held.add(action);else this.held.delete(action)}
- tick(dt){if(this.status!=='playing')return false;this.elapsed+=dt;this.messageTime=Math.max(0,this.messageTime-dt);for(const p of this.popups){p.time-=dt;p.y-=dt*28}this.popups=this.popups.filter(p=>p.time>0);return true}
- popup(value,x=this.width/2,y=80,color='#dce8c9'){this.popups.push({value,x,y,time:1.15,color});if(this.popups.length>10)this.popups.shift()}
- say(msg){this.message=msg;this.messageTime=1.7;this.popup(msg)}
-}
 export class Tail extends Round{
  constructor(o){super(o);this.width=520;this.height=520;this.snake=[{x:7,y:10},{x:6,y:10},{x:5,y:10},{x:4,y:10}];this.dir='right';this.turns=[];this.timer=0;this.leaves=0;this.walls=[];this.pace=clamp(o?.level||1,1,3);this.food={x:12,y:10}}
  input(a,down=true){if(!down||!dirs[a]||this.turns.length>=2)return;const last=this.turns.at(-1)||this.dir;if(a!==last&&dirs[a][0]!==-dirs[last][0]&&dirs[a][1]!==-dirs[last][1])this.turns.push(a)}
@@ -108,5 +99,5 @@ export class Escape extends Round{
  this.shots=this.shots.filter(s=>s.time>0&&s.x>=0&&s.x<this.world&&s.y<540);for(const shot of this.enemyShots){shot.x+=shot.vx*dt;shot.y+=shot.vy*dt;shot.time-=dt;if(this.hit(p,shot)){shot.time=0;this.hurt()}}this.enemyShots=this.enemyShots.filter(s=>s.time>0&&s.y<550).slice(-30);
  if(p.y>560)this.die('Missed the landing. Jump a little earlier.');if(p.x>this.world-100&&(!boss||boss.hp<=0)){this.score+=1000+Math.max(0,1000-Math.floor(this.elapsed*10));this.end(true,`${sector(this.level).name} cleared.${this.level===15?' The whole lab is yours.':' Next sector unlocked.'}`)}this.camera=clamp(p.x-this.width*.3,0,Math.max(0,this.world-this.width))}
 }
-export const models={tail:Tail,pairs:Pairs,run:Run,break:Break,vents:Vents,drop:Drop,maze:Maze,race:Race,escape:Escape};
+export const models={pipes:Pipes,survivors:Survivors,defense:Defense,tail:Tail,pairs:Pairs,run:Run,break:Break,vents:Vents,drop:Drop,maze:Maze,race:Race,escape:Escape};
 export function createGame(id,options={}){if(!models[id])throw new Error('Unknown game');return new models[id](options)}

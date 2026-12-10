@@ -1,7 +1,8 @@
+import {knownGames} from './lineup.mjs';
 const prefix='slr.arcade.playground.v1a.';
 export const validProfile=p=>profileIds.includes(p)||(typeof p==='string'&&/^slr-[a-f0-9]{64}$/.test(p));
 export const profileIds=['cyrus','amber','piero','felipe'];
-const gameIds=['tail','run','pairs','race','escape','break','vents','drop','maze'];
+const gameIds=knownGames;
 const empty=()=>({version:1,runs:[],scores:{}});
 export function scoreStore(storage){
  const memory=new Map(),blocked=new Set(),recovery=new Map();let error='';

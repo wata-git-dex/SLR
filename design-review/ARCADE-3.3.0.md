@@ -1,0 +1,11 @@
+# SLR3.3.0 / Arcade0.8.0
+
+User-authorized sequence: add Joint Engineering, Hotbox Survivors and Hotbox Defense; retire Rat Race/Vent Rats; then develop Quest's story and world. This owner continues in the existing SLR worktree; baseline887b573. No other app, backend, profile XP, ratings, mixes, notifications, identities or deployment bindings changed.
+
+Ten active games. New games use pure models and Canvas/SVG artwork, the existing console/controller and owner-scoped score/checkpoint adapters. Shared Round moved unchanged into its own module. New expansion progress is versioned and owner-scoped; no old keys are erased. Retired IDs remain supported in score/checkpoint/export recovery. Earned milestones/old collection bonus remain earned; active collection awards once. Quest is explicitly In Development and has no Play control.
+
+Request budget: zero new provider/API calls or polling. First Arcade entry lazy-loads one170,612-byte bundle (62,621gzip), up from143,853bytes/52,394gzip. Twenty-six source modules are bundled. No new artwork file requests. Static `/arcade/` cache revision19 includes exact entry/CSS/runtime. Existing explicit idle update policy retained; no force-refresh active rounds. Main HTML stays below512KiB, no embedded base64. Existing parent startup/fresh Retry, validated host context and same-owner minimized-frame behavior retained.
+
+198 automated checks pass. Browser fixture: all three consoles start/pause/minimize/return; pipe board1 solved through ordinary controls, score saved, Next Level works; new board-history persists across reload and starts board2. Tower touch placement charges85leaves, upgrade60, wave1 starts. Natural arena drag/crystal pickup reaches build2, upgrade selection persists at122seconds through minimize, selection resumes. New control targets44px minimum; corrected320px deck stays within311px; landscape action column encloses all controls. Tablet footer/pause fit. No app error events in fixture. These are source/browser-size checks, not physical Home Screen device acceptance.
+
+Rollback: revert this focused commit, retaining later catalog syncs. Previous bundle knows legacy IDs and preserves new expansion originals; export before rollback if new-game progress recovery is needed. No main SLR private data or native shell migrations.

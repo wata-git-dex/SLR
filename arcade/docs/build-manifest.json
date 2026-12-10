@@ -1,17 +1,17 @@
 {
-  "version": "0.7.0",
-  "slr_version": "3.2.1",
-  "generated": "2026-12-09",
+  "version": "0.8.0",
+  "slr_version": "3.3.0",
+  "generated": "2026-12-10",
   "runtime": [
     {
       "path": "runtime.mjs",
-      "bytes": 143853,
-      "sha256": "775b041dbfe3676b9d70240e04f4fe7ca4e713352d3ac6870ad23a7bb973daf3"
+      "bytes": 170612,
+      "sha256": "eaa58a1d5fad0c33b2ec840200b10aa4a9cfe34be08935d363687967cdaae8b7"
     },
     {
       "path": "index.html",
-      "bytes": 2684,
-      "sha256": "7d058d0aa3eecdf11d6ff69d448306046396035825b36851dd013694ce4999c4"
+      "bytes": 3045,
+      "sha256": "f4fcaeeb493e20752f79c90f8ac412ae775344b6dd0184bcf7792800fe1ab554"
     },
     {
       "path": "styles.css",
@@ -20,8 +20,8 @@
     },
     {
       "path": "play.css",
-      "bytes": 49441,
-      "sha256": "2c5fddc2a5f55675599b95c87257eea38e9409a227b64bcf2652a58a8df9a611"
+      "bytes": 52938,
+      "sha256": "dd97f043f60e6d6ff1f839afbe7719838e66fc3914e24cb59375b686a1d8c208"
     },
     {
       "path": "assets/rat-mark.svg",
@@ -35,8 +35,8 @@
     },
     {
       "path": "sw.js",
-      "bytes": 1385,
-      "sha256": "aa10c4dc4ae0e5c96911777f581468d924a4aea309270886c355d483a4158468"
+      "bytes": 1419,
+      "sha256": "7927b043cf1132f52c548ad267ae75fa048e778cf5e0da889a803abf8bc65432"
     },
     {
       "path": "assets/avatars/cyrus.png",
@@ -62,8 +62,8 @@
   "host": [
     {
       "path": "assets/arcade/slr-arcade-host.mjs",
-      "bytes": 6744,
-      "sha256": "2be902c9218a3ceff9cbe032da88fe7fd897cbaa6d216d96b088fbc88b4613c2"
+      "bytes": 6824,
+      "sha256": "4818f561ed527fbd1be96ede80369a642751f8bf0fdf55763198a232f4cd6805"
     },
     {
       "path": "assets/arcade/slr-arcade-shell.css",
@@ -76,5 +76,5 @@
       "sha256": "1b6a6690bc1c3789b1f9333908b4ea0ac4cc24c86844548fcb8f578512cc8f4b"
     }
   ],
-  "runtime_bytes": 385696
+  "runtime_bytes": 416347
 }

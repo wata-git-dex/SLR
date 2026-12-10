@@ -947,7 +947,7 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </style>
 <link rel="stylesheet" href="push/settings.css?v=2.6.18">
 
-<style>.labNoticeActions{display:flex;gap:8px;align-items:center}.labNoticeActions>a{display:grid;place-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--green);border-radius:10px;background:var(--green);color:var(--ink);font:700 12px Space Grotesk,sans-serif;text-decoration:none;white-space:nowrap}.labNoticeActions>.labNoticeDone{flex:1;min-height:44px;width:auto;margin:0}.labNoticeActions>[hidden]{display:none}</style><link rel="stylesheet" href="assets/arcade/slr-arcade-shell.css?v=3.2.1"><link rel="stylesheet" href="assets/navigation/floating.css?v=3.1.6"></head>
+<style>.labNoticeActions{display:flex;gap:8px;align-items:center}.labNoticeActions>a{display:grid;place-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--green);border-radius:10px;background:var(--green);color:var(--ink);font:700 12px Space Grotesk,sans-serif;text-decoration:none;white-space:nowrap}.labNoticeActions>.labNoticeDone{flex:1;min-height:44px;width:auto;margin:0}.labNoticeActions>[hidden]{display:none}</style><link rel="stylesheet" href="assets/arcade/slr-arcade-shell.css?v=3.3.0"><link rel="stylesheet" href="assets/navigation/floating.css?v=3.1.6"></head>
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
   <img id="lightboxImg" src="" alt="">
 </div>
@@ -1200,8 +1200,8 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div><div class="labNoticeLabel" id="labNoticeLabel">↻ Lab notice · version 3.0.0</div><div class="labNoticeTitle" id="labNoticeTitle">Rat Arcade is open 🐀🕹️</div></div>
     <button class="labNoticeClose" id="labNoticeClose" aria-label="Close lab notice">✕</button>
   </div>
-  <div class="labNoticeCopy" id="labNoticeCopy">Welcome to SLR 3.0. Nine games are waiting. Come play.</div>
-  <ul class="labNoticeList" id="labNoticeList"><li><span class="labNoticeIcon">◈</span><span><b>Nine Games</b>Play with touch or a keyboard. Find Rat Arcade in Settings or inside the Lab.</span></li><li><span class="labNoticeIcon">★</span><span><b>Local Progress</b>Scores and Arcade milestones stay on this device, separate from profile XP.</span></li></ul>
+  <div class="labNoticeCopy" id="labNoticeCopy">Three new games have joined Rat Arcade.</div>
+  <ul class="labNoticeList" id="labNoticeList"><li><span class="labNoticeIcon">◈</span><span><b>Ten Games</b>Play with touch or a keyboard. Find Rat Arcade in Settings or inside the Lab.</span></li><li><span class="labNoticeIcon">★</span><span><b>Local Progress</b>Scores and Arcade milestones stay on this device, separate from profile XP.</span></li></ul>
   <div class="labNoticeActions"><a id="labNoticeArcade" href="arcade/" data-open-arcade>Open Arcade</a><button class="labNoticeDone" id="labNoticeDone">Close notice</button></div>
 </aside>
 
@@ -1288,7 +1288,7 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div class="profileEffects" id="profileEffects" aria-labelledby="profileFeelingsLabel"></div>
     </div>
     </section>
-<a class="arcadeEntrance" href="arcade/" data-open-arcade aria-label="Enter Rat Arcade"><span class="arcadeMarquee"><i aria-hidden="true">●</i> RAT ARCADE <small>9 GAMES</small></span><span class="arcadeScreen"><strong>PRESS START</strong></span><span class="arcadeDeck" aria-hidden="true"><i class="arcadeStick"></i><i class="arcadeButton"></i><i class="arcadeButton"></i><small>SLR · PLAY A LITTLE</small></span></a>
+<a class="arcadeEntrance" href="arcade/" data-open-arcade aria-label="Enter Rat Arcade"><span class="arcadeMarquee"><i aria-hidden="true">●</i> RAT ARCADE <small>10 GAMES</small></span><span class="arcadeScreen"><strong>PRESS START</strong></span><span class="arcadeDeck" aria-hidden="true"><i class="arcadeStick"></i><i class="arcadeButton"></i><i class="arcadeButton"></i><small>SLR · PLAY A LITTLE</small></span></a>
 </div></section>
 
     </div>
@@ -1357,16 +1357,16 @@ const WORKER_URL = 'https://slr-notion.cleanwataorg.workers.dev';
 let SLR_ACTIVE_WRITES=0;
 async function slrWrite(...args){SLR_ACTIVE_WRITES++;try{return await fetch(...args);}finally{SLR_ACTIVE_WRITES--;}}
 
-const APP_VERSION = 'v3.2.1';
+const APP_VERSION = 'v3.3.0';
 const LAB_NOTICE = {
-  id:'slr-v3.2.0', version:'Version 3.2.1', audience:'all', arcade:true,
-  title:'Your Game Can Wait',
-  copy:'Pop into the Arcade. Pop back into the Lab.',
+  id:'slr-v3.3.0', version:'Version 3.3.0', audience:'all', arcade:true,
+  title:'New Experiments After Hours',
+  copy:'Three new ways to play in Rat Arcade.',
   items:[
-    ['Ⅱ','Start, Pause, Resume','Every game has a labeled console button. Pause whenever you need a breather.'],
-    ['▣','Minimize Your Game','Tap Minimize to pause and use SLR. The purple Arcade button fills when a game is waiting. Tap it to return, then Resume when you’re ready.'],
-    ['◇','A Purple Arcade','Arcade has its own purple accents. Your Rat keeps its profile colors.'],
-    ['↔','Keep Your Place','Your game stays loaded while you use SLR in the same open app. Existing device saves remain available if the app reloads.']
+    ['▣','Joint Engineering','Place and rotate pipes, then test the route through ten puzzle boards.'],
+    ['◈','Hotbox Survivors','Move, collect crystals and choose upgrades. Survive three minutes and face the Cleanup Chief.'],
+    ['◇','Hotbox Defense','Build defenses, upgrade your towers and protect the couch through eight waves on three maps.'],
+    ['↔','A Focused Lineup','Rat Race and Vent Rats are retired. Saved scores and earned rewards are preserved. Quest is our next story-driven project.']
   ]
 };
 const MEMBER_LAB_NOTICES = {};
@@ -5283,7 +5283,7 @@ window.SLRPushHost={
 showCheckingGate();refresh(true);
 </script>
 <div id="arcadeOverlay" class="arcadeOverlay" role="dialog" aria-modal="true" aria-label="Rat Arcade" hidden><div id="arcadeLoading" class="arcadeLoading"><strong id="arcadeLoadStatus" role="status">Opening Rat Arcade…</strong><div><button id="arcadeRetry">Retry</button><button id="arcadeCancel">Return to SLR</button></div></div><iframe id="arcadeFrame" title="Rat Arcade" allow="fullscreen" src="about:blank"></iframe></div>
-<script type="module" src="assets/arcade/slr-arcade-host.mjs?v=3.2.0"></script>
+<script type="module" src="assets/arcade/slr-arcade-host.mjs?v=3.3.0"></script>
 <script src="my-lab-preview.js?v=3.1.0"></script>
 <link rel="stylesheet" href="mixes/mixes.css?v=2.7.2">
 <script type="module" src="mixes/app.mjs?v=2.7.2"></script>

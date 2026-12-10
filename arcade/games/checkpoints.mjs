@@ -1,13 +1,16 @@
+import {knownGames} from './lineup.mjs';
+import {validateExpansion} from './expansion.mjs';
 import {migrateEscape} from './escape-migrate.mjs?v=0.5.2';
 import {characters,ratTints,sector} from './escape-world.mjs?v=0.5.2';
 import {createGame} from './models.mjs?v=0.5.2';
 import {validProfile} from './storage.mjs?v=0.5.2';
-const ids=['tail','run','pairs','race','escape','break','vents','drop','maze'];
-const excluded=new Set(['rng','held','width','height','columns','cardHeight','cardWidth','platforms','hazards','world']);
+const ids=knownGames;
+const excluded=new Set(['rng','held','target','width','height','columns','cardHeight','cardWidth','platforms','hazards','world']);
 const validNumber=(v,min=-1e6,max=1e6)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
 function safeTree(v,depth=0){if(depth>8)throw Error('Checkpoint nesting');if(typeof v==='number'){if(!validNumber(v))throw Error('Checkpoint number')}else if(typeof v==='string'){if(v.length>512)throw Error('Checkpoint text')}else if(Array.isArray(v)){if(v.length>1000)throw Error('Checkpoint array');v.forEach(x=>safeTree(x,depth+1))}else if(v&&typeof v==='object'){for(const [k,x]of Object.entries(v)){if(['__proto__','constructor','prototype'].includes(k))throw Error('Checkpoint property');safeTree(x,depth+1)}}}
 const cell=p=>p&&Number.isInteger(p.x)&&Number.isInteger(p.y);
 function validate(g,id){
+ validateExpansion(g,id);
  if(!Array.isArray(g.popups)||g.popups.length>10||!g.popups.every(p=>p&&typeof p.value==='string'&&typeof p.color==='string'&&validNumber(p.x,-100,2000)&&validNumber(p.y,-100,2000)&&validNumber(p.time,0,1.15)))throw Error('Checkpoint popups');
  if(!validNumber(g.score,0,1e6)||!validNumber(g.elapsed,0,86400)||!Number.isInteger(g.level)||g.level<1||g.level>99)throw Error('Checkpoint progress');
  if(id==='tail'&&(!Array.isArray(g.snake)||!g.snake.length||g.snake.length>400||!g.snake.every(p=>cell(p)&&p.x>=0&&p.x<20&&p.y>=0&&p.y<20)||!cell(g.food)||g.food.x<0||g.food.x>=20||g.food.y<0||g.food.y>=20||!Array.isArray(g.walls)||g.walls.length>400||!g.walls.every(p=>cell(p)&&p.x>=0&&p.x<20&&p.y>=0&&p.y<20)||g.turns?.length>2||!['up','down','left','right'].includes(g.dir)||!Array.isArray(g.turns)||!g.turns.every(d=>['up','down','left','right'].includes(d))))throw Error('Checkpoint tail');
