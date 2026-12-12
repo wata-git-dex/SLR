@@ -35,3 +35,13 @@ test('blocked preference storage still leaves the default navigation available',
  const h=harness();h.context.localStorage.getItem=()=>{throw new Error('blocked')};h.context.localStorage.setItem=()=>{throw new Error('blocked')};
  h.run("applyAppearance();setAppearancePreference('layout','classic')");assert(h.classes.has('slr-floating'));
 });
+test('Auto follows the system while explicit choices and other members stay independent',()=>{
+ const h=harness();let light=true;
+ h.context.matchMedia=()=>({matches:light});
+ h.run("setAppearancePreference('mode','auto')");assert(h.classes.has('slr-light'));
+ assert.equal(h.storage.get('slr_appearance_mode:cyrus'),'auto');
+ light=false;h.run('applyAppearance()');assert(!h.classes.has('slr-light'));
+ h.run("setAppearancePreference('mode','light')");assert(h.classes.has('slr-light'));
+ h.run("CURRENT_MEMBER='Piero';applyAppearance()");assert(!h.classes.has('slr-light'));
+ h.run("CURRENT_MEMBER='Cyrus';applyAppearance()");assert(h.classes.has('slr-light'));
+});

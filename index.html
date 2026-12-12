@@ -36,7 +36,7 @@
   try{
     document.documentElement.classList.toggle('slr-floating',localStorage.getItem('slr_appearance_layout:'+member)!=='classic');
     const mode=localStorage.getItem('slr_appearance_mode:'+member);
-    if(mode==='light'||mode==='dark')document.documentElement.classList.toggle('slr-light',mode==='light');
+    if(['light','dark','auto'].includes(mode))document.documentElement.classList.toggle('slr-light',mode==='light'||(mode==='auto'&&matchMedia('(prefers-color-scheme: light)').matches));
     const solid=localStorage.getItem('slr_appearance_material:'+member)==='solid';
     document.documentElement.classList.toggle('slr-glass',!solid);
     document.documentElement.classList.toggle('slr-no-glass',solid);
@@ -1207,18 +1207,37 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 <div class="menuOverlay" id="menuOverlay">
   <div class="menuSheet" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
-    <div class="menuHead"><span class="menuBrandIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3h8M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 16h10"/></svg></span><div class="menuBrand"><h2 id="menuTitle">Lab Settings</h2><span>Stoned Lab Rats</span></div><button class="menuClose" id="menuClose" aria-label="Close menu">✕</button></div>
+    <div class="menuHead"><span class="menuBrandIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3h8M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 16h10"/></svg></span><div class="menuBrand"><h2 id="menuTitle">Lab menu</h2><span>Stoned Lab Rats</span></div><button class="menuClose" id="menuClose" aria-label="Close menu">✕</button></div>
     <div class="menuContentGrid">
+    <section class="menuSection profileDestination" aria-labelledby="menuProfileHeading">
+      <button class="profileDestinationLink" id="profileSummaryToggle" aria-expanded="false" aria-controls="profileDetails"><span class="profileIdentity"><span class="profilePortrait"><img class="brandimg" src="slr-original-631039b0cf5b.png" alt=""></span><span><span class="profileHello"><b id="profileName">—</b></span><span class="profileMenuLevel" id="menuProfileHeading">Lab Rat · <span id="menuProfileLevel">Level —</span></span></span></span><span class="profileGo" aria-hidden="true">⌄</span></button>
+    <div class="profileCard" id="profileDetails" hidden>
+      <div class="profileStatsHeading">Your lab stats</div>
+      <div class="profileSub" id="profileSummary" hidden></div>
+      <div class="profileStats">
+        <div class="profileStat"><b id="profileStrains">0</b><span>strains</span></div>
+        <div class="profileStat"><b id="profileSessions">0</b><span>sessions</span></div>
+        <div class="profileStat"><b id="profileRating">—</b><span>avg rating</span></div>
+      </div>
+      <div class="profileFeelingsLabel" id="profileFeelingsLabel">Favorite feelings</div>
+      <div class="profileEffects" id="profileEffects" aria-labelledby="profileFeelingsLabel"></div>
+      <button class="profileMenuLink" id="profileToggle" type="button">View full profile <span aria-hidden="true">›</span></button>
+    </div>
+    </section>
+    <section class="menuExplore" aria-labelledby="menuExploreHeading"><h3 class="menuEyebrow" id="menuExploreHeading">Explore</h3><div class="menuDestinations">
+    <section class="menuSection labDestination" aria-labelledby="menuLabHeading">
+      <button class="menuItem" id="menuTheLab" aria-label="Enter the Lab"><span class="labAirlock" aria-hidden="true"><span class="labAirlockInterior"></span><span class="labDoorLeaf left"></span><span class="labDoorLeaf right"></span></span><span class="labDoorCopy"><span class="labEntranceLabel">COMMUNITY ACCESS</span><span class="labEntranceTitle" id="menuLabHeading">The Lab</span><span class="labEntranceFoot">Lab Rats · Results · Lab Tests</span></span></button>
+    </section>
+
+<a class="arcadeEntrance" href="arcade/" data-open-arcade aria-label="Enter Rat Arcade"><span class="arcadeMarquee"><i aria-hidden="true">●</i> RAT ARCADE <small>10 GAMES</small></span><span class="arcadeScreen"><strong>PRESS START</strong></span><span class="arcadeDeck" aria-hidden="true"><i class="arcadeStick"></i><i class="arcadeButton"></i><i class="arcadeButton"></i><small>SLR · PLAY A LITTLE</small></span></a>
+</div></section>
     <section class="menuSection" aria-labelledby="menuSettingsHeading">
     <h3 class="menuEyebrow" id="menuSettingsHeading">Settings</h3>
     <div class="menuList">
       <div class="menuDisclosure">
         <button class="menuItem appearanceToggle" id="appearanceToggle" aria-expanded="false" aria-controls="appearancePanel"><span class="menuIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16Z" fill="currentColor" stroke="none"/></svg></span><span class="menuCopy"><b>Appearance</b><span>Mode, accent and menu style</span></span><span class="menuArrow">⌄</span></button>
         <div class="appearancePanel" id="appearancePanel">
-          <div class="appearanceLabel">Menu layout</div><div class="appearanceChoices layoutChoices" role="group" aria-label="Menu layout"><button type="button" data-appearance-layout="floating">Floating</button><button type="button" data-appearance-layout="classic">Classic</button></div>
-<div class="appearancePair"><div>          <div class="appearanceLabel">Mode</div><div class="appearanceChoices" role="group" aria-label="Color mode"><button type="button" data-appearance-mode="dark">Dark</button><button type="button" data-appearance-mode="light">Light</button></div>
-</div><div>          <div class="appearanceLabel">Menu material</div><div class="appearanceChoices" role="group" aria-label="Surface material"><button type="button" data-appearance-material="glass">Glass</button><button type="button" data-appearance-material="solid">Solid</button></div>
-</div></div>          <div class="appearanceLabel">Selected navigation</div><div class="appearanceChoices" role="group" aria-label="Selected navigation button"><button type="button" data-appearance-selection="black"><i class="selectionSample black"></i>Black</button><button type="button" data-appearance-selection="accent"><i class="selectionSample accent"></i>Accent color</button></div>
+          <div class="appearanceLabel">Theme</div><div class="appearanceChoices modeChoices" role="group" aria-label="Color mode"><button type="button" data-appearance-mode="light">Light</button><button type="button" data-appearance-mode="dark">Dark</button><button type="button" data-appearance-mode="auto">Auto</button></div>
           <div class="cyrusPalette" id="cyrusPalette"><div class="appearanceLabel">Accent</div>
             <div class="memberPaletteSet" data-palette-member="cyrus" role="group" aria-label="Cyrus interface color">
               <button class="cyrusPaletteBtn" data-member-palette="green"><i class="paletteDot green"></i>Green</button>
@@ -1239,6 +1258,11 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
               <button class="cyrusPaletteBtn" data-member-palette="purple"><i class="paletteDot purple"></i>Purple</button>
             </div>
           </div>
+          <div class="appearanceLabel">Menu layout</div><div class="layoutPreviews" role="group" aria-label="Menu layout">
+            <button type="button" data-appearance-layout="floating" aria-label="Floating: profile, Blaze and separate action icons"><span class="layoutPreviewPicture floatingPreview" aria-hidden="true"><span class="layoutPreviewProfile"><i data-menu-preview-icon="profile"></i></span><span class="layoutPreviewBlaze"><i data-menu-preview-icon="blaze"></i></span><span class="layoutPreviewActions"><i data-menu-preview-icon="arcade"></i><i data-menu-preview-icon="add"></i><i data-menu-preview-icon="lab"></i></span></span><span class="layoutPreviewCaption"><b>Floating</b><span class="layoutPreviewCheck" aria-hidden="true">✓</span></span><small>Floating icons</small></button>
+            <button type="button" data-appearance-layout="classic" aria-label="Classic: bottom dock with labeled actions"><span class="layoutPreviewPicture classicPreview" aria-hidden="true"><span class="layoutPreviewDock"><i data-menu-preview-icon="lab"></i><i data-menu-preview-icon="profile"></i><i data-menu-preview-icon="add"></i></span><span class="layoutPreviewBlaze"><i data-menu-preview-icon="blaze"></i></span></span><span class="layoutPreviewCaption"><b>Classic</b><span class="layoutPreviewCheck" aria-hidden="true">✓</span></span><small>Bottom dock</small></button>
+          </div>
+          <details class="menuAppearanceExtra"><summary>More appearance options</summary><div class="appearanceLabel">Menu material</div><div class="appearanceChoices" role="group" aria-label="Surface material"><button type="button" data-appearance-material="glass">Glass</button><button type="button" data-appearance-material="solid">Solid</button></div><div class="appearanceLabel">Selected navigation</div><div class="appearanceChoices" role="group" aria-label="Selected navigation button"><button type="button" data-appearance-selection="black"><i class="selectionSample black"></i>Black</button><button type="button" data-appearance-selection="accent"><i class="selectionSample accent"></i>Accent color</button></div></details>
         </div>
       </div>
       <details class="menuDisclosure slrPush" id="slrPush" hidden>
@@ -1271,25 +1295,7 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </div>
     </div>
     </section>
-    <section class="menuExplore" aria-labelledby="menuExploreHeading"><h3 class="menuEyebrow" id="menuExploreHeading">Explore</h3><div class="menuDestinations">
-    <section class="menuSection labDestination" aria-labelledby="menuLabHeading">
-      <button class="menuItem" id="menuTheLab" aria-label="Enter the Lab"><span class="labDoorLeaf left" aria-hidden="true"></span><span class="labDoorLeaf right" aria-hidden="true"></span><span class="labDoorCopy"><span class="labEntranceLabel">COMMUNITY ACCESS</span><span class="labEntranceTitle" id="menuLabHeading">The Lab</span><span class="labEntranceFoot">Lab Rats · Results · Lab Tests</span><span class="labEntranceArrow">Enter the Lab <span aria-hidden="true">→</span></span></span></button>
-    </section>
-    <section class="menuSection profileDestination" aria-labelledby="menuProfileHeading">
-      <button class="profileDestinationLink" id="profileToggle"><span class="profileIdentity"><span class="profilePortrait"><img class="brandimg" src="slr-original-631039b0cf5b.png" alt=""></span><span><span class="menuEyebrow" id="menuProfileHeading">Rat profile</span><span class="profileHello">Lab Rat <b id="profileName">—</b></span></span></span><span class="profileGo">View profile →</span></button>
-    <div class="profileCard" id="profileDetails">
-      <div class="profileSub" id="profileSummary" hidden></div>
-      <div class="profileStats">
-        <div class="profileStat"><b id="profileStrains">0</b><span>strains</span></div>
-        <div class="profileStat"><b id="profileSessions">0</b><span>sessions</span></div>
-        <div class="profileStat"><b id="profileRating">—</b><span>avg rating</span></div>
-      </div>
-      <div class="profileFeelingsLabel" id="profileFeelingsLabel">Favorite feelings</div>
-      <div class="profileEffects" id="profileEffects" aria-labelledby="profileFeelingsLabel"></div>
-    </div>
-    </section>
-<a class="arcadeEntrance" href="arcade/" data-open-arcade aria-label="Enter Rat Arcade"><span class="arcadeMarquee"><i aria-hidden="true">●</i> RAT ARCADE <small>10 GAMES</small></span><span class="arcadeScreen"><strong>PRESS START</strong></span><span class="arcadeDeck" aria-hidden="true"><i class="arcadeStick"></i><i class="arcadeButton"></i><i class="arcadeButton"></i><small>SLR · PLAY A LITTLE</small></span></a>
-</div></section>
+
 
     </div>
     <div class="menuFoot">SLR <span id="menuVersion"></span> · Saltyview Productions</div>
@@ -1357,7 +1363,7 @@ const WORKER_URL = 'https://slr-notion.cleanwataorg.workers.dev';
 let SLR_ACTIVE_WRITES=0;
 async function slrWrite(...args){SLR_ACTIVE_WRITES++;try{return await fetch(...args);}finally{SLR_ACTIVE_WRITES--;}}
 
-const APP_VERSION = 'v3.3.0';
+const APP_VERSION = 'v3.3.1';
 const LAB_NOTICE = {
   id:'slr-v3.3.0', version:'Version 3.3.0', audience:'all', arcade:true,
   title:'New Experiments After Hours',
@@ -4333,19 +4339,20 @@ function appearancePreference(kind){
 }
 function applyAppearance(){
   const root=document.documentElement,mode=appearancePreference('mode');
-  const light=mode==='light'||(mode!=='dark'&&memberPalette()==='pink-light');
+  const resolvedMode=mode|| (memberPalette()==='pink-light'?'light':'dark');
+  const light=resolvedMode==='light'||(resolvedMode==='auto'&&typeof matchMedia==='function'&&matchMedia('(prefers-color-scheme: light)').matches);
   const solid=appearancePreference('material')==='solid';
   root.classList.toggle('slr-light',light);root.classList.toggle('slr-glass',!solid);root.classList.toggle('slr-no-glass',solid);
   const filled=appearancePreference('selection')!=='black';root.classList.toggle('slr-filled-selection',filled);
   const floating=appearancePreference('layout')!=='classic';root.classList.toggle('slr-floating',floating);
   document.querySelectorAll('[data-appearance-layout]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.appearanceLayout==='floating')===floating)));
   document.querySelectorAll('[data-appearance-selection]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.appearanceSelection==='accent')===filled)));
-  document.querySelectorAll('[data-appearance-mode]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.appearanceMode==='light')===light)));
+  document.querySelectorAll('[data-appearance-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.appearanceMode===resolvedMode)));
   document.querySelectorAll('[data-appearance-material]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.appearanceMaterial==='solid')===solid)));
   setColorMode();
 }
 function setAppearancePreference(kind,value){
-  if(!(kind==='mode'?['light','dark']:kind==='material'?['glass','solid']:kind==='selection'?['black','accent']:kind==='layout'?['classic','floating']:[]).includes(value))return;
+  if(!(kind==='mode'?['light','dark','auto']:kind==='material'?['glass','solid']:kind==='selection'?['black','accent']:kind==='layout'?['classic','floating']:[]).includes(value))return;
   try{localStorage.setItem('slr_appearance_'+kind+':'+CURRENT_MEMBER.trim().toLowerCase(),value);}catch(e){}
   applyAppearance();
 }
@@ -4362,6 +4369,8 @@ function updateDockProfile(progress){
   const level=progress&&SLR_MIXES_AVAILABLE?progress.level:null;
   document.getElementById('dockProfileLevel').textContent=level?'Level '+level.level:'Level —';
   document.getElementById('dockProfileLevelBadge').textContent=level?String(level.level):'—';
+  document.getElementById('menuProfileLevel').textContent=level?'Level '+level.level:'Level —';
+  document.getElementById('profileSummaryToggle').style.setProperty('--menu-level-progress',level?Math.round(level.progress*100)+'%':'0%');
   document.getElementById('profileDockBtn').style.setProperty('--dock-level-progress',level?Math.round(level.progress*100)+'%':'0%');
   document.getElementById('profileDockBtn').setAttribute('aria-label','Open '+name+'’s profile'+(level?', Level '+level.level+', '+Math.round(level.progress*100)+'% to next level':''));
 }
@@ -5131,9 +5140,10 @@ document.getElementById('infoVersion').textContent=APP_VERSION;
 document.getElementById('menuVersion').textContent=APP_VERSION;
 document.getElementById('landingVersion').textContent=APP_VERSION;
 function menuIsOpen(){return document.getElementById('menuOverlay').classList.contains('show');}
-function openRatingsInfo(){document.getElementById('infoOverlay').classList.add('show');document.body.style.overflow='hidden';}
+let ratingsReturnFocus=null;
+function openRatingsInfo(){ratingsReturnFocus=document.activeElement;document.getElementById('menuOverlay').inert=menuIsOpen();document.getElementById('infoOverlay').classList.add('show');document.querySelectorAll('#infoOverlay .ratingTopic').forEach(topic=>topic.open=false);document.body.style.overflow='hidden';document.getElementById('infoClose').focus();}
 document.getElementById('ratingsInfoBtn').addEventListener('click',openRatingsInfo);
-function closeRatingsInfo(){document.getElementById('infoOverlay').classList.remove('show');document.body.style.overflow=menuIsOpen()||labHubIsOpen()?'hidden':'';}
+function closeRatingsInfo(){document.getElementById('infoOverlay').classList.remove('show');document.getElementById('menuOverlay').inert=false;document.body.style.overflow=menuIsOpen()||labHubIsOpen()?'hidden':'';if(ratingsReturnFocus?.isConnected)ratingsReturnFocus.focus({preventScroll:true});}
 document.getElementById('infoClose').addEventListener('click',closeRatingsInfo);
 document.getElementById('infoOverlay').addEventListener('click',e=>{if(e.target.id==='infoOverlay')closeRatingsInfo();});
 let labNoticeTimer=null;
@@ -5186,7 +5196,7 @@ document.getElementById('menuClose').addEventListener('click',closeMenu);
 document.getElementById('menuOverlay').addEventListener('click',e=>{if(e.target.id==='menuOverlay')closeMenu();});
 document.querySelector('.menuSheet').addEventListener('keydown',e=>{
   if(e.key!=='Tab'||!menuIsOpen())return;
-  const buttons=[...e.currentTarget.querySelectorAll('button,a[href],input,select,[tabindex="0"]')].filter(el=>!el.disabled&&el.getClientRects().length);
+  const buttons=[...e.currentTarget.querySelectorAll('button,a[href],input,select,summary,[tabindex="0"]')].filter(el=>!el.disabled&&el.getClientRects().length);
   const first=buttons[0],last=buttons[buttons.length-1];
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
@@ -5289,5 +5299,7 @@ showCheckingGate();refresh(true);
 <script type="module" src="mixes/app.mjs?v=2.7.2"></script>
 <script type="module" src="push/settings.mjs?v=3.0.0"></script>
 <script type="module" src="assets/navigation/slr-navigation.mjs"></script>
+<link rel="stylesheet" href="assets/navigation/menu-callouts.css?v=20261212">
+<script type="module" src="assets/navigation/menu-callouts.mjs?v=20261212"></script>
 </body>
 </html>
