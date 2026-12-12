@@ -33,6 +33,21 @@ accentHeading.replaceChildren(accentLabel,accentName);
 function syncAccentName(){accentName.textContent=palettePanel.querySelector('.memberPaletteSet.show .cyrusPaletteBtn.on')?.dataset.colorName||'';}
 new MutationObserver(syncAccentName).observe(palettePanel,{attributes:true,attributeFilter:['class'],subtree:true});syncAccentName();
 
+// Reuse the real entrances inside the same rounded disclosures as Settings.
+// The summary reveals the entrance; its original button/link keeps navigation.
+const exploreList=menu.querySelector('.menuDestinations');
+exploreList.classList.add('menuList','exploreList');
+function exploreDisclosure(id,label,hint,icon,panel){
+  const disclosure=document.createElement('details');disclosure.className='menuDisclosure exploreDisclosure';disclosure.id=id;
+  const summary=document.createElement('summary');summary.className='menuItem exploreToggle';summary.id=id+'Toggle';
+  summary.innerHTML='<span class="menuIcon" data-menu-preview-icon="'+icon+'" aria-hidden="true"></span><span class="menuCopy"><b>'+label+'</b></span><small class="exploreAction">'+hint+'</small><span class="menuArrow" aria-hidden="true">⌄</span>';
+  const reveal=document.createElement('div');reveal.className='exploreReveal';reveal.append(panel);
+  disclosure.append(summary,reveal);return disclosure;
+}
+const exploreLab=exploreDisclosure('exploreLab','The Lab','Enter','lab',menu.querySelector('.labDestination'));
+const exploreArcade=exploreDisclosure('exploreArcade','Rat Arcade','Enter arcade','arcade',menu.querySelector('.arcadeEntrance'));
+exploreList.append(exploreLab,exploreArcade);
+
 // Small, inert examples reuse the app's own navigation artwork. The whole preview is the setting button.
 const previewIcons={lab:'#labDockBtn svg',blaze:'#blazeFab svg',arcade:'#arcadeDockBtn svg',add:'#addStrainBtn svg',menu:'#menuBtn svg',profile:'.profilePortrait img'};
 menu.querySelectorAll('[data-menu-preview-icon]').forEach(target=>{
@@ -107,6 +122,12 @@ function animate(){
   frame=requestAnimationFrame(tick);timer=setTimeout(()=>entry.classList.remove('menuArcadeMotion'),800);
 }
 entry.addEventListener('pointerenter',animate);entry.addEventListener('focus',animate);
+for(const disclosure of [exploreLab,exploreArcade])disclosure.addEventListener('toggle',()=>{
+  if(disclosure.open){
+    for(const other of [exploreLab,exploreArcade])if(other!==disclosure)other.open=false;
+    if(disclosure===exploreArcade&&menu.classList.contains('show'))animate();
+  }else if(disclosure===exploreArcade)stop();
+});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 new MutationObserver(()=>{if(!menu.classList.contains('show'))stop();}).observe(menu,{attributes:true,attributeFilter:['class']});
 paint();

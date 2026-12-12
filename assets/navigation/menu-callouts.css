@@ -9,6 +9,16 @@
 #menuOverlay .menuPlaces,#menuOverlay .menuPreferences{display:flex;flex-direction:column;gap:22px;align-self:start}
 #menuOverlay .menuEyebrow{margin:0 14px 9px;color:var(--green);font:500 11px/1.5 'Space Mono',monospace;letter-spacing:.1em}
 #menuOverlay .menuDestinations{margin:0;gap:12px;grid-template-columns:1fr}
+#menuOverlay .menuDestinations.exploreList{gap:0;grid-template-columns:minmax(0,1fr)}
+#menuOverlay .exploreToggle{display:flex;align-items:center;list-style:none;cursor:pointer}
+#menuOverlay .exploreToggle::-webkit-details-marker{display:none}
+#menuOverlay .exploreToggle .menuCopy{flex:1;min-width:0}
+#menuOverlay .exploreAction{margin-left:auto;color:var(--dim);font:11px/1.5 'Space Grotesk',sans-serif;white-space:nowrap}
+#menuOverlay .exploreDisclosure[open]>.exploreToggle .menuArrow{transform:rotate(180deg)}
+#menuOverlay .exploreReveal{margin:0 10px}
+#menuOverlay #exploreArcade{--explore-purple:#bc98ed}
+:root.slr-light #menuOverlay #exploreArcade{--explore-purple:#76509f}
+#menuOverlay #exploreArcade>.exploreToggle :is(.menuIcon,.menuCopy b,.exploreAction){color:var(--explore-purple)}
 #menuOverlay .profileDestination{background:var(--menu-surface);border-radius:24px;overflow:hidden}
 #menuOverlay .profileDestinationLink{min-height:80px;padding:13px 15px;border-radius:24px;background:transparent;align-items:center;flex-wrap:nowrap;box-sizing:border-box}
 #menuOverlay .profileIdentity{align-items:center;gap:12px}

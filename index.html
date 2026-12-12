@@ -1363,7 +1363,7 @@ const WORKER_URL = 'https://slr-notion.cleanwataorg.workers.dev';
 let SLR_ACTIVE_WRITES=0;
 async function slrWrite(...args){SLR_ACTIVE_WRITES++;try{return await fetch(...args);}finally{SLR_ACTIVE_WRITES--;}}
 
-const APP_VERSION = 'v3.3.1';
+const APP_VERSION = 'v3.3.2';
 const LAB_NOTICE = {
   id:'slr-v3.3.0', version:'Version 3.3.0', audience:'all', arcade:true,
   title:'New Experiments After Hours',
@@ -5299,7 +5299,7 @@ showCheckingGate();refresh(true);
 <script type="module" src="mixes/app.mjs?v=2.7.2"></script>
 <script type="module" src="push/settings.mjs?v=3.0.0"></script>
 <script type="module" src="assets/navigation/slr-navigation.mjs"></script>
-<link rel="stylesheet" href="assets/navigation/menu-callouts.css?v=20261212">
-<script type="module" src="assets/navigation/menu-callouts.mjs?v=20261212"></script>
+<link rel="stylesheet" href="assets/navigation/menu-callouts.css?v=3.3.2">
+<script type="module" src="assets/navigation/menu-callouts.mjs?v=3.3.2"></script>
 </body>
 </html>
