@@ -82,3 +82,8 @@ test('a retained child that reboots while minimized gets context and remains sus
  assert.equal(h.messages.at(-1).data.type,'SLR_ARCADE_SUSPEND');assert(h.messages.slice(-2).some(m=>m.data.type==='SLR_ARCADE_CONTEXT'));
  h.enter();assert.equal(h.frame,frame);assert.equal(h.messages.at(-1).data.type,'SLR_ARCADE_REOPEN');
 });
+
+test('native fullscreen Escape does not close the Arcade overlay',()=>{
+ for(const field of ['fullscreenElement','webkitFullscreenElement']){const h=fixture();h.enter();h.document[field]={};h.events['document:keydown']({key:'Escape',preventDefault(){throw Error('must leave native exit to browser')},stopImmediatePropagation(){throw Error('must not capture native exit')}});assert.equal(h.nodes.arcadeOverlay.hidden,false)}
+ const h=fixture();h.enter();h.events['document:keydown']({key:'Escape',preventDefault(){},stopImmediatePropagation(){}});assert.equal(h.nodes.arcadeOverlay.hidden,true);
+});

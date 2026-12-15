@@ -134,3 +134,17 @@ body.play-layout-wide .expansion-actions button{flex-shrink:0}
 .local-progress{display:block;color:var(--dim);font:9px/1.5 var(--mono);margin-top:5px}
 .pipes-deck,.defense-deck{min-width:0}.pipes-deck .expansion-actions,.defense-deck .expansion-actions{flex:1;min-width:0;width:0}.pipes-deck .live-pause,.defense-deck .live-pause{flex:0 0 64px;min-width:0}.pipes-deck .live-pause>button,.defense-deck .live-pause>button{box-sizing:border-box;width:64px}
 body.play-layout-wide .pipes-deck .expansion-actions,body.play-layout-wide .defense-deck .expansion-actions{width:100%}
+
+/* Computer view uses the full window; game engines retain their logical board. */
+body.play-layout-desktop .live-cabinet{grid-template-columns:142px minmax(0,1fr) 150px;grid-template-rows:44px 70px minmax(0,1fr) 62px 52px;column-gap:12px;border-radius:0}
+body.play-layout-desktop .live-footer{flex-wrap:nowrap;gap:12px}
+[data-fullscreen]{min-height:44px;min-width:44px;padding:8px 13px;border:1px solid #bca0ff88;border-radius:10px;background:#282135;color:#f1eaff;font:600 12px var(--sans);white-space:nowrap;cursor:pointer}
+[data-fullscreen]:focus-visible{outline:2px solid #e8d9ff;outline-offset:3px}
+body.play-layout-desktop .round-card{max-width:500px}
+body.play-layout-desktop .round-card h2{font-size:clamp(25px,2.4vw,36px)}
+body.play-layout-desktop .round-card p{font-size:15px;line-height:1.55;max-width:430px}
+body.play-layout-desktop .live-footer #save-state{margin-left:auto}
+@media(max-width:820px) and (hover:hover) and (pointer:fine){body.play-layout-desktop .live-cabinet{grid-template-columns:100px minmax(0,1fr) 112px;column-gap:6px}body.play-layout-desktop .live-footer{gap:4px}body.play-layout-desktop .live-footer button{font-size:10px;padding:7px}body.play-layout-desktop .live-dpad{transform:scale(.72)}}
+@media(max-width:650px){.play-top>[data-fullscreen]{font-size:10px;padding:7px}.live-footer>[data-fullscreen]{font-size:10px;padding:6px}.live-footer{gap:5px}}
+
+body.play-layout-desktop .live-cabinet{box-sizing:border-box;font-family:var(--sans)}body.play-layout-desktop .machine-marquee h1{font-family:var(--sans)}

@@ -4,7 +4,7 @@
   "inputs": [
     {
       "path": "app.mjs",
-      "sha256": "d824b735ce37788e04f9757c05412ca8dd032793b977bf3ba515876f36dfe4be"
+      "sha256": "70af94eb4996bde6b408bf9de09da1f392f2a8694195139b0208d12c31ee7836"
     },
     {
       "path": "assets/art.mjs",
@@ -59,6 +59,10 @@
       "sha256": "a811b6dae8579ed9e2eca5afeb53ffaad7bfa06b81fd190d48bcb6f7a78a347c"
     },
     {
+      "path": "games/fullscreen.mjs",
+      "sha256": "d7e3f1fe29fa2e9bc01b2e8d4ed1ef9e140876e50fe14b076439f5638366f0a9"
+    },
+    {
       "path": "games/host-context.mjs",
       "sha256": "09652ca1f13f240c741a2bab5e57ec7aeff9a75038552c25481505f9a8d22cc4"
     },
@@ -84,7 +88,7 @@
     },
     {
       "path": "games/orientation.mjs",
-      "sha256": "16a5937144e26d01b82c74736ba4e51a4df8d88a0bf73e0608097bba8a1fd45a"
+      "sha256": "3b851ea79f6890182ef5cb01a7e6b65b2a8b97d540b59b0fec86795543428dda"
     },
     {
       "path": "games/preferences.mjs",
@@ -109,8 +113,8 @@
   ],
   "output": {
     "path": "runtime.mjs",
-    "bytes": 170612,
-    "gzip_bytes": 62621,
-    "sha256": "eaa58a1d5fad0c33b2ec840200b10aa4a9cfe34be08935d363687967cdaae8b7"
+    "bytes": 172628,
+    "gzip_bytes": 63404,
+    "sha256": "e27291360b521b5ca83fb83dbde05c76c07e66f42978e10c4d984c952cbbd948"
   }
 }

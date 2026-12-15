@@ -1,7 +1,9 @@
 /* Visual orientation adapter: no assumption that iOS exposes OS-level locking. */
 export const family=(width,height)=>width>height?'landscape':'portrait';
 export function turnAngle(angle){let n=((angle%360)+360)%360;if(n>180)n-=360;return n}
-export function frameGeometry({width,height,lock=null,angle=0}){
+export function frameGeometry({width,height,lock=null,angle=0,desktop=false}){
+ // Resizing a computer window must never rotate a live game into a phone view.
+ if(desktop){const roomy=width>=820&&width>height;return {rotation:0,family:family(width,height),wide:roomy,desktop:roomy,width,height}}
  const current=family(width,height),wanted=lock?.family||current;
  let rotation=lock?turnAngle(lock.angle-angle):0;
  // Desktop emulation and older browsers may not report a matching screen angle.
