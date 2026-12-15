@@ -1,3 +1,5 @@
+import {membersRoute,mergedMembers,profileFor} from './members/server.mjs';
+import {memberFromMap} from './members/model.mjs';
 import {experimentRoute,mixProfile} from './mixes/server.mjs';
 import {arm,runAlarm} from './push/scheduler.mjs';
 import {notificationRoute,markAchievementSave,reconcileProgress,drainAuthorized} from './push/server.mjs';
@@ -20,13 +22,17 @@ const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 // Each active code maps to the member named in its Given To field.
 let _memberCache = { members: null, ts: 0 };
 
-async function activeMembers(token, fresh=false) {
+async function activeMembers(env, fresh=false, players=false) {
+  const token=env.NOTION_TOKEN;
   const FRESH_MS = 60_000;
-  if (!fresh && _memberCache.members && (Date.now() - _memberCache.ts) < FRESH_MS) return _memberCache.members;
+  if (!fresh && _memberCache.members && (Date.now() - _memberCache.ts) < FRESH_MS) return mergedMembers(env.SLR_PUSH_DB,_memberCache.members,players);
 
   const pages = await queryAll(DS.invites, token);
   const members = new Map();
+  members.reservedNames=new Set(['cyrus','amber','felipe carvalho','piero']);
   for (const page of pages) {
+    const assignedName=richText(page,'Given To').trim().normalize('NFKC').toLowerCase();
+    if(assignedName)members.reservedNames.add(assignedName);
     if (page.properties?.Status?.select?.name !== "Active") continue;
     const code = title(page, "Code").trim().toUpperCase();
     const name = richText(page, "Given To").trim();
@@ -39,12 +45,12 @@ async function activeMembers(token, fresh=false) {
   }
 
   _memberCache = { members, ts: Date.now() };
-  return members;
+  return mergedMembers(env.SLR_PUSH_DB,members,players);
 }
 
-async function memberForCode(code, token) {
+async function memberForCode(code, env, fresh=false) {
   if (!code) return null;
-  return (await activeMembers(token)).get(String(code).trim().toUpperCase()) || null;
+  return memberFromMap(code,await activeMembers(env,fresh));
 }
 
 function codeRejected(cors) {
@@ -56,10 +62,14 @@ function codeRejected(cors) {
 
 export default {
   async fetch(request, env) {
-    const notification=await notificationRoute(request,env,async code=>typeof code==='string'&&code.trim()&&code.length<=64?(await activeMembers(env.NOTION_TOKEN,true)).get(code.trim().toUpperCase()):null);
+    let requestMembers;
+    const freshMembers=()=>requestMembers??=activeMembers(env,true,true);
+    const membership=await membersRoute(request,env,{authorize:async code=>memberFromMap(code,await freshMembers()),activeMembers:freshMembers});
+    if(membership)return membership;
+    const notification=await notificationRoute(request,env,code=>memberForCode(code,env,true));
     if(notification)return notification;
     const experiment=await experimentRoute(request,env,{
-      activeMembers:()=>activeMembers(env.NOTION_TOKEN,true),
+      activeMembers:()=>activeMembers(env,true),
       loadCatalog:async()=>{
         const [batches,strains]=await Promise.all([queryAll(DS.batches,env.NOTION_TOKEN),queryAll(DS.strains,env.NOTION_TOKEN)]);
         const names=new Map(strains.map(page=>[idToUrl(page.id),title(page,'Name')]));
@@ -88,7 +98,7 @@ export default {
             return jsonError("Photo is too large. Choose a photo under 5 MB.", 413, cors);
           }
           const form = await request.formData();
-          const member = await memberForCode(form.get("code"), env.NOTION_TOKEN);
+          const member = await memberForCode(form.get("code"), env);
           if (!member) return codeRejected(cors);
           const uploaded = await uploadStrainPhoto(form, env.NOTION_TOKEN, member.name);
           return new Response(JSON.stringify({ ok: true, viewer: member.name, ...uploaded }), {
@@ -97,7 +107,7 @@ export default {
         }
 
         const data = await request.json();
-        const member = await memberForCode(data.code, env.NOTION_TOKEN);
+        const member = await memberForCode(data.code, env);
         if (!member) {
           return codeRejected(cors);
         }
@@ -147,14 +157,14 @@ export default {
 
       const url = new URL(request.url);
       const code = url.searchParams.get("code");
-      const member = await memberForCode(code, env.NOTION_TOKEN);
+      const member = await memberForCode(code, env);
       if (!member) {
         return codeRejected(cors);
       }
 
       // The Lab only needs the public-facing names of active members. Never
       // return invite codes or the underlying Invite Codes records.
-      const activeMemberMap = await activeMembers(env.NOTION_TOKEN);
+      const activeMemberMap = await activeMembers(env);
       const members = [...new Set([...activeMemberMap.values()].map(entry => entry.name).filter(Boolean))]
         .sort((a, b) => a.localeCompare(b));
 
@@ -171,6 +181,7 @@ export default {
         updated: new Date().toISOString(),
         viewer: member.name,
         viewerSubject: member.subject,
+        viewerProfile: await profileFor(env.SLR_PUSH_DB,member),
         members,
         strains: strainPages.map(p => ({
           url:       idToUrl(p.id),
@@ -606,5 +617,5 @@ export class SLRDeliveryScheduler {
     if(this.env.SLR_PUSH_DELIVERY_ENABLED==='on')await arm(this.state.storage);
     return new Response(null,{status:204});
   }
-  async alarm(){await runAlarm(this.state.storage,this.env,async()=>drainAuthorized(this.env,await activeMembers(this.env.NOTION_TOKEN,true)));}
+  async alarm(){await runAlarm(this.state.storage,this.env,async()=>drainAuthorized(this.env,await activeMembers(this.env,true)));}
 }

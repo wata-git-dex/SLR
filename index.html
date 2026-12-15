@@ -947,7 +947,7 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </style>
 <link rel="stylesheet" href="push/settings.css?v=2.6.18">
 
-<style>.labNoticeActions{display:flex;gap:8px;align-items:center}.labNoticeActions>a{display:grid;place-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--green);border-radius:10px;background:var(--green);color:var(--ink);font:700 12px Space Grotesk,sans-serif;text-decoration:none;white-space:nowrap}.labNoticeActions>.labNoticeDone{flex:1;min-height:44px;width:auto;margin:0}.labNoticeActions>[hidden]{display:none}</style><link rel="stylesheet" href="assets/arcade/slr-arcade-shell.css?v=3.3.0"><link rel="stylesheet" href="assets/navigation/floating.css?v=3.1.6"></head>
+<style>.labNoticeActions{display:flex;gap:8px;align-items:center}.labNoticeActions>a{display:grid;place-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--green);border-radius:10px;background:var(--green);color:var(--ink);font:700 12px Space Grotesk,sans-serif;text-decoration:none;white-space:nowrap}.labNoticeActions>.labNoticeDone{flex:1;min-height:44px;width:auto;margin:0}.labNoticeActions>[hidden]{display:none}</style><link rel="stylesheet" href="assets/arcade/slr-arcade-shell.css?v=3.3.0"><link rel="stylesheet" href="assets/navigation/floating.css?v=3.1.6"><script src="members/color-client.js?v=1"></script></head>
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
   <img id="lightboxImg" src="" alt="">
 </div>
@@ -1177,7 +1177,7 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="icTitle" id="icTitle">🔒 Checking your access…</div>
     <div class="icSub" id="icSubText">Verifying your saved invite code.</div>
     <div class="icForm" id="icForm">
-      <input class="icInput" id="icInput" placeholder="CODE" maxlength="24" autocomplete="off" spellcheck="false">
+      <input class="icInput" id="icInput" placeholder="CODE" maxlength="64" autocomplete="off" spellcheck="false">
       <button class="icBtn" id="icSubmit">Continue</button>
       <div class="icErr" id="icErr"></div>
     </div>
@@ -1239,24 +1239,7 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <div class="appearancePanel" id="appearancePanel">
           <div class="appearanceLabel">Theme</div><div class="appearanceChoices modeChoices" role="group" aria-label="Color mode"><button type="button" data-appearance-mode="light">Light</button><button type="button" data-appearance-mode="dark">Dark</button><button type="button" data-appearance-mode="auto">Auto</button></div>
           <div class="cyrusPalette" id="cyrusPalette"><div class="appearanceLabel">Accent</div>
-            <div class="memberPaletteSet" data-palette-member="cyrus" role="group" aria-label="Cyrus interface color">
-              <button class="cyrusPaletteBtn" data-member-palette="green"><i class="paletteDot green"></i>Green</button>
-              <button class="cyrusPaletteBtn" data-member-palette="blue"><i class="paletteDot blue"></i>Blue</button>
-              <button class="cyrusPaletteBtn" data-member-palette="purple"><i class="paletteDot purple"></i>Purple</button>
-              <button class="cyrusPaletteBtn" data-member-palette="amber"><i class="paletteDot amber"></i>Amber</button>
-            </div>
-            <div class="memberPaletteSet" data-palette-member="amber" role="group" aria-label="Amber interface color">
-              <button class="cyrusPaletteBtn" data-member-palette="pink"><i class="paletteDot pink"></i>Pink</button>
-              <button class="cyrusPaletteBtn" data-member-palette="amber"><i class="paletteDot amber"></i>Amber</button>
-            </div>
-            <div class="memberPaletteSet" data-palette-member="felipe carvalho" role="group" aria-label="Felipe interface color">
-              <button class="cyrusPaletteBtn" data-member-palette="green"><i class="paletteDot green"></i>Green</button>
-              <button class="cyrusPaletteBtn" data-member-palette="yellow"><i class="paletteDot yellow"></i>Yellow</button>
-            </div>
-            <div class="memberPaletteSet" data-palette-member="piero" role="group" aria-label="Piero interface color">
-              <button class="cyrusPaletteBtn" data-member-palette="red"><i class="paletteDot red"></i>Red</button>
-              <button class="cyrusPaletteBtn" data-member-palette="purple"><i class="paletteDot purple"></i>Purple</button>
-            </div>
+            <div class="memberPaletteSet show" id="slrAccountColors" role="group" aria-label="Your SLR color"></div>
           </div>
           <div class="appearanceLabel">Menu layout</div><div class="layoutPreviews" role="group" aria-label="Menu layout">
             <button type="button" data-appearance-layout="floating" aria-label="Floating: profile, Blaze and separate action icons"><span class="layoutPreviewPicture floatingPreview" aria-hidden="true"><span class="layoutPreviewProfile"><i data-menu-preview-icon="profile"></i></span><span class="layoutPreviewBlaze"><i data-menu-preview-icon="blaze"></i></span><span class="layoutPreviewActions"><i data-menu-preview-icon="arcade"></i><i data-menu-preview-icon="add"></i><i data-menu-preview-icon="lab"></i></span></span><span class="layoutPreviewCaption"><b>Floating</b><span class="layoutPreviewCheck" aria-hidden="true">✓</span></span><small>Floating icons</small></button>
@@ -1363,7 +1346,7 @@ const WORKER_URL = 'https://slr-notion.cleanwataorg.workers.dev';
 let SLR_ACTIVE_WRITES=0;
 async function slrWrite(...args){SLR_ACTIVE_WRITES++;try{return await fetch(...args);}finally{SLR_ACTIVE_WRITES--;}}
 
-const APP_VERSION = 'v3.3.2';
+const APP_VERSION = 'v3.3.3';
 const LAB_NOTICE = {
   id:'slr-v3.3.0', version:'Version 3.3.0', audience:'all', arcade:true,
   title:'New Experiments After Hours',
@@ -4253,7 +4236,7 @@ const IC_KEY = 'slr_invite_code';
 const MEMBER_HINT_KEY = 'slr_member_hint';
 function getStoredCode(){ return localStorage.getItem(IC_KEY) || ''; }
 function setStoredCode(c){ localStorage.setItem(IC_KEY, c); }
-function clearStoredCode(){ SLR_VERIFIED_CODE='';SLR_ARCADE_SUBJECT='';window.dispatchEvent(new Event('slr:identity'));const oldCode=getStoredCode();void window.SLRPush?.signOut(oldCode);localStorage.removeItem(IC_KEY); localStorage.removeItem(MEMBER_HINT_KEY); }
+function clearStoredCode(){ SLR_VERIFIED_CODE='';SLR_ARCADE_SUBJECT='';window.SLRMemberColors?.accept(null,'');window.SLRMemberColors?.apply();window.dispatchEvent(new Event('slr:identity'));const oldCode=getStoredCode();void window.SLRPush?.signOut(oldCode);localStorage.removeItem(IC_KEY); localStorage.removeItem(MEMBER_HINT_KEY); }
 
 let _icResolve = null;
 function showCheckingGate(){
@@ -4329,6 +4312,7 @@ function applyMemberTheme(){
   document.documentElement.classList.toggle('interface-amber-theme',(member==='cyrus'||member==='amber')&&palette==='amber');
   document.documentElement.classList.toggle('felipe-yellow-theme',member==='felipe carvalho'&&palette==='yellow');
   document.documentElement.classList.toggle('piero-purple-theme',member==='piero'&&palette==='purple');
+  window.SLRMemberColors?.apply();
   applyAppearance();
 }
 function memberPalette(){
@@ -4337,8 +4321,9 @@ function memberPalette(){
   try{const value=localStorage.getItem(config.key)||config.default;return config.options.includes(value)?value:config.default;}catch(e){return config.default;}
 }
 function syncMemberPalette(){
+  window.SLRMemberColors?.sync();
   const control=document.getElementById('cyrusPalette');
-  const member=CURRENT_MEMBER.trim().toLowerCase(),hasPalette=Boolean(MEMBER_PALETTES[member]);
+  const member=CURRENT_MEMBER.trim().toLowerCase(),hasPalette=Boolean(CURRENT_MEMBER);
   if(control){control.classList.toggle('show',hasPalette);control.closest('.menuDisclosure').hidden=false;}
   document.querySelectorAll('[data-palette-member]').forEach(group=>group.classList.toggle('show',hasPalette&&group.dataset.paletteMember===member));
   const active=memberPalette()==='pink-light'?'pink':memberPalette();
@@ -4371,6 +4356,7 @@ function applyAppearance(){
   document.querySelectorAll('[data-appearance-selection]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.appearanceSelection==='accent')===filled)));
   document.querySelectorAll('[data-appearance-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.appearanceMode===resolvedMode)));
   document.querySelectorAll('[data-appearance-material]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.appearanceMaterial==='solid')===solid)));
+  globalThis.SLRMemberColors?.apply();
   setColorMode();
 }
 function setAppearancePreference(kind,value){
@@ -4571,6 +4557,7 @@ try{
     if(getStoredCode()!==code)return;
     CURRENT_MEMBER = data.viewer || '';
     SLR_VERIFIED_CODE=code;
+    window.SLRMemberColors?.accept(data.viewerProfile,data.viewerSubject);
     SLR_ARCADE_SUBJECT=/^slr-[a-f0-9]{64}$/.test(data.viewerSubject||'')?data.viewerSubject:'';
     if(!CURRENT_MEMBER) throw new Error('This code is missing a member name.');
     const memberHint=CURRENT_MEMBER.trim().toLowerCase();
@@ -5241,6 +5228,8 @@ document.querySelectorAll('[data-appearance-selection]').forEach(b=>b.addEventLi
 document.querySelectorAll('[data-appearance-mode]').forEach(b=>b.addEventListener('click',()=>setAppearancePreference('mode',b.dataset.appearanceMode)));
 document.querySelectorAll('[data-appearance-material]').forEach(b=>b.addEventListener('click',()=>setAppearancePreference('material',b.dataset.appearanceMaterial)));
 document.querySelectorAll('[data-appearance-layout]').forEach(b=>b.addEventListener('click',()=>setAppearancePreference('layout',b.dataset.appearanceLayout)));
+window.SLRMemberColors?.mount();
+document.querySelectorAll('[data-account-color]').forEach(button=>button.addEventListener('click',()=>{const subject=SLR_ARCADE_SUBJECT,code=SLR_VERIFIED_CODE;window.SLRMemberColors.save(button.dataset.accountColor,{subject,code,current:()=>SLR_ARCADE_SUBJECT===subject&&SLR_VERIFIED_CODE===code&&getStoredCode()===code,changed:()=>{applyMemberTheme();syncMemberPalette();window.dispatchEvent(new Event('slr:identity'));},notify:toast});}));
 document.querySelectorAll('[data-member-palette]').forEach(button=>button.addEventListener('click',()=>setMemberPalette(button.dataset.memberPalette)));
 document.getElementById('menuRatings').addEventListener('click',openRatingsInfo);
 document.getElementById('guidesToggle').addEventListener('click',e=>setGuidesOpen(e.currentTarget.getAttribute('aria-expanded')!=='true'));

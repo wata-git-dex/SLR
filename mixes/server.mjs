@@ -1,3 +1,4 @@
+import {memberFromMap} from '../members/model.mjs';
 import '../achievements.js';
 import {command,normalizeMix,memberKey} from './model.mjs';
 import {defaultMixTitle} from './presentation.mjs?v=2.7.2';
@@ -82,7 +83,7 @@ export async function experimentRoute(request,env,{activeMembers,loadCatalog}){
   const action=path.slice('/experiments/'.length);
   if(!['list','get','create','result','try'].includes(action))return reply({error:'Not found'},404);
   try{
-    const body=await input(request),active=await activeMembers(),member=typeof body.code==='string'?active.get(body.code.trim().toUpperCase()):null;
+    const body=await input(request),active=await activeMembers(),member=await memberFromMap(body.code,active);
     if(!member?.subject)return reply({error:'Invalid or revoked invite code.',needsCode:true},401);
     const db=env.SLR_PUSH_DB;if(!db)fail('Mixes are temporarily unavailable. Your normal ratings are safe.',503);
     if(action==='get'){
