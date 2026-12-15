@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {MEMBER_KEY,PLAYER_KEY,rememberIdentity,restoreIdentity,clearIdentity} from './identity-storage.mjs';
+const storage=()=>{const map=new Map();return {getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)}};
+test('a player login is separate from app membership and survives the app rejecting an absent member code',()=>{const s=storage();rememberIdentity(s,{access:'player',name:'Phil'},'player-code');assert.equal(s.getItem(MEMBER_KEY),null);s.removeItem(MEMBER_KEY);assert.equal(restoreIdentity(s),'player-code')});
+test('optional upgrade retains the same private code, then restores as an SLR member',()=>{const s=storage();rememberIdentity(s,{access:'player',name:'Phil'},'same-code');rememberIdentity(s,{access:'member',name:'Phil'},'same-code');assert.equal(s.getItem(MEMBER_KEY),'same-code');assert.equal(s.getItem(PLAYER_KEY),null);assert.equal(restoreIdentity(s),'same-code');clearIdentity(s);assert.equal(restoreIdentity(s),'')});
+test('failed upgrade storage leaves the player credential available for recovery',()=>{const s=storage();rememberIdentity(s,{access:'player',name:'Phil'},'same-code');const set=s.setItem;s.setItem=(key,value)=>{if(key===MEMBER_KEY)throw Error('blocked');set(key,value)};assert.throws(()=>rememberIdentity(s,{access:'member',name:'Phil'},'same-code'));assert.equal(s.getItem(PLAYER_KEY),'same-code')});
