@@ -963,7 +963,7 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="access">◇ Restricted · Authorized personnel only</div>
     <button class="enterbtn" id="enterBtn">Enter the Lab <span>→</span></button>
     <div class="landing-version">SLR <span id="landingVersion"></span></div>
-    <div class="landing-count"><span id="lcount">0</span> specimens logged · updated Dec 18</div>
+    <div class="landing-count"><span id="lcount">0</span> specimens logged · updated Dec 19</div>
   </div>
 </div>
 <header>
@@ -1383,6 +1383,14 @@ function acceptMixProfile(data){
 }
 // ---- baked raw data (Notion cleaned shape); refresh replaces these ----
 let RAW_STRAINS = [
+ {
+  "url": "https://app.notion.com/43ad93f919bc8160bf91fb3df9e4fcd9",
+  "Name": "G13",
+  "Batches": [
+   "https://app.notion.com/43ad93f919bc813ab254c49e25178521"
+  ],
+  "has_image": true
+ },
  {
   "url": "https://app.notion.com/435d93f919bc8186ac11d7136a22b142",
   "Name": "Super Citra G",
@@ -2021,6 +2029,20 @@ let RAW_STRAINS = [
  }
 ];
 let RAW_BATCHES = [
+ {
+  "url": "https://app.notion.com/43ad93f919bc813ab254c49e25178521",
+  "Batch": "G13 | CRE | 20",
+  "Brand": "Cremers",
+  "Type": "Hybrid-I",
+  "THC": 0.2004,
+  "Terps": [
+   "Myrcene",
+   "Limonene",
+   "Caryophyllene"
+  ],
+  "Strain": "https://app.notion.com/43ad93f919bc8160bf91fb3df9e4fcd9",
+  "Date": "2026-12-18"
+ },
  {
   "url": "https://app.notion.com/435d93f919bc81519baac1682cd7fdb9",
   "Batch": "Super Citra G | AVA | 35",
@@ -3853,7 +3875,7 @@ let viewList=[], currentIdx=-1;
 const $=s=>document.querySelector(s);
 
 function setUpdated(txt){ $('#updated').textContent=txt; }
-setUpdated('Dec 18');   // baked snapshot date (set at build time)
+setUpdated('Dec 19');   // baked snapshot date (set at build time)
 
 function buildChips(){
   const sr=$('#shelfrow'), tr=$('#typerow'), ftr=$('#filterTyperow'), fcr=$('#filterCountryrow'); sr.innerHTML=''; tr.innerHTML=''; ftr.innerHTML=''; fcr.innerHTML='';
