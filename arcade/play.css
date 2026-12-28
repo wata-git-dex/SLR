@@ -157,3 +157,16 @@ body.play-layout-desktop .live-cabinet{box-sizing:border-box;font-family:var(--s
 .featured-fighters p{margin:0;color:#e3ddeb;font-size:15px;line-height:1.5}.featured-fighters-modes{font-size:12px;line-height:1.5;color:#c5bfd1}.featured-fighters small{font-size:11px;line-height:1.5;color:#b8b2c5}
 .featured-fighters-play{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:46px;padding:10px 19px;border:1px solid #d5c1ff;border-radius:10px;background:#bca0ff;color:#181223;text-decoration:none;font-size:14px;font-weight:700;line-height:1.3;box-sizing:border-box}.featured-fighters-play:focus-visible{outline:2px solid #f1dfaa;outline-offset:4px}.featured-fighters[hidden],.game-shelf-housing[hidden]{display:none}
 @media(max-width:650px){.featured-fighters{grid-template-columns:minmax(0,1fr);margin:18px 0 22px;border-radius:16px}.featured-fighters>img{height:auto;min-height:0;aspect-ratio:16/9;object-fit:contain}.featured-fighters-copy{padding:18px 20px;gap:10px}.featured-fighters h2{font-size:27px}.featured-fighters .eyebrow{font-size:9px}.featured-fighters-modes{font-size:12px}.featured-fighters-play{min-height:46px}}
+
+/* One shelf, one Play action per game. Saved scores and game engines are unchanged. */
+body[data-shelf-view=rows] .game-shelf-housing{padding:0;background:none;border:0;box-shadow:none}
+.game-rows{display:flex;flex-direction:column;gap:12px;width:100%;overflow:visible}
+.game-rows .game-on-shelf{display:grid;grid-template-columns:168px minmax(0,1fr) auto;gap:20px;align-items:center;width:100%;min-width:0;padding:14px;border:1px solid #536856;border-radius:16px;background:#14291f;box-shadow:0 3px 12px #0002}
+.game-row-art{height:100px;border-radius:9px;overflow:hidden;background:#0a1c17;display:grid;place-items:center}.game-row-art>svg{width:100%;height:100%;object-fit:cover}
+.game-rows .outside-title{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;margin:0;padding:0;min-width:0}.game-rows .outside-title h2{margin:0;font-size:21px}.game-rows .outside-title p{margin:0;font-size:13px;line-height:1.45}.game-rows .local-best,.game-rows .local-progress{margin:0;font-size:10px}
+.game-rows .shelf-play{margin:0;min-width:72px;min-height:44px;padding:8px 16px;align-self:center}.shelf-tools .catalog-tools{width:100%}.featured-fighters>img{object-position:68% 50%}.featured-fighters-play{min-width:72px;text-align:center}
+@media(max-width:650px){.game-rows{gap:9px}.game-rows .game-on-shelf{grid-template-columns:88px minmax(0,1fr) auto;gap:10px;padding:10px}.game-row-art{height:80px}.game-rows .outside-title h2{font-size:16px}.game-rows .outside-title .eyebrow{font-size:8px}.game-rows .outside-title p{font-size:11px}.game-rows .shelf-play{min-width:54px;padding:8px 10px}.featured-fighters>img{height:190px;object-position:67% 50%}}
+
+.featured-fighters>img{object-fit:cover}
+
+.featured-fighters>img{object-position:100% 50%;min-height:270px}@media(max-width:650px){.featured-fighters>img{height:250px;aspect-ratio:auto}}

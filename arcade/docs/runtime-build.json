@@ -4,7 +4,7 @@
   "inputs": [
     {
       "path": "app.mjs",
-      "sha256": "739dd2c0d684e2fed8d23760788db7f868585c19fa8e04b12682d3f1a3b96a17"
+      "sha256": "8403e5a5ac1f536376658ea8ab3b042fba69b280e15656c56ca6fbbb0708e7ce"
     },
     {
       "path": "assets/art.mjs",
@@ -113,8 +113,8 @@
   ],
   "output": {
     "path": "runtime.mjs",
-    "bytes": 173620,
-    "gzip_bytes": 63805,
-    "sha256": "cad88ac36e5c44eeddbb7c8fc693ec8e75f87850025da2d080af9a327625e798"
+    "bytes": 167627,
+    "gzip_bytes": 61785,
+    "sha256": "f4a84fe545d8f88b4ee06a7cc9f9d61dd7430bc9ffae737968011fe3e4ac6ebe"
   }
 }
